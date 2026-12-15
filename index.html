@@ -3,6 +3,646 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSG 1776 e.V. Markt Nordheim</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-dark: #122e22;
+      --accent: #b0892e;
+      --accent-light: #d4af37;
+      --bg: #f4f6f4;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #5f6c7b;
+      --border: #dce2de;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Kopfzeile & Navigation */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand img {
+      height: 52px;
+      width: auto;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.82rem;
+      color: #d8e2dc;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #ffffff;
+      font-size: 1.4rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    nav a {
+      color: #e2ece6;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+    }
+
+    nav a.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Seiten-Container */
+    main {
+      flex: 1;
+      width: 100%;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    /* Hero auf Startseite */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 52px 20px 60px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-logo {
+      height: 135px;
+      width: auto;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+    }
+
+    .hero h1 {
+      font-size: 2.05rem;
+      margin-bottom: 12px;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #d8e2dc;
+      max-width: 660px;
+      margin: 0 auto 26px auto;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--primary);
+      padding: 9px 18px;
+    }
+
+    /* Überschriften & Karten */
+    h2 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.18rem;
+    }
+
+    .card ul { list-style: none; }
+
+    .card li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f2f0;
+    }
+
+    .card li:last-child { border-bottom: none; }
+
+    .highlight-card {
+      border-top: 4px solid var(--accent);
+    }
+
+    /* RWK Tabelle */
+    .rwk-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      overflow-x: auto;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      min-width: 560px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td.wrap { white-space: normal; }
+
+    th {
+      background-color: #f0f4f1;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark);
+      color: #d8e2dc;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    footer a {
+      color: #ffffff;
+      text-decoration: underline;
+      margin: 0 10px;
+    }
+
+    /* Mobile Menü */
+    @media (max-width: 780px) {
+      .menu-toggle { display: block; }
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--primary-dark);
+        padding: 12px 20px 18px 20px;
+        border-bottom: 3px solid var(--accent);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      }
+      nav.open { display: flex; }
+      nav a { padding: 10px 12px; }
+      .hero h1 { font-size: 1.55rem; }
+      .hero-logo { height: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#start" class="brand" onclick="closeMenu()">
+        <img src="logo.png" alt="Wappen BSG Markt Nordheim" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <strong>BSG 1776 e.V.</strong>
+          <span>Markt Nordheim</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="Menü öffnen" onclick="toggleMenu()">&#9776;</button>
+
+      <nav id="main-nav">
+        <a href="#start" data-page="start">Start</a>
+        <a href="#termine" data-page="termine">Training &amp; Termine</a>
+        <a href="#rwk" data-page="rwk">RWK-Ergebnisse</a>
+        <a href="#verein" data-page="verein">Verein &amp; Vorstand</a>
+        <a href="#kontakt" data-page="kontakt">Kontakt &amp; Anfahrt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SEITE 1: START -->
+    <div id="page-start" class="page active">
+      <section class="hero">
+        <img src="logo.png" alt="Vereinswappen BSG 1776 e.V. Markt Nordheim" class="hero-logo" onerror="this.style.display='none'">
+        <h1>Bürgerliche Schützengesellschaft 1776 e.V. Markt Nordheim</h1>
+        <p id="hero-vorstellung">Tradition, Gemeinschaft und Schießsport in Markt Nordheim.</p>
+        <a href="#kontakt" class="btn">Zum Schützenhaus &amp; Kontakt</a>
+      </section>
+
+      <div class="container">
+        <div class="grid">
+          <div class="card highlight-card">
+            <h3>Trainingszeiten</h3>
+            <ul id="start-training">
+              <li class="muted">Lade Trainingszeiten...</li>
+            </ul>
+            <p style="margin-top: 14px;">
+              <a href="#termine" class="btn btn-outline">Alle Termine ansehen</a>
+            </p>
+          </div>
+
+          <div class="card highlight-card">
+            <h3>Nächste Termine</h3>
+            <ul id="start-termine">
+              <li class="muted">Lade Termine...</li>
+            </ul>
+            <p style="margin-top: 14px;">
+              <a href="#termine" class="btn btn-outline">Terminübersicht</a>
+            </p>
+          </div>
+
+          <div class="card highlight-card">
+            <h3>Rundenwettkämpfe (RWK)</h3>
+            <p id="start-rwk-info" class="muted">Aktuelle Ergebnisse unserer Mannschaften im Gau Uffenheim.</p>
+            <p style="margin-top: 18px;">
+              <a href="#rwk" class="btn">Zu den RWK-Ergebnissen</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEITE 2: TRAINING & TERMINE -->
+    <div id="page-termine" class="page">
+      <div class="container">
+        <h2>Training &amp; Termine</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Trainingszeiten</h3>
+            <ul id="liste-training">
+              <li class="muted">Lade Trainingszeiten...</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Anstehende Termine</h3>
+            <ul id="liste-termine">
+              <li class="muted">Lade Termine...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEITE 3: RWK-ERGEBNISSE -->
+    <div id="page-rwk" class="page">
+      <div class="container">
+        <h2>Aktuelle RWK-Ergebnisse</h2>
+        <div class="rwk-box">
+          <p class="muted" id="rwk-status">Lade Rundenwettkampf-Daten...</p>
+          <div id="rwk-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEITE 4: VEREIN & VORSTAND -->
+    <div id="page-verein" class="page">
+      <div class="container">
+        <h2>Verein &amp; Vorstandschaft</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Über uns</h3>
+            <p id="text-vorstellung">Vorstellung folgt in Kürze.</p>
+            <p id="satzung-link-wrap" style="margin-top: 16px; display: none;">
+              <a id="satzung-link" href="#" target="_blank" class="btn btn-outline">&#8594; Vereinssatzung (PDF)</a>
+            </p>
+          </div>
+          <div class="card">
+            <h3>Vorstandschaft &amp; Ausschuss</h3>
+            <ul id="liste-vorstand">
+              <li class="muted">Lade Vorstandschaft...</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEITE 5: KONTAKT & ANFAHRT -->
+    <div id="page-kontakt" class="page">
+      <div class="container">
+        <h2>Schützenhaus &amp; Kontakt</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Anschrift</h3>
+            <p><strong>Bürgerliche Schützengesellschaft 1776 e.V. Markt Nordheim</strong></p>
+            <p id="kontakt-adresse" style="margin: 8px 0 16px 0;">Seehaus 20, 91478 Markt Nordheim</p>
+            <a id="maps-link" href="https://maps.google.com/?q=Seehaus+20,+91478+Markt+Nordheim" target="_blank" rel="noopener" class="btn">
+              Route in Google Maps öffnen
+            </a>
+          </div>
+          <div class="card">
+            <h3>Kontaktaufnahme</h3>
+            <p style="margin-bottom: 10px;">Bei Fragen zum Verein, Probetraining oder Veranstaltungen schreibt uns gerne eine E-Mail:</p>
+            <p>
+              <strong>E-Mail:</strong>
+              <a id="kontakt-email" href="mailto:bsgmarktnordheim@gmail.com" style="color: var(--primary); font-weight: 600;">bsgmarktnordheim@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bürgerliche Schützengesellschaft 1776 e.V. Markt Nordheim</p>
+    <p style="margin-top: 8px;">
+      <a href="impressum.html">Impressum</a> |
+      <a href="datenschutz.html">Datenschutzerklärung</a>
+    </p>
+  </footer>
+
+  <script>
+    // Navigation / Seitenwechsel
+    const pages = ["start", "termine", "rwk", "verein", "kontakt"];
+
+    function showPage(pageId) {
+      if (!pages.includes(pageId)) pageId = "start";
+
+      document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+      document.getElementById("page-" + pageId).classList.add("active");
+
+      document.querySelectorAll("#main-nav a").forEach(a => {
+        a.classList.toggle("active", a.dataset.page === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      closeMenu();
+    }
+
+    function handleHash() {
+      const hash = window.location.hash.replace("#", "") || "start";
+      showPage(hash);
+    }
+
+    window.addEventListener("hashchange", handleHash);
+    handleHash();
+
+    function toggleMenu() {
+      document.getElementById("main-nav").classList.toggle("open");
+    }
+
+    function closeMenu() {
+      document.getElementById("main-nav").classList.remove("open");
+    }
+
+    // Vereinsdaten aus daten.json laden
+    async function loadDaten() {
+      try {
+        const resp = await fetch("daten.json?t=" + Date.now());
+        if (!resp.ok) return;
+        const d = await resp.json();
+
+        if (d.vorstellung) {
+          document.getElementById("text-vorstellung").textContent = d.vorstellung;
+        }
+
+        // Trainingszeiten (Startseite + Terminseite)
+        if (Array.isArray(d.trainingszeiten) && d.trainingszeiten.length > 0) {
+          const html = d.trainingszeiten
+            .map(t => `<li><strong>${t.gruppe}:</strong> ${t.zeit}</li>`)
+            .join("");
+          document.getElementById("liste-training").innerHTML = html;
+          document.getElementById("start-training").innerHTML = html;
+        }
+
+        // Termine (Startseite max. 3 + Terminseite alle)
+        if (Array.isArray(d.termine) && d.termine.length > 0) {
+          const allHtml = d.termine
+            .map(t => `<li><strong>${t.datum}:</strong> ${t.titel}</li>`)
+            .join("");
+          const shortHtml = d.termine.slice(0, 3)
+            .map(t => `<li><strong>${t.datum}:</strong> ${t.titel}</li>`)
+            .join("");
+          document.getElementById("liste-termine").innerHTML = allHtml;
+          document.getElementById("start-termine").innerHTML = shortHtml;
+        } else {
+          const empty = "<li class='muted'>Aktuell keine Termine eingetragen.</li>";
+          document.getElementById("liste-termine").innerHTML = empty;
+          document.getElementById("start-termine").innerHTML = empty;
+        }
+
+        // Vorstand
+        if (Array.isArray(d.vorstand) && d.vorstand.length > 0) {
+          document.getElementById("liste-vorstand").innerHTML = d.vorstand
+            .map(v => `<li><strong>${v.amt}:</strong> ${v.name}</li>`)
+            .join("");
+        }
+
+        // Satzung
+        if (d.satzung_pdf) {
+          document.getElementById("satzung-link").href = d.satzung_pdf;
+          document.getElementById("satzung-link-wrap").style.display = "block";
+        }
+
+        // Kontakt
+        if (d.kontakt) {
+          const addr = `${d.kontakt.strasse}, ${d.kontakt.plz_ort}`;
+          document.getElementById("kontakt-adresse").textContent = addr;
+          document.getElementById("maps-link").href =
+            "https://maps.google.com/?q=" + encodeURIComponent(addr);
+          if (d.kontakt.email) {
+            const mailEl = document.getElementById("kontakt-email");
+            mailEl.href = "mailto:" + d.kontakt.email;
+            mailEl.textContent = d.kontakt.email;
+          }
+        }
+      } catch (e) {
+        console.error("Fehler beim Laden von daten.json:", e);
+      }
+    }
+
+    // RWK-Ergebnisse aus rwk_data.json laden
+    async function loadRWK() {
+      const statusEl = document.getElementById("rwk-status");
+      const contentEl = document.getElementById("rwk-content");
+
+      try {
+        const resp = await fetch("rwk_data.json?t=" + Date.now());
+        if (!resp.ok) throw new Error("Keine Daten");
+        const data = await resp.json();
+
+        const current = data.current_seasons || [];
+        if (current.length === 0) {
+          statusEl.textContent = "Aktuell laufen keine Rundenwettkämpfe.";
+          return;
+        }
+
+        statusEl.textContent = "Stand: " + (data.updated_at || "aktuell");
+        document.getElementById("start-rwk-info").textContent =
+          `Aktuell ${current.length} Mannschaft(en) im laufenden Rundenwettkampf (Stand: ${data.updated_at || "aktuell"}).`;
+
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>Mannschaft</th>
+                <th>Saison / Klasse</th>
+                <th>Platz</th>
+                <th>Runden</th>
+                <th>Punkte</th>
+                <th>Ø Ringe</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        for (const e of current) {
+          const platz = e.rank ? `${e.rank} / ${e.totalTeams}` : "-";
+          const avg = e.avgRings ? e.avgRings.toFixed(2).replace(".", ",") : "-";
+          html += `
+            <tr>
+              <td class="wrap"><strong>${e.teamName}</strong></td>
+              <td class="wrap">${e.season} &ndash; ${e.className}</td>
+              <td><span class="badge">${platz}</span></td>
+              <td>${e.playedTurns} / ${e.totalTurns}</td>
+              <td>${e.pointsFor} : ${e.pointsAgainst}</td>
+              <td>${avg}</td>
+            </tr>
+          `;
+        }
+
+        html += "</tbody></table>";
+        contentEl.innerHTML = html;
+      } catch (err) {
+        statusEl.innerHTML =
+          "Die aktuellen RWK-Ergebnisse werden automatisch eingeblendet, sobald <code>rwk_data.json</code> vorhanden ist.";
+      }
+    }
+
+    loadDaten();
+    loadRWK();
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bürgerliche Schützengesellschaft 1776 e.V. Markt Nordheim</title>
   <style>
     :root {
