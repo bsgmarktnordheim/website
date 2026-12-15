@@ -1,0 +1,26 @@
+{
+  "vorstellung": "Hier folgt in Kürze eine ausführliche Vorstellung der Bürgerlichen Schützengesellschaft 1776 e.V. Markt Nordheim.",
+  "trainingszeiten": [
+    { "gruppe": "Erwachsene", "zeit": "Freitags, 19:30 Uhr (Platzhalter)" },
+    { "gruppe": "Jungschützen", "zeit": "Nach Absprache (Platzhalter)" }
+  ],
+  "termine": [
+    { "datum": "09.01.2027", "titel": "Hauptversammlung" },
+    { "datum": "Frühjahr 2027", "titel": "Königsschießen (Beispiel)" }
+  ],
+  "vorstand": [
+    { "amt": "1. Vorsitzender", "name": "Platzhalter" },
+    { "amt": "2. Vorsitzender", "name": "Platzhalter" },
+    { "amt": "Schriftführer", "name": "Platzhalter" },
+    { "amt": "Kassier", "name": "Platzhalter" },
+    { "amt": "Sportwart", "name": "Platzhalter" },
+    { "amt": "Schießwart", "name": "Platzhalter" },
+    { "amt": "Jugendsportwart", "name": "Platzhalter" }
+  ],
+  "satzung_pdf": "",
+  "kontakt": {
+    "strasse": "Seehaus 20",
+    "plz_ort": "91478 Markt Nordheim",
+    "email": "info@bsg-marktnordheim.de"
+  }
+}
