@@ -1,0 +1,303 @@
+{
+  "hv_year": 2027,
+  "prev_year": 2026,
+  "club_name": "BSG Markt Nordheim",
+  "previous_seasons": [
+    {
+      "season": "RWK KK 2026",
+      "discipline": "RWK Kleinkaliber",
+      "className": "Gruppe 2",
+      "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+      "rank": 4,
+      "totalTeams": 4,
+      "matches": 5,
+      "totalTurns": 6,
+      "playedTurns": 6,
+      "pointsFor": 0,
+      "pointsAgainst": 10,
+      "avgRings": 1032.28,
+      "shooters": [
+        {
+          "name": "Schwarz, Paul",
+          "count": 4,
+          "avg": 366.79999999999995,
+          "best": "380,7"
+        },
+        {
+          "name": "Vogel, Christian",
+          "count": 5,
+          "avg": 346.3,
+          "best": "363,2"
+        },
+        {
+          "name": "Meyer, Gerhard",
+          "count": 3,
+          "avg": 336.3,
+          "best": "348,7"
+        },
+        {
+          "name": "Weigand, Erich",
+          "count": 6,
+          "avg": 333.2666666666667,
+          "best": "354,8"
+        }
+      ]
+    },
+    {
+      "season": "RWK LG Auflage 2025/2026",
+      "discipline": "RWK  LG Auflage",
+      "className": "Gruppe 3",
+      "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+      "rank": 1,
+      "totalTeams": 5,
+      "matches": 8,
+      "totalTurns": 10,
+      "playedTurns": 10,
+      "pointsFor": 14,
+      "pointsAgainst": 2,
+      "avgRings": 911.425,
+      "shooters": [
+        {
+          "name": "Pehl, Wilhelm",
+          "count": 8,
+          "avg": 307.175,
+          "best": "309,9"
+        },
+        {
+          "name": "Geißendörfer, Erich",
+          "count": 8,
+          "avg": 303.98749999999995,
+          "best": "308,3"
+        },
+        {
+          "name": "Vogel, Werner",
+          "count": 8,
+          "avg": 300.2625,
+          "best": "302,5"
+        },
+        {
+          "name": "Schwemmer, Willi",
+          "count": 6,
+          "avg": 290.7833333333333,
+          "best": "294,6"
+        },
+        {
+          "name": "Teufel, Horst",
+          "count": 3,
+          "avg": 290.56666666666666,
+          "best": "293,8"
+        }
+      ]
+    },
+    {
+      "season": "RWK LG offene Klasse 2025/2026",
+      "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+      "className": "Gauklasse 1",
+      "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+      "rank": 5,
+      "totalTeams": 6,
+      "matches": 10,
+      "totalTurns": 10,
+      "playedTurns": 10,
+      "pointsFor": 8,
+      "pointsAgainst": 12,
+      "avgRings": 1404.3,
+      "shooters": [
+        {
+          "name": "Kelp, Norbert",
+          "count": 10,
+          "avg": 354.4,
+          "best": "359"
+        },
+        {
+          "name": "Vogel, Christian",
+          "count": 10,
+          "avg": 354.2,
+          "best": "365"
+        },
+        {
+          "name": "Weigand, Kerstin",
+          "count": 10,
+          "avg": 351.4,
+          "best": "366"
+        },
+        {
+          "name": "Schmidt, Steffen",
+          "count": 10,
+          "avg": 344.3,
+          "best": "348"
+        }
+      ]
+    }
+  ],
+  "current_seasons": [
+    {
+      "season": "RWK LG Auflage 2026/2027",
+      "discipline": "RWK  LG Auflage",
+      "className": "Gruppe 2",
+      "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+      "rank": 4,
+      "totalTeams": 5,
+      "matches": 4,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 2,
+      "pointsAgainst": 6,
+      "avgRings": 909.25,
+      "shooters": [
+        {
+          "name": "Geißendörfer, Erich",
+          "count": 4,
+          "avg": 307.75,
+          "best": "309,8"
+        },
+        {
+          "name": "Pehl, Wilhelm",
+          "count": 4,
+          "avg": 302.875,
+          "best": "305,5"
+        },
+        {
+          "name": "Vogel, Werner",
+          "count": 4,
+          "avg": 298.625,
+          "best": "303,1"
+        }
+      ]
+    },
+    {
+      "season": "RWK LG Auflage 2026/2027",
+      "discipline": "RWK  LG Auflage",
+      "className": "Gruppe 4",
+      "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+      "rank": 2,
+      "totalTeams": 6,
+      "matches": 5,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 6,
+      "pointsAgainst": 4,
+      "avgRings": 882.6,
+      "shooters": [
+        {
+          "name": "Kaaden, Martin",
+          "count": 5,
+          "avg": 302.72,
+          "best": "308,7"
+        },
+        {
+          "name": "Weigand, Erich",
+          "count": 5,
+          "avg": 291.68,
+          "best": "297,3"
+        },
+        {
+          "name": "Käfer, Volker",
+          "count": 5,
+          "avg": 288.20000000000005,
+          "best": "294,3"
+        }
+      ]
+    },
+    {
+      "season": "RWK LG offene Klasse 2026/2027",
+      "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+      "className": "Gauklasse 1",
+      "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+      "rank": 4,
+      "totalTeams": 6,
+      "matches": 4,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 4,
+      "pointsAgainst": 4,
+      "avgRings": 1402.5,
+      "shooters": [
+        {
+          "name": "Vogel, Christian",
+          "count": 5,
+          "avg": 356.6,
+          "best": "364"
+        },
+        {
+          "name": "Kelp, Norbert",
+          "count": 5,
+          "avg": 353.6,
+          "best": "359"
+        },
+        {
+          "name": "Weigand, Kerstin",
+          "count": 5,
+          "avg": 353.2,
+          "best": "360"
+        },
+        {
+          "name": "Schmidt, Steffen",
+          "count": 5,
+          "avg": 341.0,
+          "best": "347"
+        }
+      ]
+    },
+    {
+      "season": "RWK LG offene Klasse 2026/2027",
+      "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+      "className": "Gauklasse B Gruppe 2",
+      "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+      "rank": 4,
+      "totalTeams": 5,
+      "matches": 4,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 2,
+      "pointsAgainst": 6,
+      "avgRings": 1209.5,
+      "shooters": [
+        {
+          "name": "Grünes, Sven",
+          "count": 4,
+          "avg": 347.0,
+          "best": "356"
+        },
+        {
+          "name": "Schwarz, Paul",
+          "count": 4,
+          "avg": 332.5,
+          "best": "340"
+        },
+        {
+          "name": "Karr, Milena",
+          "count": 4,
+          "avg": 285.25,
+          "best": "328"
+        },
+        {
+          "name": "Urban, Sophia",
+          "count": 4,
+          "avg": 244.75,
+          "best": "253"
+        }
+      ]
+    }
+  ],
+  "club_shooters": [
+    "Geißendörfer, Erich",
+    "Grünes, Sven",
+    "Kaaden, Martin",
+    "Karr, Milena",
+    "Kelp, Norbert",
+    "Käfer, Volker",
+    "Meyer, Gerhard",
+    "Pehl, Wilhelm",
+    "Schmidt, Steffen",
+    "Schwarz, Paul",
+    "Schwemmer, Willi",
+    "Teufel, Horst",
+    "Urban, Sophia",
+    "Vogel, Christian",
+    "Vogel, Werner",
+    "Weigand, Erich",
+    "Weigand, Kerstin"
+  ],
+  "updated_at": "15.12.2026, 22:28 Uhr"
+}
