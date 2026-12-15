@@ -1,11 +1,11 @@
 {
   "vorstellung": "Hier folgt in Kürze eine ausführliche Vorstellung der Bürgerlichen Schützengesellschaft 1776 e.V. Markt Nordheim.",
   "trainingszeiten": [
-    { "gruppe": "Vereinsabend", "zeit": "Donnerstags, 20:00 Uhr" },
+    { "gruppe": "Vereinsabend", "zeit": "Donnerstags, 20:00 Uhr" }
   ],
   "termine": [
     { "datum": "06.01.2027", "titel": "Ältestenschießen Gau Uffenheim" },
-    { "datum": "09.01.2027", "titel": "Hauptversammlung" },
+    { "datum": "09.01.2027", "titel": "Hauptversammlung" }
   ],
   "vorstand": [
     { "amt": "1. Vorsitzender", "name": "Michael Stöhr" },
