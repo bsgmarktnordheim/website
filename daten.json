@@ -1,26 +1,25 @@
 {
   "vorstellung": "Hier folgt in Kürze eine ausführliche Vorstellung der Bürgerlichen Schützengesellschaft 1776 e.V. Markt Nordheim.",
   "trainingszeiten": [
-    { "gruppe": "Erwachsene", "zeit": "Freitags, 19:30 Uhr (Platzhalter)" },
-    { "gruppe": "Jungschützen", "zeit": "Nach Absprache (Platzhalter)" }
+    { "gruppe": "Vereinsabend", "zeit": "Donnerstags, 20:00 Uhr" },
   ],
   "termine": [
+    { "datum": "06.01.2027", "titel": "Ältestenschießen Gau Uffenheim" },
     { "datum": "09.01.2027", "titel": "Hauptversammlung" },
-    { "datum": "Frühjahr 2027", "titel": "Königsschießen (Beispiel)" }
   ],
   "vorstand": [
-    { "amt": "1. Vorsitzender", "name": "Platzhalter" },
-    { "amt": "2. Vorsitzender", "name": "Platzhalter" },
-    { "amt": "Schriftführer", "name": "Platzhalter" },
-    { "amt": "Kassier", "name": "Platzhalter" },
-    { "amt": "Sportwart", "name": "Platzhalter" },
-    { "amt": "Schießwart", "name": "Platzhalter" },
-    { "amt": "Jugendsportwart", "name": "Platzhalter" }
+    { "amt": "1. Vorsitzender", "name": "Michael Stöhr" },
+    { "amt": "2. Vorsitzender", "name": "Stephan Urban" },
+    { "amt": "Schriftführer", "name": "Kerstin Weigand" },
+    { "amt": "Kassier", "name": "Sibylle Wodzka" },
+    { "amt": "Sportwart", "name": "Norbert Kelp" },
+    { "amt": "Schießwart", "name": "Paul Schwarz" },
+    { "amt": "Jugendsportwart", "name": "Steffen Schmidt" }
   ],
   "satzung_pdf": "",
   "kontakt": {
     "strasse": "Seehaus 20",
     "plz_ort": "91478 Markt Nordheim",
-    "email": "info@bsg-marktnordheim.de"
+    "email": "bsgmarktnordheim@gmail.com"
   }
 }
