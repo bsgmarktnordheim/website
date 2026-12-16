@@ -236,7 +236,7 @@
     .shooter-link { cursor: pointer; color: var(--primary); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(27,67,50,0.3); }
 
     /* Schützen-Statistik */
-    .stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 16px 0; }
     .stat-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
     .stat-box span { display: block; font-size: 0.8rem; color: var(--muted); }
     .stat-box strong { font-size: 1.3rem; color: var(--primary); }
@@ -373,11 +373,6 @@
           <h2 id="shooter-name" style="display: block; margin-bottom: 4px;"></h2>
           <p class="muted" id="shooter-sub">Einzelstatistik (RWK)</p>
 
-          <div class="tabs" id="shooter-filters">
-            <button class="tab-btn active" onclick="setShooterFilter('all')">Alle</button>
-            <button class="tab-btn" onclick="setShooterFilter('current')">Aktuelle Saison</button>
-          </div>
-
           <div id="shooter-content"></div>
         </div>
       </div>
@@ -444,7 +439,6 @@
     let shooterHistory = {};
     let selectedRwkEntry = null;
     let selectedShooterName = null;
-    let shooterFilter = "all";
 
     function showPage(pageId) {
       if (!pages.includes(pageId)) pageId = "start";
@@ -467,7 +461,6 @@
     function toggleMenu() { document.getElementById("main-nav").classList.toggle("open"); }
     function closeMenu() { document.getElementById("main-nav").classList.remove("open"); }
 
-    // Immer mit Waffenart: "LG Auflage 1", "LG offene Klasse 2", "LP 1", etc.
     function formatShortTeam(entry) {
       const numMatch = (entry.teamName || "").match(/\s+(\d+)$/);
       const num = numMatch ? " " + numMatch[1] : "";
@@ -618,7 +611,6 @@
           box.innerHTML = "<div class='card muted'>Noch keine Paarungen vorhanden. Bitte RWK-Workflow einmal ausführen.</div>";
           return;
         }
-        // Gespielte Runden (neueste oben), danach offene Runden
         const played = list.filter(m => m.resultAvailable).sort((a, b) => b.turnNumber - a.turnNumber);
         const upcoming = list.filter(m => !m.resultAvailable).sort((a, b) => a.turnNumber - b.turnNumber);
         const ordered = [...played, ...upcoming];
@@ -686,14 +678,14 @@
       }
     }
 
-    // Einzelstatistik wie in der App
     function openShooterDetail(name) {
       selectedShooterName = name;
-      shooterFilter = "all";
       document.getElementById("rwk-detail").style.display = "none";
       document.getElementById("rwk-shooter").style.display = "block";
       document.getElementById("shooter-name").textContent = name;
-      setShooterFilter("all");
+      document.getElementById("shooter-sub").textContent =
+        selectedRwkEntry ? `${selectedRwkEntry.season} • Einzelstatistik` : "Einzelstatistik (RWK)";
+      renderShooterStats();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -702,21 +694,15 @@
       document.getElementById("rwk-detail").style.display = "block";
     }
 
-    function setShooterFilter(mode) {
-      shooterFilter = mode;
-      const btns = document.querySelectorAll("#shooter-filters .tab-btn");
-      btns[0].classList.toggle("active", mode === "all");
-      btns[1].classList.toggle("active", mode === "current");
-      renderShooterStats();
-    }
-
     function renderShooterStats() {
       const box = document.getElementById("shooter-content");
       const all = shooterHistory[selectedShooterName] || [];
-      const list = shooterFilter === "current" ? all.filter(x => x.isCurrent) : all;
+      const list = selectedRwkEntry
+        ? all.filter(x => x.isCurrent && x.discipline === selectedRwkEntry.discipline)
+        : all.filter(x => x.isCurrent);
 
       if (list.length === 0) {
-        box.innerHTML = "<div class='card muted'>Keine Wettkämpfe für diesen Filter vorhanden (ggf. RWK-Workflow neu ausführen).</div>";
+        box.innerHTML = "<div class='card muted'>Keine Wettkämpfe in der aktuellen Saison vorhanden.</div>";
         return;
       }
 
