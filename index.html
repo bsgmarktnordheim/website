@@ -440,6 +440,12 @@
     let selectedRwkEntry = null;
     let selectedShooterName = null;
 
+    function fmtDate(d) {
+      if (!d || d.length < 10) return d || "";
+      const p = d.slice(0, 10).split("-");
+      return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d;
+    }
+
     function showPage(pageId) {
       if (!pages.includes(pageId)) pageId = "start";
       document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
@@ -608,16 +614,16 @@
       } else if (tabIdx === 1) {
         const list = e.matchList || [];
         if (list.length === 0) {
-          box.innerHTML = "<div class='card muted'>Noch keine Paarungen vorhanden. Bitte RWK-Workflow einmal ausführen.</div>";
+          box.innerHTML = "<div class='card muted'>Noch keine Paarungen vorhanden.</div>";
           return;
         }
+
         const played = list.filter(m => m.resultAvailable).sort((a, b) => b.turnNumber - a.turnNumber);
         const upcoming = list.filter(m => !m.resultAvailable).sort((a, b) => a.turnNumber - b.turnNumber);
-        const ordered = [...played, ...upcoming];
 
-        box.innerHTML = ordered.map((m, mIdx) => {
+        const renderMatch = (m, mIdx, isPlayed) => {
           const hasRes = m.rings1 !== null && m.rings2 !== null;
-          const hasDet = m.details && (m.details.team1.length || m.details.team2.length);
+          const hasDet = isPlayed && m.details && (m.details.team1.length || m.details.team2.length);
           const renderShooterLine = (s) => {
             const isClubShooter = !!shooterHistory[s.name];
             const nameHtml = isClubShooter
@@ -642,21 +648,36 @@
             <div class="match-card" ${hasDet ? `style="cursor:pointer;" onclick="document.getElementById('mdet-${mIdx}').classList.toggle('open')"` : ""}>
               <div class="match-header">
                 <span>Runde ${m.turnNumber}</span>
-                <span>${m.date}</span>
+                <span>${fmtDate(m.date)}</span>
               </div>
               <div class="match-line">
                 <span ${m.team1 === e.teamName ? "style='font-weight:700; color:var(--primary);'" : ""}>${m.team1}</span>
-                <span><strong>${hasRes ? m.rings1 : "-"}</strong> (${m.points1 ?? "-"})</span>
+                <span>${isPlayed ? `<strong>${hasRes ? m.rings1 : "-"}</strong> (${m.points1 ?? "-"})` : "<span class='muted'>Heim</span>"}</span>
               </div>
               <div class="match-line">
                 <span ${m.team2 === e.teamName ? "style='font-weight:700; color:var(--primary);'" : ""}>${m.team2}</span>
-                <span><strong>${hasRes ? m.rings2 : "-"}</strong> (${m.points2 ?? "-"})</span>
+                <span>${isPlayed ? `<strong>${hasRes ? m.rings2 : "-"}</strong> (${m.points2 ?? "-"})` : "<span class='muted'>Gast</span>"}</span>
               </div>
               ${hasDet ? `<div class="muted" style="font-size:0.78rem; margin-top:6px; color:var(--accent); font-weight:600;">Tippen für Einzelergebnisse &#9662;</div>` : ""}
               ${detHtml}
             </div>
           `;
-        }).join("");
+        };
+
+        let html = "";
+        if (played.length > 0) {
+          html += `<h3 style="color:var(--primary); margin:4px 0 10px 0;">Geschossene Wettkämpfe</h3>`;
+          html += played.map((m, i) => renderMatch(m, i, true)).join("");
+        } else {
+          html += `<div class='card muted' style='margin-bottom:14px;'>Noch keine Wettkämpfe geschossen.</div>`;
+        }
+
+        if (upcoming.length > 0) {
+          html += `<h3 style="color:var(--primary); margin:20px 0 10px 0;">Zukünftige Wettkämpfe</h3>`;
+          html += upcoming.map((m, i) => renderMatch(m, 1000 + i, false)).join("");
+        }
+
+        box.innerHTML = html;
       } else if (tabIdx === 2) {
         if (!e.shooters || e.shooters.length === 0) {
           box.innerHTML = "<div class='card muted'>Noch keine Einzelergebnisse vorhanden.</div>";
@@ -737,8 +758,8 @@
               ${circles}
             </svg>
             <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--muted); margin-top:4px;">
-              <span>${pts[0].date}</span>
-              <span>${pts[pts.length - 1].date}</span>
+              <span>${fmtDate(pts[0].date)}</span>
+              <span>${fmtDate(pts[pts.length - 1].date)}</span>
             </div>
           </div>
         `;
@@ -748,7 +769,7 @@
         <div class="match-card">
           <div class="match-header">
             <span style="color:var(--primary); font-weight:600;">${m.season} &bull; ${m.className}</span>
-            <span>${m.date} (R${m.turnNumber})</span>
+            <span>${fmtDate(m.date)} (R${m.turnNumber})</span>
           </div>
           <div class="detail-row" style="padding:4px 0 0 0;">
             <span>${m.team} vs. ${m.opponent}</span>
