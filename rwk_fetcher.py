@@ -209,8 +209,9 @@ def collect_rwk_report_data(
     """
     Sammelt für das Hauptversammlungsjahr `hv_year` (z. B. 2027):
       - `previous_seasons`: Abgeschlossene Saisons aus (hv_year - 1), inkl. noch nicht archivierter aber beendeter Sommer-Saisons.
-      - `current_seasons`: Laufende Saisons (Stand HV-Jahr).
+      - `current_seasons`: Laufende Saisons (Stand HV-Jahr) inkl. Tabelle, Wettkämpfe & Einzelergebnisse.
       - `club_shooters`: Alle gefundenen Schützen-Namen ("Nachname, Vorname") für den PDF-Abgleich.
+      - `shooter_history`: Einzelstatistiken pro Schütze für die Website.
     """
     if club_keywords is None:
         club_keywords = ["markt nordheim"]
@@ -244,6 +245,7 @@ def collect_rwk_report_data(
     previous_entries: List[Dict[str, Any]] = []
     current_entries: List[Dict[str, Any]] = []
     known_shooters: set[str] = set()
+    shooter_history: Dict[str, List[Dict[str, Any]]] = {}
 
     for cls, turns in class_turns:
         if not turns:
@@ -273,12 +275,9 @@ def collect_rwk_report_data(
         total_turns = len(turns)
         played_turns = sum(1 for t in turns if t["resultAvailable"])
 
-        # Bei archivierten Klassen nur nehmen, wenn letzter Termin in prev_year lag
         if cls["isArchived"] and max_year != prev_year:
             continue
 
-        # Auch eine nicht-archivierte Saison (z. B. RWK KK 2026) gehört ins Vorjahr,
-        # wenn bereits alle Runden gespielt sind und der letzte Termin in prev_year lag.
         is_finished_prev_year = cls["isArchived"] or (
             total_turns > 0 and played_turns == total_turns and max_year == prev_year
         )
@@ -309,20 +308,37 @@ def collect_rwk_report_data(
             rank_idx = next((i for i, r in enumerate(table) if r["team"] == team_name), -1)
             row = table[rank_idx] if rank_idx >= 0 else None
 
-            # Schützen-Statistik für dieses Team (Ergebnisse <= 0 werden ignoriert!)
             shooter_acc: Dict[int, Dict[str, Any]] = {}
-            for _, m in saved_club_matches:
+            for t, m in saved_club_matches:
                 det = details_by_comb.get(m["combinationId"])
                 if not det:
                     continue
-                members = det["team1Members"] if m["team1"] == team_name else (
-                    det["team2Members"] if m["team2"] == team_name else []
-                )
+                if m["team1"] == team_name:
+                    members = det["team1Members"]
+                    opponent = m["team2"]
+                elif m["team2"] == team_name:
+                    members = det["team2Members"]
+                    opponent = m["team1"]
+                else:
+                    continue
+
                 for sh in members:
                     if sh["passNo"] <= 0 or sh["score"] <= 0.0:
                         continue
                     full_name = f"{sh['lastName']}, {sh['firstName']}".strip(", ")
                     known_shooters.add(full_name)
+                    shooter_history.setdefault(full_name, []).append({
+                        "season": cls["groupName"],
+                        "discipline": cls["disciplineName"],
+                        "className": cls["className"],
+                        "date": t["date"],
+                        "turnNumber": t["turnNumber"],
+                        "team": team_name,
+                        "opponent": opponent,
+                        "score": sh["score"],
+                        "scoreStr": _format_score(sh["score"]),
+                        "isCurrent": not is_finished_prev_year,
+                    })
                     if sh["passNo"] not in shooter_acc:
                         shooter_acc[sh["passNo"]] = {
                             "name": full_name,
@@ -374,7 +390,7 @@ def collect_rwk_report_data(
                     }
                     for r in table
                 ],
-                "matches": [
+                "matchList": [
                     {
                         "turnNumber": t["turnNumber"],
                         "date": t["date"],
@@ -412,13 +428,15 @@ def collect_rwk_report_data(
                     for m in t["turns"]
                     if m["team1"] == team_name or m["team2"] == team_name
                 ],
-                
             }
 
             if is_finished_prev_year:
                 previous_entries.append(entry)
             else:
                 current_entries.append(entry)
+
+    for sh_name in shooter_history:
+        shooter_history[sh_name].sort(key=lambda x: x["date"], reverse=True)
 
     sort_key = lambda e: (e["season"], e["discipline"], e["className"], e["teamName"])
     previous_entries.sort(key=sort_key)
@@ -431,6 +449,7 @@ def collect_rwk_report_data(
         "previous_seasons": previous_entries,
         "current_seasons": current_entries,
         "club_shooters": sorted(known_shooters),
+        "shooter_history": shooter_history,
     }
 
 
