@@ -364,6 +364,55 @@ def collect_rwk_report_data(
                 "pointsAgainst": row["pointsAgainst"] if row else 0,
                 "avgRings": row["avgRings"] if row else 0.0,
                 "shooters": shooters_ranked,
+                "table": [
+                    {
+                        "team": r["team"],
+                        "matches": r["matches"],
+                        "pointsFor": r["pointsFor"],
+                        "pointsAgainst": r["pointsAgainst"],
+                        "avgRings": round(r["avgRings"], 2),
+                    }
+                    for r in table
+                ],
+                "matches": [
+                    {
+                        "turnNumber": t["turnNumber"],
+                        "date": t["date"],
+                        "resultAvailable": t["resultAvailable"],
+                        "team1": m["team1"],
+                        "team2": m["team2"],
+                        "rings1": _format_score(m["rings1"]) if m["rings1"] is not None else None,
+                        "rings2": _format_score(m["rings2"]) if m["rings2"] is not None else None,
+                        "points1": m["points1"],
+                        "points2": m["points2"],
+                        "details": {
+                            "team1": [
+                                {
+                                    "name": f"{sh['lastName']}, {sh['firstName']}".strip(", ")
+                                    if sh["lastName"].lower() != "nicht angetreten"
+                                    else "- nicht angetreten -",
+                                    "score": _format_score(sh["score"]) if sh["score"] >= 0 else "-",
+                                }
+                                for sh in details_by_comb[m["combinationId"]]["team1Members"]
+                            ],
+                            "team2": [
+                                {
+                                    "name": f"{sh['lastName']}, {sh['firstName']}".strip(", ")
+                                    if sh["lastName"].lower() != "nicht angetreten"
+                                    else "- nicht angetreten -",
+                                    "score": _format_score(sh["score"]) if sh["score"] >= 0 else "-",
+                                }
+                                for sh in details_by_comb[m["combinationId"]]["team2Members"]
+                            ],
+                        }
+                        if m["combinationId"] in details_by_comb
+                        else None,
+                    }
+                    for t in turns
+                    for m in t["turns"]
+                    if m["team1"] == team_name or m["team2"] == team_name
+                ],
+                
             }
 
             if is_finished_prev_year:
