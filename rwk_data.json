@@ -10,7 +10,69 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 4,
       "totalTeams": 4,
-      "matches": [
+      "matches": 5,
+      "totalTurns": 6,
+      "playedTurns": 6,
+      "pointsFor": 0,
+      "pointsAgainst": 10,
+      "avgRings": 1032.28,
+      "shooters": [
+        {
+          "name": "Schwarz, Paul",
+          "count": 4,
+          "avg": 366.79999999999995,
+          "best": "380,7"
+        },
+        {
+          "name": "Vogel, Christian",
+          "count": 5,
+          "avg": 346.3,
+          "best": "363,2"
+        },
+        {
+          "name": "Meyer, Gerhard",
+          "count": 3,
+          "avg": 336.3,
+          "best": "348,7"
+        },
+        {
+          "name": "Weigand, Erich",
+          "count": 6,
+          "avg": 333.2666666666667,
+          "best": "354,8"
+        }
+      ],
+      "table": [
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "matches": 5,
+          "pointsFor": 10,
+          "pointsAgainst": 0,
+          "avgRings": 1163.56
+        },
+        {
+          "team": "SG 1718 Obernzenn e.V. 2",
+          "matches": 5,
+          "pointsFor": 6,
+          "pointsAgainst": 4,
+          "avgRings": 1148.52
+        },
+        {
+          "team": "SG 1824 Ipsheim e.V. 2",
+          "matches": 5,
+          "pointsFor": 4,
+          "pointsAgainst": 6,
+          "avgRings": 1088.58
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 5,
+          "pointsFor": 0,
+          "pointsAgainst": 10,
+          "avgRings": 1032.28
+        }
+      ],
+      "matchList": [
         {
           "turnNumber": 6,
           "date": "2026-07-31",
@@ -257,67 +319,6 @@
             ]
           }
         }
-      ],
-      "totalTurns": 6,
-      "playedTurns": 6,
-      "pointsFor": 0,
-      "pointsAgainst": 10,
-      "avgRings": 1032.28,
-      "shooters": [
-        {
-          "name": "Schwarz, Paul",
-          "count": 4,
-          "avg": 366.79999999999995,
-          "best": "380,7"
-        },
-        {
-          "name": "Vogel, Christian",
-          "count": 5,
-          "avg": 346.3,
-          "best": "363,2"
-        },
-        {
-          "name": "Meyer, Gerhard",
-          "count": 3,
-          "avg": 336.3,
-          "best": "348,7"
-        },
-        {
-          "name": "Weigand, Erich",
-          "count": 6,
-          "avg": 333.2666666666667,
-          "best": "354,8"
-        }
-      ],
-      "table": [
-        {
-          "team": "Kgl.priv.Schützengilde Burgbernheim 1",
-          "matches": 5,
-          "pointsFor": 10,
-          "pointsAgainst": 0,
-          "avgRings": 1163.56
-        },
-        {
-          "team": "SG 1718 Obernzenn e.V. 2",
-          "matches": 5,
-          "pointsFor": 6,
-          "pointsAgainst": 4,
-          "avgRings": 1148.52
-        },
-        {
-          "team": "SG 1824 Ipsheim e.V. 2",
-          "matches": 5,
-          "pointsFor": 4,
-          "pointsAgainst": 6,
-          "avgRings": 1088.58
-        },
-        {
-          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-          "matches": 5,
-          "pointsFor": 0,
-          "pointsAgainst": 10,
-          "avgRings": 1032.28
-        }
       ]
     },
     {
@@ -327,7 +328,82 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 1,
       "totalTeams": 5,
-      "matches": [
+      "matches": 8,
+      "totalTurns": 10,
+      "playedTurns": 10,
+      "pointsFor": 14,
+      "pointsAgainst": 2,
+      "avgRings": 911.425,
+      "shooters": [
+        {
+          "name": "Pehl, Wilhelm",
+          "count": 8,
+          "avg": 307.175,
+          "best": "309,9"
+        },
+        {
+          "name": "Geißendörfer, Erich",
+          "count": 8,
+          "avg": 303.98749999999995,
+          "best": "308,3"
+        },
+        {
+          "name": "Vogel, Werner",
+          "count": 8,
+          "avg": 300.2625,
+          "best": "302,5"
+        },
+        {
+          "name": "Schwemmer, Willi",
+          "count": 6,
+          "avg": 290.7833333333333,
+          "best": "294,6"
+        },
+        {
+          "name": "Teufel, Horst",
+          "count": 3,
+          "avg": 290.56666666666666,
+          "best": "293,8"
+        }
+      ],
+      "table": [
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 8,
+          "pointsFor": 14,
+          "pointsAgainst": 2,
+          "avgRings": 911.42
+        },
+        {
+          "team": "SSV Welbhausen 1",
+          "matches": 8,
+          "pointsFor": 12,
+          "pointsAgainst": 4,
+          "avgRings": 904.45
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 2",
+          "matches": 8,
+          "pointsFor": 8,
+          "pointsAgainst": 8,
+          "avgRings": 898.39
+        },
+        {
+          "team": "Kgl.priv.SV 1864 Marktbergel 1",
+          "matches": 8,
+          "pointsFor": 6,
+          "pointsAgainst": 10,
+          "avgRings": 903.46
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "matches": 8,
+          "pointsFor": 0,
+          "pointsAgainst": 16,
+          "avgRings": 877.62
+        }
+      ],
+      "matchList": [
         {
           "turnNumber": 1,
           "date": "2025-10-17",
@@ -708,80 +784,6 @@
             ]
           }
         }
-      ],
-      "totalTurns": 10,
-      "playedTurns": 10,
-      "pointsFor": 14,
-      "pointsAgainst": 2,
-      "avgRings": 911.425,
-      "shooters": [
-        {
-          "name": "Pehl, Wilhelm",
-          "count": 8,
-          "avg": 307.175,
-          "best": "309,9"
-        },
-        {
-          "name": "Geißendörfer, Erich",
-          "count": 8,
-          "avg": 303.98749999999995,
-          "best": "308,3"
-        },
-        {
-          "name": "Vogel, Werner",
-          "count": 8,
-          "avg": 300.2625,
-          "best": "302,5"
-        },
-        {
-          "name": "Schwemmer, Willi",
-          "count": 6,
-          "avg": 290.7833333333333,
-          "best": "294,6"
-        },
-        {
-          "name": "Teufel, Horst",
-          "count": 3,
-          "avg": 290.56666666666666,
-          "best": "293,8"
-        }
-      ],
-      "table": [
-        {
-          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-          "matches": 8,
-          "pointsFor": 14,
-          "pointsAgainst": 2,
-          "avgRings": 911.42
-        },
-        {
-          "team": "SSV Welbhausen 1",
-          "matches": 8,
-          "pointsFor": 12,
-          "pointsAgainst": 4,
-          "avgRings": 904.45
-        },
-        {
-          "team": "Kgl.priv.Schützengilde Burgbernheim 2",
-          "matches": 8,
-          "pointsFor": 8,
-          "pointsAgainst": 8,
-          "avgRings": 898.39
-        },
-        {
-          "team": "Kgl.priv.SV 1864 Marktbergel 1",
-          "matches": 8,
-          "pointsFor": 6,
-          "pointsAgainst": 10,
-          "avgRings": 903.46
-        },
-        {
-          "team": "Kgl.priv.Schützengilde Burgbernheim 3",
-          "matches": 8,
-          "pointsFor": 0,
-          "pointsAgainst": 16,
-          "avgRings": 877.62
-        }
       ]
     },
     {
@@ -791,7 +793,83 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 5,
       "totalTeams": 6,
-      "matches": [
+      "matches": 10,
+      "totalTurns": 10,
+      "playedTurns": 10,
+      "pointsFor": 8,
+      "pointsAgainst": 12,
+      "avgRings": 1404.3,
+      "shooters": [
+        {
+          "name": "Kelp, Norbert",
+          "count": 10,
+          "avg": 354.4,
+          "best": "359"
+        },
+        {
+          "name": "Vogel, Christian",
+          "count": 10,
+          "avg": 354.2,
+          "best": "365"
+        },
+        {
+          "name": "Weigand, Kerstin",
+          "count": 10,
+          "avg": 351.4,
+          "best": "366"
+        },
+        {
+          "name": "Schmidt, Steffen",
+          "count": 10,
+          "avg": 344.3,
+          "best": "348"
+        }
+      ],
+      "table": [
+        {
+          "team": "Bürgersch.Verein 1952 Gollhofen 2",
+          "matches": 10,
+          "pointsFor": 18,
+          "pointsAgainst": 2,
+          "avgRings": 1439.1
+        },
+        {
+          "team": "SV 1880 Markt Bibart e.V. 1",
+          "matches": 10,
+          "pointsFor": 14,
+          "pointsAgainst": 6,
+          "avgRings": 1436.3
+        },
+        {
+          "team": "SG 1718 Obernzenn e.V. 2",
+          "matches": 10,
+          "pointsFor": 12,
+          "pointsAgainst": 8,
+          "avgRings": 1425.9
+        },
+        {
+          "team": "SV 1954 Langensteinach e.V. 2",
+          "matches": 10,
+          "pointsFor": 8,
+          "pointsAgainst": 12,
+          "avgRings": 1413.4
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 10,
+          "pointsFor": 8,
+          "pointsAgainst": 12,
+          "avgRings": 1404.3
+        },
+        {
+          "team": "SV 1889 Ickelheim e.V. 5",
+          "matches": 10,
+          "pointsFor": 0,
+          "pointsAgainst": 20,
+          "avgRings": 1349.9
+        }
+      ],
+      "matchList": [
         {
           "turnNumber": 1,
           "date": "2025-10-09",
@@ -1298,81 +1376,6 @@
             ]
           }
         }
-      ],
-      "totalTurns": 10,
-      "playedTurns": 10,
-      "pointsFor": 8,
-      "pointsAgainst": 12,
-      "avgRings": 1404.3,
-      "shooters": [
-        {
-          "name": "Kelp, Norbert",
-          "count": 10,
-          "avg": 354.4,
-          "best": "359"
-        },
-        {
-          "name": "Vogel, Christian",
-          "count": 10,
-          "avg": 354.2,
-          "best": "365"
-        },
-        {
-          "name": "Weigand, Kerstin",
-          "count": 10,
-          "avg": 351.4,
-          "best": "366"
-        },
-        {
-          "name": "Schmidt, Steffen",
-          "count": 10,
-          "avg": 344.3,
-          "best": "348"
-        }
-      ],
-      "table": [
-        {
-          "team": "Bürgersch.Verein 1952 Gollhofen 2",
-          "matches": 10,
-          "pointsFor": 18,
-          "pointsAgainst": 2,
-          "avgRings": 1439.1
-        },
-        {
-          "team": "SV 1880 Markt Bibart e.V. 1",
-          "matches": 10,
-          "pointsFor": 14,
-          "pointsAgainst": 6,
-          "avgRings": 1436.3
-        },
-        {
-          "team": "SG 1718 Obernzenn e.V. 2",
-          "matches": 10,
-          "pointsFor": 12,
-          "pointsAgainst": 8,
-          "avgRings": 1425.9
-        },
-        {
-          "team": "SV 1954 Langensteinach e.V. 2",
-          "matches": 10,
-          "pointsFor": 8,
-          "pointsAgainst": 12,
-          "avgRings": 1413.4
-        },
-        {
-          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-          "matches": 10,
-          "pointsFor": 8,
-          "pointsAgainst": 12,
-          "avgRings": 1404.3
-        },
-        {
-          "team": "SV 1889 Ickelheim e.V. 5",
-          "matches": 10,
-          "pointsFor": 0,
-          "pointsAgainst": 20,
-          "avgRings": 1349.9
-        }
       ]
     }
   ],
@@ -1384,7 +1387,70 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 4,
       "totalTeams": 5,
-      "matches": [
+      "matches": 4,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 2,
+      "pointsAgainst": 6,
+      "avgRings": 909.25,
+      "shooters": [
+        {
+          "name": "Geißendörfer, Erich",
+          "count": 4,
+          "avg": 307.75,
+          "best": "309,8"
+        },
+        {
+          "name": "Pehl, Wilhelm",
+          "count": 4,
+          "avg": 302.875,
+          "best": "305,5"
+        },
+        {
+          "name": "Vogel, Werner",
+          "count": 4,
+          "avg": 298.625,
+          "best": "303,1"
+        }
+      ],
+      "table": [
+        {
+          "team": "SG 1872 Kaubenheim e.V. 1",
+          "matches": 4,
+          "pointsFor": 8,
+          "pointsAgainst": 0,
+          "avgRings": 925.45
+        },
+        {
+          "team": "Kgl.priv.SG 1463 Bad Windsheim 1",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 925.08
+        },
+        {
+          "team": "SG 1824 Ipsheim e.V. 1",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 922.48
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 909.25
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "matches": 4,
+          "pointsFor": 0,
+          "pointsAgainst": 8,
+          "avgRings": 896.08
+        }
+      ],
+      "matchList": [
         {
           "turnNumber": 10,
           "date": "2027-04-09",
@@ -1597,68 +1663,6 @@
             ]
           }
         }
-      ],
-      "totalTurns": 10,
-      "playedTurns": 5,
-      "pointsFor": 2,
-      "pointsAgainst": 6,
-      "avgRings": 909.25,
-      "shooters": [
-        {
-          "name": "Geißendörfer, Erich",
-          "count": 4,
-          "avg": 307.75,
-          "best": "309,8"
-        },
-        {
-          "name": "Pehl, Wilhelm",
-          "count": 4,
-          "avg": 302.875,
-          "best": "305,5"
-        },
-        {
-          "name": "Vogel, Werner",
-          "count": 4,
-          "avg": 298.625,
-          "best": "303,1"
-        }
-      ],
-      "table": [
-        {
-          "team": "SG 1872 Kaubenheim e.V. 1",
-          "matches": 4,
-          "pointsFor": 8,
-          "pointsAgainst": 0,
-          "avgRings": 925.45
-        },
-        {
-          "team": "Kgl.priv.SG 1463 Bad Windsheim 1",
-          "matches": 4,
-          "pointsFor": 6,
-          "pointsAgainst": 2,
-          "avgRings": 925.08
-        },
-        {
-          "team": "SG 1824 Ipsheim e.V. 1",
-          "matches": 4,
-          "pointsFor": 4,
-          "pointsAgainst": 4,
-          "avgRings": 922.48
-        },
-        {
-          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-          "matches": 4,
-          "pointsFor": 2,
-          "pointsAgainst": 6,
-          "avgRings": 909.25
-        },
-        {
-          "team": "Kgl.priv.Schützengilde Burgbernheim 1",
-          "matches": 4,
-          "pointsFor": 0,
-          "pointsAgainst": 8,
-          "avgRings": 896.08
-        }
       ]
     },
     {
@@ -1668,7 +1672,77 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 2",
       "rank": 2,
       "totalTeams": 6,
-      "matches": [
+      "matches": 5,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 6,
+      "pointsAgainst": 4,
+      "avgRings": 882.6,
+      "shooters": [
+        {
+          "name": "Kaaden, Martin",
+          "count": 5,
+          "avg": 302.72,
+          "best": "308,7"
+        },
+        {
+          "name": "Weigand, Erich",
+          "count": 5,
+          "avg": 291.68,
+          "best": "297,3"
+        },
+        {
+          "name": "Käfer, Volker",
+          "count": 5,
+          "avg": 288.20000000000005,
+          "best": "294,3"
+        }
+      ],
+      "table": [
+        {
+          "team": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+          "matches": 5,
+          "pointsFor": 10,
+          "pointsAgainst": 0,
+          "avgRings": 903.36
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "matches": 5,
+          "pointsFor": 6,
+          "pointsAgainst": 4,
+          "avgRings": 882.6
+        },
+        {
+          "team": "Bürgersch.Verein 1952 Gollhofen 1",
+          "matches": 5,
+          "pointsFor": 6,
+          "pointsAgainst": 4,
+          "avgRings": 879.78
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "matches": 5,
+          "pointsFor": 4,
+          "pointsAgainst": 6,
+          "avgRings": 871.84
+        },
+        {
+          "team": "Kgl.priv.SG 1463 Bad Windsheim 2",
+          "matches": 5,
+          "pointsFor": 4,
+          "pointsAgainst": 6,
+          "avgRings": 862.0
+        },
+        {
+          "team": "SG 1965 e.V. Sugenheim 1",
+          "matches": 5,
+          "pointsFor": 0,
+          "pointsAgainst": 10,
+          "avgRings": 803.32
+        }
+      ],
+      "matchList": [
         {
           "turnNumber": 10,
           "date": "2027-04-09",
@@ -1934,75 +2008,6 @@
             ]
           }
         }
-      ],
-      "totalTurns": 10,
-      "playedTurns": 5,
-      "pointsFor": 6,
-      "pointsAgainst": 4,
-      "avgRings": 882.6,
-      "shooters": [
-        {
-          "name": "Kaaden, Martin",
-          "count": 5,
-          "avg": 302.72,
-          "best": "308,7"
-        },
-        {
-          "name": "Weigand, Erich",
-          "count": 5,
-          "avg": 291.68,
-          "best": "297,3"
-        },
-        {
-          "name": "Käfer, Volker",
-          "count": 5,
-          "avg": 288.20000000000005,
-          "best": "294,3"
-        }
-      ],
-      "table": [
-        {
-          "team": "Kgl.priv.Schützenges.1604 Uffenheim 1",
-          "matches": 5,
-          "pointsFor": 10,
-          "pointsAgainst": 0,
-          "avgRings": 903.36
-        },
-        {
-          "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-          "matches": 5,
-          "pointsFor": 6,
-          "pointsAgainst": 4,
-          "avgRings": 882.6
-        },
-        {
-          "team": "Bürgersch.Verein 1952 Gollhofen 1",
-          "matches": 5,
-          "pointsFor": 6,
-          "pointsAgainst": 4,
-          "avgRings": 879.78
-        },
-        {
-          "team": "Kgl.priv.Schützengilde Burgbernheim 3",
-          "matches": 5,
-          "pointsFor": 4,
-          "pointsAgainst": 6,
-          "avgRings": 871.84
-        },
-        {
-          "team": "Kgl.priv.SG 1463 Bad Windsheim 2",
-          "matches": 5,
-          "pointsFor": 4,
-          "pointsAgainst": 6,
-          "avgRings": 862.0
-        },
-        {
-          "team": "SG 1965 e.V. Sugenheim 1",
-          "matches": 5,
-          "pointsFor": 0,
-          "pointsAgainst": 10,
-          "avgRings": 803.32
-        }
       ]
     },
     {
@@ -2012,7 +2017,83 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 4,
       "totalTeams": 6,
-      "matches": [
+      "matches": 4,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 4,
+      "pointsAgainst": 4,
+      "avgRings": 1402.5,
+      "shooters": [
+        {
+          "name": "Vogel, Christian",
+          "count": 5,
+          "avg": 356.6,
+          "best": "364"
+        },
+        {
+          "name": "Kelp, Norbert",
+          "count": 5,
+          "avg": 353.6,
+          "best": "359"
+        },
+        {
+          "name": "Weigand, Kerstin",
+          "count": 5,
+          "avg": 353.2,
+          "best": "360"
+        },
+        {
+          "name": "Schmidt, Steffen",
+          "count": 5,
+          "avg": 341.0,
+          "best": "347"
+        }
+      ],
+      "table": [
+        {
+          "team": "SG 1718 Obernzenn e.V. 2",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1447.5
+        },
+        {
+          "team": "SV 1880 Markt Bibart e.V. 1",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1415.0
+        },
+        {
+          "team": "SG 1730 Markt Lenkersheim 1",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 1405.75
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 1402.5
+        },
+        {
+          "team": "SV 1954 Langensteinach e.V. 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1407.75
+        },
+        {
+          "team": "SV 1954 Custenlohr-Pfeinach 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1395.25
+        }
+      ],
+      "matchList": [
         {
           "turnNumber": 10,
           "date": "2027-04-15",
@@ -2318,81 +2399,6 @@
             ]
           }
         }
-      ],
-      "totalTurns": 10,
-      "playedTurns": 5,
-      "pointsFor": 4,
-      "pointsAgainst": 4,
-      "avgRings": 1402.5,
-      "shooters": [
-        {
-          "name": "Vogel, Christian",
-          "count": 5,
-          "avg": 356.6,
-          "best": "364"
-        },
-        {
-          "name": "Kelp, Norbert",
-          "count": 5,
-          "avg": 353.6,
-          "best": "359"
-        },
-        {
-          "name": "Weigand, Kerstin",
-          "count": 5,
-          "avg": 353.2,
-          "best": "360"
-        },
-        {
-          "name": "Schmidt, Steffen",
-          "count": 5,
-          "avg": 341.0,
-          "best": "347"
-        }
-      ],
-      "table": [
-        {
-          "team": "SG 1718 Obernzenn e.V. 2",
-          "matches": 4,
-          "pointsFor": 6,
-          "pointsAgainst": 2,
-          "avgRings": 1447.5
-        },
-        {
-          "team": "SV 1880 Markt Bibart e.V. 1",
-          "matches": 4,
-          "pointsFor": 6,
-          "pointsAgainst": 2,
-          "avgRings": 1415.0
-        },
-        {
-          "team": "SG 1730 Markt Lenkersheim 1",
-          "matches": 4,
-          "pointsFor": 4,
-          "pointsAgainst": 4,
-          "avgRings": 1405.75
-        },
-        {
-          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-          "matches": 4,
-          "pointsFor": 4,
-          "pointsAgainst": 4,
-          "avgRings": 1402.5
-        },
-        {
-          "team": "SV 1954 Langensteinach e.V. 2",
-          "matches": 4,
-          "pointsFor": 2,
-          "pointsAgainst": 6,
-          "avgRings": 1407.75
-        },
-        {
-          "team": "SV 1954 Custenlohr-Pfeinach 2",
-          "matches": 4,
-          "pointsFor": 2,
-          "pointsAgainst": 6,
-          "avgRings": 1395.25
-        }
       ]
     },
     {
@@ -2402,7 +2408,76 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 2",
       "rank": 4,
       "totalTeams": 5,
-      "matches": [
+      "matches": 4,
+      "totalTurns": 10,
+      "playedTurns": 5,
+      "pointsFor": 2,
+      "pointsAgainst": 6,
+      "avgRings": 1209.5,
+      "shooters": [
+        {
+          "name": "Grünes, Sven",
+          "count": 4,
+          "avg": 347.0,
+          "best": "356"
+        },
+        {
+          "name": "Schwarz, Paul",
+          "count": 4,
+          "avg": 332.5,
+          "best": "340"
+        },
+        {
+          "name": "Karr, Milena",
+          "count": 4,
+          "avg": 285.25,
+          "best": "328"
+        },
+        {
+          "name": "Urban, Sophia",
+          "count": 4,
+          "avg": 244.75,
+          "best": "253"
+        }
+      ],
+      "table": [
+        {
+          "team": "SV 1910 Adelhofen 2",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1265.75
+        },
+        {
+          "team": "Kgl.priv.SV 1864 Marktbergel 3",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1098.5
+        },
+        {
+          "team": "Bürgersch.Verein 1952 Gollhofen 5",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 1247.0
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1209.5
+        },
+        {
+          "team": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1146.75
+        }
+      ],
+      "matchList": [
         {
           "turnNumber": 10,
           "date": "2027-04-08",
@@ -2647,74 +2722,6 @@
             ]
           }
         }
-      ],
-      "totalTurns": 10,
-      "playedTurns": 5,
-      "pointsFor": 2,
-      "pointsAgainst": 6,
-      "avgRings": 1209.5,
-      "shooters": [
-        {
-          "name": "Grünes, Sven",
-          "count": 4,
-          "avg": 347.0,
-          "best": "356"
-        },
-        {
-          "name": "Schwarz, Paul",
-          "count": 4,
-          "avg": 332.5,
-          "best": "340"
-        },
-        {
-          "name": "Karr, Milena",
-          "count": 4,
-          "avg": 285.25,
-          "best": "328"
-        },
-        {
-          "name": "Urban, Sophia",
-          "count": 4,
-          "avg": 244.75,
-          "best": "253"
-        }
-      ],
-      "table": [
-        {
-          "team": "SV 1910 Adelhofen 2",
-          "matches": 4,
-          "pointsFor": 6,
-          "pointsAgainst": 2,
-          "avgRings": 1265.75
-        },
-        {
-          "team": "Kgl.priv.SV 1864 Marktbergel 3",
-          "matches": 4,
-          "pointsFor": 6,
-          "pointsAgainst": 2,
-          "avgRings": 1098.5
-        },
-        {
-          "team": "Bürgersch.Verein 1952 Gollhofen 5",
-          "matches": 4,
-          "pointsFor": 4,
-          "pointsAgainst": 4,
-          "avgRings": 1247.0
-        },
-        {
-          "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-          "matches": 4,
-          "pointsFor": 2,
-          "pointsAgainst": 6,
-          "avgRings": 1209.5
-        },
-        {
-          "team": "Sport-SV Herrnberchtheim, Schützenabt. 2",
-          "matches": 4,
-          "pointsFor": 2,
-          "pointsAgainst": 6,
-          "avgRings": 1146.75
-        }
       ]
     }
   ],
@@ -2737,5 +2744,1889 @@
     "Weigand, Erich",
     "Weigand, Kerstin"
   ],
-  "updated_at": "16.12.2026, 00:22 Uhr"
+  "shooter_history": {
+    "Kelp, Norbert": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-12-10",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 348.0,
+        "scoreStr": "348",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-26",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Custenlohr-Pfeinach 2",
+        "score": 350.0,
+        "scoreStr": "350",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-12",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 359.0,
+        "scoreStr": "359",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-29",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1730 Markt Lenkersheim 1",
+        "score": 353.0,
+        "scoreStr": "353",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-15",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-04-09",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 355.0,
+        "scoreStr": "355",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-26",
+        "turnNumber": 9,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-12",
+        "turnNumber": 8,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-26",
+        "turnNumber": 7,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-12",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 351.0,
+        "scoreStr": "351",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 359.0,
+        "scoreStr": "359",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 355.0,
+        "scoreStr": "355",
+        "isCurrent": false
+      }
+    ],
+    "Weigand, Kerstin": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-12-10",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-26",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Custenlohr-Pfeinach 2",
+        "score": 360.0,
+        "scoreStr": "360",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-12",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 347.0,
+        "scoreStr": "347",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-29",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1730 Markt Lenkersheim 1",
+        "score": 350.0,
+        "scoreStr": "350",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-15",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 351.0,
+        "scoreStr": "351",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-04-09",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 354.0,
+        "scoreStr": "354",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-26",
+        "turnNumber": 9,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 338.0,
+        "scoreStr": "338",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-12",
+        "turnNumber": 8,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 366.0,
+        "scoreStr": "366",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-26",
+        "turnNumber": 7,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-12",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 351.0,
+        "scoreStr": "351",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 343.0,
+        "scoreStr": "343",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 359.0,
+        "scoreStr": "359",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 352.0,
+        "scoreStr": "352",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 351.0,
+        "scoreStr": "351",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 354.0,
+        "scoreStr": "354",
+        "isCurrent": false
+      }
+    ],
+    "Vogel, Christian": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-12-10",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 359.0,
+        "scoreStr": "359",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-26",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Custenlohr-Pfeinach 2",
+        "score": 364.0,
+        "scoreStr": "364",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-12",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 354.0,
+        "scoreStr": "354",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-29",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1730 Markt Lenkersheim 1",
+        "score": 357.0,
+        "scoreStr": "357",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-15",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 349.0,
+        "scoreStr": "349",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-31",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 345.7,
+        "scoreStr": "345,7",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-17",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 341.0,
+        "scoreStr": "341",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-03",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 346.4,
+        "scoreStr": "346,4",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-06-19",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 363.2,
+        "scoreStr": "363,2",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-06-05",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 335.2,
+        "scoreStr": "335,2",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-04-09",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 363.0,
+        "scoreStr": "363",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-26",
+        "turnNumber": 9,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 365.0,
+        "scoreStr": "365",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-12",
+        "turnNumber": 8,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 354.0,
+        "scoreStr": "354",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-26",
+        "turnNumber": 7,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-12",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 361.0,
+        "scoreStr": "361",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 333.0,
+        "scoreStr": "333",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 348.0,
+        "scoreStr": "348",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 356.0,
+        "scoreStr": "356",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 358.0,
+        "scoreStr": "358",
+        "isCurrent": false
+      }
+    ],
+    "Schmidt, Steffen": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-12-10",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 347.0,
+        "scoreStr": "347",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-26",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Custenlohr-Pfeinach 2",
+        "score": 338.0,
+        "scoreStr": "338",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-11-12",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-29",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1730 Markt Lenkersheim 1",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-10-15",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 328.0,
+        "scoreStr": "328",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-04-09",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 344.0,
+        "scoreStr": "344",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-26",
+        "turnNumber": 9,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 335.0,
+        "scoreStr": "335",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-03-12",
+        "turnNumber": 8,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 344.0,
+        "scoreStr": "344",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-26",
+        "turnNumber": 7,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 348.0,
+        "scoreStr": "348",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2026-02-12",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 344.0,
+        "scoreStr": "344",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1880 Markt Bibart e.V. 1",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1954 Langensteinach e.V. 2",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 2",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 344.0,
+        "scoreStr": "344",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG offene Klasse 2025/2026",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse 1",
+        "date": "2025-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SV 1889 Ickelheim e.V. 5",
+        "score": 346.0,
+        "scoreStr": "346",
+        "isCurrent": false
+      }
+    ],
+    "Grünes, Sven": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 356.0,
+        "scoreStr": "356",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 351.0,
+        "scoreStr": "351",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 340.0,
+        "scoreStr": "340",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 341.0,
+        "scoreStr": "341",
+        "isCurrent": true
+      }
+    ],
+    "Schwarz, Paul": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 339.0,
+        "scoreStr": "339",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 322.0,
+        "scoreStr": "322",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 329.0,
+        "scoreStr": "329",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 340.0,
+        "scoreStr": "340",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-31",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 366.8,
+        "scoreStr": "366,8",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-17",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 380.7,
+        "scoreStr": "380,7",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-03",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 353.3,
+        "scoreStr": "353,3",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-05-22",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 366.4,
+        "scoreStr": "366,4",
+        "isCurrent": false
+      }
+    ],
+    "Urban, Sophia": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 244.0,
+        "scoreStr": "244",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 253.0,
+        "scoreStr": "253",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 241.0,
+        "scoreStr": "241",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 241.0,
+        "scoreStr": "241",
+        "isCurrent": true
+      }
+    ],
+    "Karr, Milena": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 279.0,
+        "scoreStr": "279",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 328.0,
+        "scoreStr": "328",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 239.0,
+        "scoreStr": "239",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 295.0,
+        "scoreStr": "295",
+        "isCurrent": true
+      }
+    ],
+    "Pehl, Wilhelm": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 1",
+        "score": 305.3,
+        "scoreStr": "305,3",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 304.9,
+        "scoreStr": "304,9",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1872 Kaubenheim e.V. 1",
+        "score": 295.8,
+        "scoreStr": "295,8",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 1",
+        "score": 305.5,
+        "scoreStr": "305,5",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-04-03",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 308.1,
+        "scoreStr": "308,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-03-20",
+        "turnNumber": 9,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 2",
+        "score": 302.3,
+        "scoreStr": "302,3",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-02-20",
+        "turnNumber": 7,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 309.9,
+        "scoreStr": "309,9",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-02-06",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 307.4,
+        "scoreStr": "307,4",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-12-12",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 307.1,
+        "scoreStr": "307,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-11-28",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 2",
+        "score": 308.0,
+        "scoreStr": "308",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-31",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 307.6,
+        "scoreStr": "307,6",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-17",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 307.0,
+        "scoreStr": "307",
+        "isCurrent": false
+      }
+    ],
+    "Geißendörfer, Erich": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 1",
+        "score": 306.5,
+        "scoreStr": "306,5",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 308.8,
+        "scoreStr": "308,8",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1872 Kaubenheim e.V. 1",
+        "score": 309.8,
+        "scoreStr": "309,8",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 1",
+        "score": 305.9,
+        "scoreStr": "305,9",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-04-03",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 302.2,
+        "scoreStr": "302,2",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-03-20",
+        "turnNumber": 9,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 2",
+        "score": 302.2,
+        "scoreStr": "302,2",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-02-20",
+        "turnNumber": 7,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 305.8,
+        "scoreStr": "305,8",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-02-06",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 308.3,
+        "scoreStr": "308,3",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-12-12",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 303.4,
+        "scoreStr": "303,4",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-11-28",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 2",
+        "score": 303.0,
+        "scoreStr": "303",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-31",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 306.1,
+        "scoreStr": "306,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-17",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 300.9,
+        "scoreStr": "300,9",
+        "isCurrent": false
+      }
+    ],
+    "Vogel, Werner": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 1",
+        "score": 292.6,
+        "scoreStr": "292,6",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 303.1,
+        "scoreStr": "303,1",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1872 Kaubenheim e.V. 1",
+        "score": 301.0,
+        "scoreStr": "301",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 2",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 1",
+        "score": 297.8,
+        "scoreStr": "297,8",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-04-03",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 299.1,
+        "scoreStr": "299,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-03-20",
+        "turnNumber": 9,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 2",
+        "score": 301.1,
+        "scoreStr": "301,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-02-20",
+        "turnNumber": 7,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 301.8,
+        "scoreStr": "301,8",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-02-06",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 302.5,
+        "scoreStr": "302,5",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-12-12",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 302.1,
+        "scoreStr": "302,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-11-28",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 2",
+        "score": 298.1,
+        "scoreStr": "298,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-31",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 299.0,
+        "scoreStr": "299",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-17",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 298.4,
+        "scoreStr": "298,4",
+        "isCurrent": false
+      }
+    ],
+    "Kaaden, Martin": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 308.7,
+        "scoreStr": "308,7",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SG 1965 e.V. Sugenheim 1",
+        "score": 303.2,
+        "scoreStr": "303,2",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 2",
+        "score": 297.8,
+        "scoreStr": "297,8",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+        "score": 299.7,
+        "scoreStr": "299,7",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 1",
+        "score": 304.2,
+        "scoreStr": "304,2",
+        "isCurrent": true
+      }
+    ],
+    "Käfer, Volker": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 294.3,
+        "scoreStr": "294,3",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SG 1965 e.V. Sugenheim 1",
+        "score": 291.1,
+        "scoreStr": "291,1",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 2",
+        "score": 288.2,
+        "scoreStr": "288,2",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+        "score": 290.1,
+        "scoreStr": "290,1",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 1",
+        "score": 277.3,
+        "scoreStr": "277,3",
+        "isCurrent": true
+      }
+    ],
+    "Weigand, Erich": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 297.3,
+        "scoreStr": "297,3",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SG 1965 e.V. Sugenheim 1",
+        "score": 297.0,
+        "scoreStr": "297",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 2",
+        "score": 282.4,
+        "scoreStr": "282,4",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+        "score": 295.6,
+        "scoreStr": "295,6",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 1",
+        "score": 286.1,
+        "scoreStr": "286,1",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-31",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 333.3,
+        "scoreStr": "333,3",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-17",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 299.1,
+        "scoreStr": "299,1",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-03",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 347.9,
+        "scoreStr": "347,9",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-06-19",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 345.0,
+        "scoreStr": "345",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-06-05",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 319.5,
+        "scoreStr": "319,5",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-05-22",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 354.8,
+        "scoreStr": "354,8",
+        "isCurrent": false
+      }
+    ],
+    "Meyer, Gerhard": [
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-06-19",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 322.2,
+        "scoreStr": "322,2",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-06-05",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 338.0,
+        "scoreStr": "338",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-05-22",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 348.7,
+        "scoreStr": "348,7",
+        "isCurrent": false
+      }
+    ],
+    "Teufel, Horst": [
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-04-03",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 293.8,
+        "scoreStr": "293,8",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-31",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 287.6,
+        "scoreStr": "287,6",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-17",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 290.3,
+        "scoreStr": "290,3",
+        "isCurrent": false
+      }
+    ],
+    "Schwemmer, Willi": [
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-04-03",
+        "turnNumber": 10,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 294.6,
+        "scoreStr": "294,6",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2026-02-06",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 292.7,
+        "scoreStr": "292,7",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-12-12",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 1",
+        "score": 286.9,
+        "scoreStr": "286,9",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-11-28",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 2",
+        "score": 292.9,
+        "scoreStr": "292,9",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-31",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SSV Welbhausen 1",
+        "score": 291.9,
+        "scoreStr": "291,9",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK LG Auflage 2025/2026",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 3",
+        "date": "2025-10-17",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 285.7,
+        "scoreStr": "285,7",
+        "isCurrent": false
+      }
+    ]
+  },
+  "updated_at": "16.12.2026, 00:30 Uhr"
 }
