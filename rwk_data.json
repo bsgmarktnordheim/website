@@ -10,7 +10,254 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 4,
       "totalTeams": 4,
-      "matches": 5,
+      "matches": [
+        {
+          "turnNumber": 6,
+          "date": "2026-07-31",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SG 1718 Obernzenn e.V. 2",
+          "rings1": "1045,8",
+          "rings2": "1142,8",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Weigand, Erich",
+                "score": "333,3"
+              },
+              {
+                "name": "Schwarz, Paul",
+                "score": "366,8"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "345,7"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Lindner, Reinhold",
+                "score": "390,1"
+              },
+              {
+                "name": "Müller, Albrecht",
+                "score": "379,1"
+              },
+              {
+                "name": "Homeier, Michael",
+                "score": "373,6"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 5,
+          "date": "2026-07-17",
+          "resultAvailable": true,
+          "team1": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1172,4",
+          "rings2": "1020,8",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Ott, Marvin",
+                "score": "409,6"
+              },
+              {
+                "name": "Oeser, Sylvia",
+                "score": "389,5"
+              },
+              {
+                "name": "Angermann, Thorsten",
+                "score": "373,3"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Weigand, Erich",
+                "score": "299,1"
+              },
+              {
+                "name": "Schwarz, Paul",
+                "score": "380,7"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "341"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 4,
+          "date": "2026-07-03",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SG 1824 Ipsheim e.V. 2",
+          "rings1": "1047,6",
+          "rings2": "1089,4",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Weigand, Erich",
+                "score": "347,9"
+              },
+              {
+                "name": "Schwarz, Paul",
+                "score": "353,3"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "346,4"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Greulich, Martin",
+                "score": "363,1"
+              },
+              {
+                "name": "Übler, Jürgen",
+                "score": "381,4"
+              },
+              {
+                "name": "Knörr, Markus",
+                "score": "344,9"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 3,
+          "date": "2026-06-19",
+          "resultAvailable": true,
+          "team1": "SG 1718 Obernzenn e.V. 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1158,9",
+          "rings2": "1030,4",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Lindner, Reinhold",
+                "score": "395,8"
+              },
+              {
+                "name": "Müller, Albrecht",
+                "score": "381,3"
+              },
+              {
+                "name": "Meixner, Nicola",
+                "score": "381,8"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Weigand, Erich",
+                "score": "345"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "363,2"
+              },
+              {
+                "name": "Meyer, Gerhard",
+                "score": "322,2"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 2,
+          "date": "2026-06-05",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "rings1": "992,7",
+          "rings2": "1155,3",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Meyer, Gerhard",
+                "score": "338"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "335,2"
+              },
+              {
+                "name": "Weigand, Erich",
+                "score": "319,5"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Ott, Marvin",
+                "score": "411,1"
+              },
+              {
+                "name": "Becker, Willi",
+                "score": "386"
+              },
+              {
+                "name": "Ensenberger, Jonas",
+                "score": "358,2"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 1,
+          "date": "2026-05-22",
+          "resultAvailable": true,
+          "team1": "SG 1824 Ipsheim e.V. 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1093,9",
+          "rings2": "1069,9",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Greulich, Martin",
+                "score": "364,3"
+              },
+              {
+                "name": "Übler, Jürgen",
+                "score": "384,9"
+              },
+              {
+                "name": "Knörr, Markus",
+                "score": "344,7"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Weigand, Erich",
+                "score": "354,8"
+              },
+              {
+                "name": "Schwarz, Paul",
+                "score": "366,4"
+              },
+              {
+                "name": "Meyer, Gerhard",
+                "score": "348,7"
+              }
+            ]
+          }
+        }
+      ],
       "totalTurns": 6,
       "playedTurns": 6,
       "pointsFor": 0,
@@ -41,6 +288,36 @@
           "avg": 333.2666666666667,
           "best": "354,8"
         }
+      ],
+      "table": [
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "matches": 5,
+          "pointsFor": 10,
+          "pointsAgainst": 0,
+          "avgRings": 1163.56
+        },
+        {
+          "team": "SG 1718 Obernzenn e.V. 2",
+          "matches": 5,
+          "pointsFor": 6,
+          "pointsAgainst": 4,
+          "avgRings": 1148.52
+        },
+        {
+          "team": "SG 1824 Ipsheim e.V. 2",
+          "matches": 5,
+          "pointsFor": 4,
+          "pointsAgainst": 6,
+          "avgRings": 1088.58
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 5,
+          "pointsFor": 0,
+          "pointsAgainst": 10,
+          "avgRings": 1032.28
+        }
       ]
     },
     {
@@ -50,7 +327,388 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 1,
       "totalTeams": 5,
-      "matches": 8,
+      "matches": [
+        {
+          "turnNumber": 1,
+          "date": "2025-10-17",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "rings1": "906,3",
+          "rings2": "886,4",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "307"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "300,9"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "298,4"
+              },
+              {
+                "name": "Teufel, Horst",
+                "score": "290,3"
+              },
+              {
+                "name": "Schwemmer, Willi",
+                "score": "285,7"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Seemann, Gottfried",
+                "score": "299"
+              },
+              {
+                "name": "Obermeier, Margot",
+                "score": "298,3"
+              },
+              {
+                "name": "Wittig, Günther",
+                "score": "289,1"
+              },
+              {
+                "name": "Bär, Angelika",
+                "score": "278,4"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 2,
+          "date": "2025-10-31",
+          "resultAvailable": true,
+          "team1": "SSV Welbhausen 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "895,2",
+          "rings2": "912,7",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Hauf, Herbert",
+                "score": "300,9"
+              },
+              {
+                "name": "Saemann, Karl",
+                "score": "308,1"
+              },
+              {
+                "name": "Schubart, Karl-Heinz",
+                "score": "286,2"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "307,6"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "306,1"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "299"
+              },
+              {
+                "name": "Teufel, Horst",
+                "score": "287,6"
+              },
+              {
+                "name": "Schwemmer, Willi",
+                "score": "291,9"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 4,
+          "date": "2025-11-28",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "Kgl.priv.Schützengilde Burgbernheim 2",
+          "rings1": "909,1",
+          "rings2": "889,9",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "308"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "303"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "298,1"
+              },
+              {
+                "name": "Schwemmer, Willi",
+                "score": "292,9"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Völler, Martin",
+                "score": "294,7"
+              },
+              {
+                "name": "Höhn, Karl-Heinz",
+                "score": "288,9"
+              },
+              {
+                "name": "Schumann, Horst",
+                "score": "306,3"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 5,
+          "date": "2025-12-12",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "Kgl.priv.SV 1864 Marktbergel 1",
+          "rings1": "912,6",
+          "rings2": "910,6",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "307,1"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "303,4"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "302,1"
+              },
+              {
+                "name": "Schwemmer, Willi",
+                "score": "286,9"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Wittmann, Friedrich",
+                "score": "303,8"
+              },
+              {
+                "name": "Göß, Hermann",
+                "score": "301,7"
+              },
+              {
+                "name": "Schmidt, Gerhard",
+                "score": "305,1"
+              },
+              {
+                "name": "Weiß, Johann",
+                "score": "277,5"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 6,
+          "date": "2026-02-06",
+          "resultAvailable": true,
+          "team1": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "889,6",
+          "rings2": "918,2",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Seemann, Gottfried",
+                "score": "300,1"
+              },
+              {
+                "name": "Obermeier, Margot",
+                "score": "296,5"
+              },
+              {
+                "name": "Wittig, Günther",
+                "score": "293"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "307,4"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "308,3"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "302,5"
+              },
+              {
+                "name": "Schwemmer, Willi",
+                "score": "292,7"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 7,
+          "date": "2026-02-20",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SSV Welbhausen 1",
+          "rings1": "917,5",
+          "rings2": "902",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "309,9"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "305,8"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "301,8"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Hauf, Herbert",
+                "score": "304,4"
+              },
+              {
+                "name": "Saemann, Karl",
+                "score": "307,9"
+              },
+              {
+                "name": "Schubart, Karl-Heinz",
+                "score": "289,7"
+              },
+              {
+                "name": "Weis, Ingrid",
+                "score": "284,2"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 9,
+          "date": "2026-03-20",
+          "resultAvailable": true,
+          "team1": "Kgl.priv.Schützengilde Burgbernheim 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "907,2",
+          "rings2": "905,6",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Völler, Martin",
+                "score": "295,6"
+              },
+              {
+                "name": "Höhn, Karl-Heinz",
+                "score": "299,8"
+              },
+              {
+                "name": "Schumann, Horst",
+                "score": "311,8"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "302,3"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "302,2"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "301,1"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 10,
+          "date": "2026-04-03",
+          "resultAvailable": true,
+          "team1": "Kgl.priv.SV 1864 Marktbergel 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "909,3",
+          "rings2": "909,4",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Weiß, Johann",
+                "score": "295,4"
+              },
+              {
+                "name": "Schmidt, Gerhard",
+                "score": "308,6"
+              },
+              {
+                "name": "Wittmann, Friedrich",
+                "score": "305,3"
+              },
+              {
+                "name": "Göß, Hermann",
+                "score": "288,7"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "308,1"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "302,2"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "299,1"
+              },
+              {
+                "name": "Teufel, Horst",
+                "score": "293,8"
+              },
+              {
+                "name": "Schwemmer, Willi",
+                "score": "294,6"
+              }
+            ]
+          }
+        }
+      ],
       "totalTurns": 10,
       "playedTurns": 10,
       "pointsFor": 14,
@@ -87,6 +745,43 @@
           "avg": 290.56666666666666,
           "best": "293,8"
         }
+      ],
+      "table": [
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 8,
+          "pointsFor": 14,
+          "pointsAgainst": 2,
+          "avgRings": 911.42
+        },
+        {
+          "team": "SSV Welbhausen 1",
+          "matches": 8,
+          "pointsFor": 12,
+          "pointsAgainst": 4,
+          "avgRings": 904.45
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 2",
+          "matches": 8,
+          "pointsFor": 8,
+          "pointsAgainst": 8,
+          "avgRings": 898.39
+        },
+        {
+          "team": "Kgl.priv.SV 1864 Marktbergel 1",
+          "matches": 8,
+          "pointsFor": 6,
+          "pointsAgainst": 10,
+          "avgRings": 903.46
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "matches": 8,
+          "pointsFor": 0,
+          "pointsAgainst": 16,
+          "avgRings": 877.62
+        }
       ]
     },
     {
@@ -96,7 +791,514 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 5,
       "totalTeams": 6,
-      "matches": 10,
+      "matches": [
+        {
+          "turnNumber": 1,
+          "date": "2025-10-09",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SV 1889 Ickelheim e.V. 5",
+          "rings1": "1413",
+          "rings2": "1332",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "346"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "355"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "354"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "358"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Hufnagel, Holger",
+                "score": "337"
+              },
+              {
+                "name": "Schönleben, Hans",
+                "score": "322"
+              },
+              {
+                "name": "Fischer, Markus",
+                "score": "313"
+              },
+              {
+                "name": "Rabenstein, Christian",
+                "score": "360"
+              },
+              {
+                "name": "Binder, Robert",
+                "score": "349"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 2,
+          "date": "2025-10-23",
+          "resultAvailable": true,
+          "team1": "SG 1718 Obernzenn e.V. 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1442",
+          "rings2": "1412",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Bibelriether, Florian",
+                "score": "359"
+              },
+              {
+                "name": "Bibelriether, Jens",
+                "score": "355"
+              },
+              {
+                "name": "Bibelriether, Franziska",
+                "score": "354"
+              },
+              {
+                "name": "Schatz, Sebastian",
+                "score": "374"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "344"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "359"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "351"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "358"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 3,
+          "date": "2025-11-06",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "Bürgersch.Verein 1952 Gollhofen 2",
+          "rings1": "1405",
+          "rings2": "1419",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "346"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "351"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "352"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "356"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Krafft, Bastian",
+                "score": "365"
+              },
+              {
+                "name": "Wittmann, Lukas",
+                "score": "328"
+              },
+              {
+                "name": "Guttroff, Manfred",
+                "score": "358"
+              },
+              {
+                "name": "Wolfsgruber, Livia",
+                "score": "368"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 4,
+          "date": "2025-11-20",
+          "resultAvailable": true,
+          "team1": "SV 1954 Langensteinach e.V. 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1417",
+          "rings2": "1399",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Kleinschrot, Nadine",
+                "score": "367"
+              },
+              {
+                "name": "Wengertsmann, Sonja",
+                "score": "360"
+              },
+              {
+                "name": "Kleinschrot, Bianca",
+                "score": "350"
+              },
+              {
+                "name": "Kleinschrot, Birgit",
+                "score": "340"
+              },
+              {
+                "name": "Alt, Silvia",
+                "score": "359"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "346"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "346"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "359"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "348"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 5,
+          "date": "2025-12-04",
+          "resultAvailable": true,
+          "team1": "SV 1880 Markt Bibart e.V. 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1442",
+          "rings2": "1380",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Engelhardt, Michael",
+                "score": "364"
+              },
+              {
+                "name": "Götz, Florian",
+                "score": "362"
+              },
+              {
+                "name": "Gäullein, Tobias",
+                "score": "358"
+              },
+              {
+                "name": "Meinzinger, Franz",
+                "score": "358"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "346"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "358"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "343"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "333"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 6,
+          "date": "2026-02-12",
+          "resultAvailable": true,
+          "team1": "SV 1889 Ickelheim e.V. 5",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1366",
+          "rings2": "1414",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Binder, Robert",
+                "score": "340"
+              },
+              {
+                "name": "Hufnagel, Holger",
+                "score": "347"
+              },
+              {
+                "name": "Fischer, Markus",
+                "score": "315"
+              },
+              {
+                "name": "Rabenstein, Christian",
+                "score": "364"
+              },
+              {
+                "name": "Schönleben, Hans",
+                "score": "307"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "344"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "358"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "351"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "361"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 7,
+          "date": "2026-02-26",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SG 1718 Obernzenn e.V. 2",
+          "rings1": "1386",
+          "rings2": "1440",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "348"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "346"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "346"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "346"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Bibelriether, Florian",
+                "score": "361"
+              },
+              {
+                "name": "Bibelriether, Jens",
+                "score": "354"
+              },
+              {
+                "name": "Bibelriether, Franziska",
+                "score": "347"
+              },
+              {
+                "name": "Schatz, Sebastian",
+                "score": "378"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 8,
+          "date": "2026-03-12",
+          "resultAvailable": true,
+          "team1": "Bürgersch.Verein 1952 Gollhofen 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1449",
+          "rings2": "1422",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Breuninger, Christian",
+                "score": "352"
+              },
+              {
+                "name": "Schmidt, Klaus",
+                "score": "377"
+              },
+              {
+                "name": "Guttroff, Elke",
+                "score": "362"
+              },
+              {
+                "name": "Wolfsgruber, Livia",
+                "score": "358"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "344"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "358"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "366"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "354"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 9,
+          "date": "2026-03-26",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SV 1954 Langensteinach e.V. 2",
+          "rings1": "1396",
+          "rings2": "1382",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "335"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "358"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "338"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "365"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Kleinschrot, Nadine",
+                "score": "356"
+              },
+              {
+                "name": "Wengertsmann, Sonja",
+                "score": "355"
+              },
+              {
+                "name": "Kleinschrot, Bianca",
+                "score": "356"
+              },
+              {
+                "name": "Alt, Silvia",
+                "score": "315"
+              },
+              {
+                "name": "Kleinschrot, Birgit",
+                "score": "351"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 10,
+          "date": "2026-04-09",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SV 1880 Markt Bibart e.V. 1",
+          "rings1": "1416",
+          "rings2": "1405",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Schmidt, Steffen",
+                "score": "344"
+              },
+              {
+                "name": "Kelp, Norbert",
+                "score": "355"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "354"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "363"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Engelhardt, Christian",
+                "score": "340"
+              },
+              {
+                "name": "Götz, Florian",
+                "score": "362"
+              },
+              {
+                "name": "Gäullein, Tobias",
+                "score": "352"
+              },
+              {
+                "name": "Meinzinger, Franz",
+                "score": "351"
+              }
+            ]
+          }
+        }
+      ],
       "totalTurns": 10,
       "playedTurns": 10,
       "pointsFor": 8,
@@ -127,6 +1329,50 @@
           "avg": 344.3,
           "best": "348"
         }
+      ],
+      "table": [
+        {
+          "team": "Bürgersch.Verein 1952 Gollhofen 2",
+          "matches": 10,
+          "pointsFor": 18,
+          "pointsAgainst": 2,
+          "avgRings": 1439.1
+        },
+        {
+          "team": "SV 1880 Markt Bibart e.V. 1",
+          "matches": 10,
+          "pointsFor": 14,
+          "pointsAgainst": 6,
+          "avgRings": 1436.3
+        },
+        {
+          "team": "SG 1718 Obernzenn e.V. 2",
+          "matches": 10,
+          "pointsFor": 12,
+          "pointsAgainst": 8,
+          "avgRings": 1425.9
+        },
+        {
+          "team": "SV 1954 Langensteinach e.V. 2",
+          "matches": 10,
+          "pointsFor": 8,
+          "pointsAgainst": 12,
+          "avgRings": 1413.4
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 10,
+          "pointsFor": 8,
+          "pointsAgainst": 12,
+          "avgRings": 1404.3
+        },
+        {
+          "team": "SV 1889 Ickelheim e.V. 5",
+          "matches": 10,
+          "pointsFor": 0,
+          "pointsAgainst": 20,
+          "avgRings": 1349.9
+        }
       ]
     }
   ],
@@ -138,7 +1384,220 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 4,
       "totalTeams": 5,
-      "matches": 4,
+      "matches": [
+        {
+          "turnNumber": 10,
+          "date": "2027-04-09",
+          "resultAvailable": false,
+          "team1": "Kgl.priv.SG 1463 Bad Windsheim 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 9,
+          "date": "2027-03-26",
+          "resultAvailable": false,
+          "team1": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 8,
+          "date": "2027-03-12",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SG 1872 Kaubenheim e.V. 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 6,
+          "date": "2027-02-12",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SG 1824 Ipsheim e.V. 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 5,
+          "date": "2026-12-04",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "Kgl.priv.SG 1463 Bad Windsheim 1",
+          "rings1": "904,4",
+          "rings2": "922,8",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "305,3"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "306,5"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "292,6"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Köhler, Karl-Heinz",
+                "score": "306,1"
+              },
+              {
+                "name": "Leykauf, Rita",
+                "score": "302,7"
+              },
+              {
+                "name": "Schirmer, Kurt",
+                "score": "314"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 4,
+          "date": "2026-11-20",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "rings1": "916,8",
+          "rings2": "885,3",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "304,9"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "308,8"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "303,1"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Angermann, Ulrich",
+                "score": "289"
+              },
+              {
+                "name": "Pfeiffer, Siegfried",
+                "score": "296,8"
+              },
+              {
+                "name": "Musch, Werner",
+                "score": "299,5"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 3,
+          "date": "2026-11-06",
+          "resultAvailable": true,
+          "team1": "SG 1872 Kaubenheim e.V. 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "923,4",
+          "rings2": "906,6",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Kirsch, Erich",
+                "score": "310"
+              },
+              {
+                "name": "Steinmüller, Fritz",
+                "score": "310,6"
+              },
+              {
+                "name": "Ebert, Richard",
+                "score": "302,8"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "295,8"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "309,8"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "301"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 1,
+          "date": "2026-10-09",
+          "resultAvailable": true,
+          "team1": "SG 1824 Ipsheim e.V. 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "910,6",
+          "rings2": "909,2",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Müller, Erich",
+                "score": "312,8"
+              },
+              {
+                "name": "Büchner, Gerhard",
+                "score": "304,9"
+              },
+              {
+                "name": "Übler, Jürgen",
+                "score": "292,9"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Pehl, Wilhelm",
+                "score": "305,5"
+              },
+              {
+                "name": "Geißendörfer, Erich",
+                "score": "305,9"
+              },
+              {
+                "name": "Vogel, Werner",
+                "score": "297,8"
+              }
+            ]
+          }
+        }
+      ],
       "totalTurns": 10,
       "playedTurns": 5,
       "pointsFor": 2,
@@ -163,6 +1622,43 @@
           "avg": 298.625,
           "best": "303,1"
         }
+      ],
+      "table": [
+        {
+          "team": "SG 1872 Kaubenheim e.V. 1",
+          "matches": 4,
+          "pointsFor": 8,
+          "pointsAgainst": 0,
+          "avgRings": 925.45
+        },
+        {
+          "team": "Kgl.priv.SG 1463 Bad Windsheim 1",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 925.08
+        },
+        {
+          "team": "SG 1824 Ipsheim e.V. 1",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 922.48
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 909.25
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 1",
+          "matches": 4,
+          "pointsFor": 0,
+          "pointsAgainst": 8,
+          "avgRings": 896.08
+        }
       ]
     },
     {
@@ -172,7 +1668,273 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 2",
       "rank": 2,
       "totalTeams": 6,
-      "matches": 5,
+      "matches": [
+        {
+          "turnNumber": 10,
+          "date": "2027-04-09",
+          "resultAvailable": false,
+          "team1": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 9,
+          "date": "2027-03-26",
+          "resultAvailable": false,
+          "team1": "SG 1965 e.V. Sugenheim 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 8,
+          "date": "2027-03-12",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "Kgl.priv.SG 1463 Bad Windsheim 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 7,
+          "date": "2027-02-26",
+          "resultAvailable": false,
+          "team1": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 6,
+          "date": "2027-02-12",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "Bürgersch.Verein 1952 Gollhofen 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 5,
+          "date": "2026-12-04",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "rings1": "900,3",
+          "rings2": "876,5",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Kaaden, Martin",
+                "score": "308,7"
+              },
+              {
+                "name": "Käfer, Volker",
+                "score": "294,3"
+              },
+              {
+                "name": "Weigand, Erich",
+                "score": "297,3"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Obermeier, Margot",
+                "score": "291,7"
+              },
+              {
+                "name": "Wittig, Günther",
+                "score": "279,7"
+              },
+              {
+                "name": "Seemann, Gottfried",
+                "score": "305,1"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 4,
+          "date": "2026-11-20",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "SG 1965 e.V. Sugenheim 1",
+          "rings1": "891,3",
+          "rings2": "820,4",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Kaaden, Martin",
+                "score": "303,2"
+              },
+              {
+                "name": "Käfer, Volker",
+                "score": "291,1"
+              },
+              {
+                "name": "Weigand, Erich",
+                "score": "297"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Herbolsheimer, Erhard",
+                "score": "282,8"
+              },
+              {
+                "name": "Neudert, Reinhard",
+                "score": "263,8"
+              },
+              {
+                "name": "Seitz, Rainer",
+                "score": "273,8"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 3,
+          "date": "2026-11-06",
+          "resultAvailable": true,
+          "team1": "Kgl.priv.SG 1463 Bad Windsheim 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": "864,1",
+          "rings2": "868,4",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Hartmann, Detlef",
+                "score": "289,7"
+              },
+              {
+                "name": "Schütz, Martin",
+                "score": "275,4"
+              },
+              {
+                "name": "Koch, Eva",
+                "score": "299"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Kaaden, Martin",
+                "score": "297,8"
+              },
+              {
+                "name": "Käfer, Volker",
+                "score": "288,2"
+              },
+              {
+                "name": "Weigand, Erich",
+                "score": "282,4"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 2,
+          "date": "2026-10-23",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+          "rings1": "885,4",
+          "rings2": "891,2",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Kaaden, Martin",
+                "score": "299,7"
+              },
+              {
+                "name": "Käfer, Volker",
+                "score": "290,1"
+              },
+              {
+                "name": "Weigand, Erich",
+                "score": "295,6"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Wildermann, Harald",
+                "score": "307,9"
+              },
+              {
+                "name": "Herbst, Andreas",
+                "score": "306,4"
+              },
+              {
+                "name": "Riedel, Dieter",
+                "score": "276,9"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 1,
+          "date": "2026-10-09",
+          "resultAvailable": true,
+          "team1": "Bürgersch.Verein 1952 Gollhofen 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": "872",
+          "rings2": "867,6",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Keller, Gerhard",
+                "score": "299,7"
+              },
+              {
+                "name": "Weidt, Reinhard",
+                "score": "296,4"
+              },
+              {
+                "name": "Ruhl, Manfred",
+                "score": "275,9"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Kaaden, Martin",
+                "score": "304,2"
+              },
+              {
+                "name": "Weigand, Erich",
+                "score": "286,1"
+              },
+              {
+                "name": "Käfer, Volker",
+                "score": "277,3"
+              }
+            ]
+          }
+        }
+      ],
       "totalTurns": 10,
       "playedTurns": 5,
       "pointsFor": 6,
@@ -197,6 +1959,50 @@
           "avg": 288.20000000000005,
           "best": "294,3"
         }
+      ],
+      "table": [
+        {
+          "team": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+          "matches": 5,
+          "pointsFor": 10,
+          "pointsAgainst": 0,
+          "avgRings": 903.36
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "matches": 5,
+          "pointsFor": 6,
+          "pointsAgainst": 4,
+          "avgRings": 882.6
+        },
+        {
+          "team": "Bürgersch.Verein 1952 Gollhofen 1",
+          "matches": 5,
+          "pointsFor": 6,
+          "pointsAgainst": 4,
+          "avgRings": 879.78
+        },
+        {
+          "team": "Kgl.priv.Schützengilde Burgbernheim 3",
+          "matches": 5,
+          "pointsFor": 4,
+          "pointsAgainst": 6,
+          "avgRings": 871.84
+        },
+        {
+          "team": "Kgl.priv.SG 1463 Bad Windsheim 2",
+          "matches": 5,
+          "pointsFor": 4,
+          "pointsAgainst": 6,
+          "avgRings": 862.0
+        },
+        {
+          "team": "SG 1965 e.V. Sugenheim 1",
+          "matches": 5,
+          "pointsFor": 0,
+          "pointsAgainst": 10,
+          "avgRings": 803.32
+        }
       ]
     },
     {
@@ -206,7 +2012,313 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 1",
       "rank": 4,
       "totalTeams": 6,
-      "matches": 4,
+      "matches": [
+        {
+          "turnNumber": 10,
+          "date": "2027-04-15",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SV 1880 Markt Bibart e.V. 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 9,
+          "date": "2027-04-01",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SV 1954 Custenlohr-Pfeinach 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 8,
+          "date": "2027-03-18",
+          "resultAvailable": false,
+          "team1": "SG 1718 Obernzenn e.V. 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 7,
+          "date": "2027-03-04",
+          "resultAvailable": false,
+          "team1": "SG 1730 Markt Lenkersheim 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 6,
+          "date": "2027-02-18",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SV 1954 Langensteinach e.V. 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 5,
+          "date": "2026-12-10",
+          "resultAvailable": true,
+          "team1": "SV 1880 Markt Bibart e.V. 1",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1424",
+          "rings2": "1412",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Engelhardt, Michael",
+                "score": "362"
+              },
+              {
+                "name": "Götz, Florian",
+                "score": "363"
+              },
+              {
+                "name": "Gäullein, Tobias",
+                "score": "342"
+              },
+              {
+                "name": "Meinzinger, Franz",
+                "score": "357"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Kelp, Norbert",
+                "score": "348"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "358"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "359"
+              },
+              {
+                "name": "Schmidt, Steffen",
+                "score": "347"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 4,
+          "date": "2026-11-26",
+          "resultAvailable": true,
+          "team1": "SV 1954 Custenlohr-Pfeinach 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1391",
+          "rings2": "1412",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Müller, Andrea",
+                "score": "347"
+              },
+              {
+                "name": "Endreß, Monika",
+                "score": "358"
+              },
+              {
+                "name": "Endreß, Stefanie",
+                "score": "349"
+              },
+              {
+                "name": "Lutz, Karin",
+                "score": "337"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Kelp, Norbert",
+                "score": "350"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "360"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "364"
+              },
+              {
+                "name": "Schmidt, Steffen",
+                "score": "338"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 3,
+          "date": "2026-11-12",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SG 1718 Obernzenn e.V. 2",
+          "rings1": "1406",
+          "rings2": "1452",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Kelp, Norbert",
+                "score": "359"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "347"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "354"
+              },
+              {
+                "name": "Schmidt, Steffen",
+                "score": "346"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Schatz, Sebastian",
+                "score": "367"
+              },
+              {
+                "name": "Homeier, Amelie",
+                "score": "380"
+              },
+              {
+                "name": "Waldner, Ludwig",
+                "score": "365"
+              },
+              {
+                "name": "Große, Klaus",
+                "score": "340"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 2,
+          "date": "2026-10-29",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "team2": "SG 1730 Markt Lenkersheim 1",
+          "rings1": "1406",
+          "rings2": "1391",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Kelp, Norbert",
+                "score": "353"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "350"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "357"
+              },
+              {
+                "name": "Schmidt, Steffen",
+                "score": "346"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Münch, Jennifer",
+                "score": "368"
+              },
+              {
+                "name": "Trump, Sarah",
+                "score": "375"
+              },
+              {
+                "name": "Herbst, Tatjana",
+                "score": "326"
+              },
+              {
+                "name": "Herbst, Mathias",
+                "score": "322"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 1,
+          "date": "2026-10-15",
+          "resultAvailable": true,
+          "team1": "SV 1954 Langensteinach e.V. 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "rings1": "1391",
+          "rings2": "1386",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Kleinschrot, Nadine",
+                "score": "345"
+              },
+              {
+                "name": "Kleinschrot, Bianca",
+                "score": "354"
+              },
+              {
+                "name": "Kleinschrot, Birgit",
+                "score": "334"
+              },
+              {
+                "name": "Wengertsmann, Sonja",
+                "score": "358"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Kelp, Norbert",
+                "score": "358"
+              },
+              {
+                "name": "Weigand, Kerstin",
+                "score": "351"
+              },
+              {
+                "name": "Vogel, Christian",
+                "score": "349"
+              },
+              {
+                "name": "Schmidt, Steffen",
+                "score": "328"
+              }
+            ]
+          }
+        }
+      ],
       "totalTurns": 10,
       "playedTurns": 5,
       "pointsFor": 4,
@@ -237,6 +2349,50 @@
           "avg": 341.0,
           "best": "347"
         }
+      ],
+      "table": [
+        {
+          "team": "SG 1718 Obernzenn e.V. 2",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1447.5
+        },
+        {
+          "team": "SV 1880 Markt Bibart e.V. 1",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1415.0
+        },
+        {
+          "team": "SG 1730 Markt Lenkersheim 1",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 1405.75
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 1402.5
+        },
+        {
+          "team": "SV 1954 Langensteinach e.V. 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1407.75
+        },
+        {
+          "team": "SV 1954 Custenlohr-Pfeinach 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1395.25
+        }
       ]
     },
     {
@@ -246,7 +2402,252 @@
       "teamName": "Bgl.SG 1776 e.V. Markt Nordheim 2",
       "rank": 4,
       "totalTeams": 5,
-      "matches": 4,
+      "matches": [
+        {
+          "turnNumber": 10,
+          "date": "2027-04-08",
+          "resultAvailable": false,
+          "team1": "Kgl.priv.SV 1864 Marktbergel 3",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 9,
+          "date": "2027-03-25",
+          "resultAvailable": false,
+          "team1": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 7,
+          "date": "2027-02-25",
+          "resultAvailable": false,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "SV 1910 Adelhofen 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 6,
+          "date": "2027-02-11",
+          "resultAvailable": false,
+          "team1": "Bürgersch.Verein 1952 Gollhofen 5",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": null,
+          "rings2": null,
+          "points1": null,
+          "points2": null,
+          "details": null
+        },
+        {
+          "turnNumber": 5,
+          "date": "2026-12-03",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "Kgl.priv.SV 1864 Marktbergel 3",
+          "rings1": "1218",
+          "rings2": "1248",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Grünes, Sven",
+                "score": "356"
+              },
+              {
+                "name": "Schwarz, Paul",
+                "score": "339"
+              },
+              {
+                "name": "Urban, Sophia",
+                "score": "244"
+              },
+              {
+                "name": "Karr, Milena",
+                "score": "279"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Meder, Rainer",
+                "score": "301"
+              },
+              {
+                "name": "Weber, Wolfgang",
+                "score": "330"
+              },
+              {
+                "name": "Kohler, Helmut",
+                "score": "315"
+              },
+              {
+                "name": "Braun, Stefan",
+                "score": "302"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 4,
+          "date": "2026-11-19",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+          "rings1": "1254",
+          "rings2": "1167",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Grünes, Sven",
+                "score": "351"
+              },
+              {
+                "name": "Schwarz, Paul",
+                "score": "322"
+              },
+              {
+                "name": "Urban, Sophia",
+                "score": "253"
+              },
+              {
+                "name": "Karr, Milena",
+                "score": "328"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Kriegbaum, Christian",
+                "score": "264"
+              },
+              {
+                "name": "Müller, Henry",
+                "score": "285"
+              },
+              {
+                "name": "Grimm, Nils",
+                "score": "289"
+              },
+              {
+                "name": "Scheuering, Valentin",
+                "score": "329"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 2,
+          "date": "2026-10-22",
+          "resultAvailable": true,
+          "team1": "SV 1910 Adelhofen 2",
+          "team2": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "rings1": "1278",
+          "rings2": "1149",
+          "points1": 2,
+          "points2": 0,
+          "details": {
+            "team1": [
+              {
+                "name": "Hofmann, Christian",
+                "score": "337"
+              },
+              {
+                "name": "Küstner, Jannis",
+                "score": "319"
+              },
+              {
+                "name": "Meinzinger, Anna",
+                "score": "306"
+              },
+              {
+                "name": "Kister, Stefan",
+                "score": "316"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Grünes, Sven",
+                "score": "340"
+              },
+              {
+                "name": "Schwarz, Paul",
+                "score": "329"
+              },
+              {
+                "name": "Urban, Sophia",
+                "score": "241"
+              },
+              {
+                "name": "Karr, Milena",
+                "score": "239"
+              }
+            ]
+          }
+        },
+        {
+          "turnNumber": 1,
+          "date": "2026-10-08",
+          "resultAvailable": true,
+          "team1": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "team2": "Bürgersch.Verein 1952 Gollhofen 5",
+          "rings1": "1217",
+          "rings2": "1228",
+          "points1": 0,
+          "points2": 2,
+          "details": {
+            "team1": [
+              {
+                "name": "Schwarz, Paul",
+                "score": "340"
+              },
+              {
+                "name": "Karr, Milena",
+                "score": "295"
+              },
+              {
+                "name": "Urban, Sophia",
+                "score": "241"
+              },
+              {
+                "name": "Grünes, Sven",
+                "score": "341"
+              }
+            ],
+            "team2": [
+              {
+                "name": "Gebhardt, Udo",
+                "score": "321"
+              },
+              {
+                "name": "Köhler, Leonie",
+                "score": "324"
+              },
+              {
+                "name": "Full, Achim",
+                "score": "296"
+              },
+              {
+                "name": "Lampe, Hanna",
+                "score": "287"
+              }
+            ]
+          }
+        }
+      ],
       "totalTurns": 10,
       "playedTurns": 5,
       "pointsFor": 2,
@@ -277,6 +2678,43 @@
           "avg": 244.75,
           "best": "253"
         }
+      ],
+      "table": [
+        {
+          "team": "SV 1910 Adelhofen 2",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1265.75
+        },
+        {
+          "team": "Kgl.priv.SV 1864 Marktbergel 3",
+          "matches": 4,
+          "pointsFor": 6,
+          "pointsAgainst": 2,
+          "avgRings": 1098.5
+        },
+        {
+          "team": "Bürgersch.Verein 1952 Gollhofen 5",
+          "matches": 4,
+          "pointsFor": 4,
+          "pointsAgainst": 4,
+          "avgRings": 1247.0
+        },
+        {
+          "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1209.5
+        },
+        {
+          "team": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+          "matches": 4,
+          "pointsFor": 2,
+          "pointsAgainst": 6,
+          "avgRings": 1146.75
+        }
       ]
     }
   ],
@@ -299,5 +2737,5 @@
     "Weigand, Erich",
     "Weigand, Kerstin"
   ],
-  "updated_at": "15.12.2026, 22:28 Uhr"
+  "updated_at": "16.12.2026, 00:22 Uhr"
 }
