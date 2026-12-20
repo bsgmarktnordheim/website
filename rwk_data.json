@@ -2745,254 +2745,6 @@
     "Weigand, Kerstin"
   ],
   "shooter_history": {
-    "Grünes, Sven": [
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-12-03",
-        "turnNumber": 5,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
-        "score": 356.0,
-        "scoreStr": "356",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-11-19",
-        "turnNumber": 4,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
-        "score": 351.0,
-        "scoreStr": "351",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-22",
-        "turnNumber": 2,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "SV 1910 Adelhofen 2",
-        "score": 340.0,
-        "scoreStr": "340",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-08",
-        "turnNumber": 1,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
-        "score": 341.0,
-        "scoreStr": "341",
-        "isCurrent": true
-      }
-    ],
-    "Schwarz, Paul": [
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-12-03",
-        "turnNumber": 5,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
-        "score": 339.0,
-        "scoreStr": "339",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-11-19",
-        "turnNumber": 4,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
-        "score": 322.0,
-        "scoreStr": "322",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-22",
-        "turnNumber": 2,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "SV 1910 Adelhofen 2",
-        "score": 329.0,
-        "scoreStr": "329",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-08",
-        "turnNumber": 1,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
-        "score": 340.0,
-        "scoreStr": "340",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK KK 2026",
-        "discipline": "RWK Kleinkaliber",
-        "className": "Gruppe 2",
-        "date": "2026-07-31",
-        "turnNumber": 6,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-        "opponent": "SG 1718 Obernzenn e.V. 2",
-        "score": 366.8,
-        "scoreStr": "366,8",
-        "isCurrent": false
-      },
-      {
-        "season": "RWK KK 2026",
-        "discipline": "RWK Kleinkaliber",
-        "className": "Gruppe 2",
-        "date": "2026-07-17",
-        "turnNumber": 5,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
-        "score": 380.7,
-        "scoreStr": "380,7",
-        "isCurrent": false
-      },
-      {
-        "season": "RWK KK 2026",
-        "discipline": "RWK Kleinkaliber",
-        "className": "Gruppe 2",
-        "date": "2026-07-03",
-        "turnNumber": 4,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-        "opponent": "SG 1824 Ipsheim e.V. 2",
-        "score": 353.3,
-        "scoreStr": "353,3",
-        "isCurrent": false
-      },
-      {
-        "season": "RWK KK 2026",
-        "discipline": "RWK Kleinkaliber",
-        "className": "Gruppe 2",
-        "date": "2026-05-22",
-        "turnNumber": 1,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
-        "opponent": "SG 1824 Ipsheim e.V. 2",
-        "score": 366.4,
-        "scoreStr": "366,4",
-        "isCurrent": false
-      }
-    ],
-    "Urban, Sophia": [
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-12-03",
-        "turnNumber": 5,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
-        "score": 244.0,
-        "scoreStr": "244",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-11-19",
-        "turnNumber": 4,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
-        "score": 253.0,
-        "scoreStr": "253",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-22",
-        "turnNumber": 2,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "SV 1910 Adelhofen 2",
-        "score": 241.0,
-        "scoreStr": "241",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-08",
-        "turnNumber": 1,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
-        "score": 241.0,
-        "scoreStr": "241",
-        "isCurrent": true
-      }
-    ],
-    "Karr, Milena": [
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-12-03",
-        "turnNumber": 5,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
-        "score": 279.0,
-        "scoreStr": "279",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-11-19",
-        "turnNumber": 4,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
-        "score": 328.0,
-        "scoreStr": "328",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-22",
-        "turnNumber": 2,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "SV 1910 Adelhofen 2",
-        "score": 239.0,
-        "scoreStr": "239",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG offene Klasse 2026/2027",
-        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
-        "className": "Gauklasse B Gruppe 2",
-        "date": "2026-10-08",
-        "turnNumber": 1,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
-        "score": 295.0,
-        "scoreStr": "295",
-        "isCurrent": true
-      }
-    ],
     "Kelp, Norbert": [
       {
         "season": "RWK LG offene Klasse 2026/2027",
@@ -3779,6 +3531,254 @@
         "score": 346.0,
         "scoreStr": "346",
         "isCurrent": false
+      }
+    ],
+    "Grünes, Sven": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 356.0,
+        "scoreStr": "356",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 351.0,
+        "scoreStr": "351",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 340.0,
+        "scoreStr": "340",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 341.0,
+        "scoreStr": "341",
+        "isCurrent": true
+      }
+    ],
+    "Schwarz, Paul": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 339.0,
+        "scoreStr": "339",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 322.0,
+        "scoreStr": "322",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 329.0,
+        "scoreStr": "329",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 340.0,
+        "scoreStr": "340",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-31",
+        "turnNumber": 6,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1718 Obernzenn e.V. 2",
+        "score": 366.8,
+        "scoreStr": "366,8",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-17",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 1",
+        "score": 380.7,
+        "scoreStr": "380,7",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-07-03",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 353.3,
+        "scoreStr": "353,3",
+        "isCurrent": false
+      },
+      {
+        "season": "RWK KK 2026",
+        "discipline": "RWK Kleinkaliber",
+        "className": "Gruppe 2",
+        "date": "2026-05-22",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 1",
+        "opponent": "SG 1824 Ipsheim e.V. 2",
+        "score": 366.4,
+        "scoreStr": "366,4",
+        "isCurrent": false
+      }
+    ],
+    "Urban, Sophia": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 244.0,
+        "scoreStr": "244",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 253.0,
+        "scoreStr": "253",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 241.0,
+        "scoreStr": "241",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 241.0,
+        "scoreStr": "241",
+        "isCurrent": true
+      }
+    ],
+    "Karr, Milena": [
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-12-03",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SV 1864 Marktbergel 3",
+        "score": 279.0,
+        "scoreStr": "279",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-11-19",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Sport-SV Herrnberchtheim, Schützenabt. 2",
+        "score": 328.0,
+        "scoreStr": "328",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-22",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SV 1910 Adelhofen 2",
+        "score": 239.0,
+        "scoreStr": "239",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG offene Klasse 2026/2027",
+        "discipline": "RWK Luftgewehr - Gauligen/-klassen",
+        "className": "Gauklasse B Gruppe 2",
+        "date": "2026-10-08",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 5",
+        "score": 295.0,
+        "scoreStr": "295",
+        "isCurrent": true
       }
     ],
     "Pehl, Wilhelm": [
@@ -4628,5 +4628,5 @@
       }
     ]
   },
-  "updated_at": "19.12.2026, 03:35 Uhr"
+  "updated_at": "20.12.2026, 03:35 Uhr"
 }
