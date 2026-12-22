@@ -4219,6 +4219,130 @@
         "isCurrent": false
       }
     ],
+    "Kaaden, Martin": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 308.7,
+        "scoreStr": "308,7",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SG 1965 e.V. Sugenheim 1",
+        "score": 303.2,
+        "scoreStr": "303,2",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 2",
+        "score": 297.8,
+        "scoreStr": "297,8",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+        "score": 299.7,
+        "scoreStr": "299,7",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 1",
+        "score": 304.2,
+        "scoreStr": "304,2",
+        "isCurrent": true
+      }
+    ],
+    "Käfer, Volker": [
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-12-04",
+        "turnNumber": 5,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
+        "score": 294.3,
+        "scoreStr": "294,3",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-20",
+        "turnNumber": 4,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "SG 1965 e.V. Sugenheim 1",
+        "score": 291.1,
+        "scoreStr": "291,1",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-11-06",
+        "turnNumber": 3,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 2",
+        "score": 288.2,
+        "scoreStr": "288,2",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-23",
+        "turnNumber": 2,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Kgl.priv.Schützenges.1604 Uffenheim 1",
+        "score": 290.1,
+        "scoreStr": "290,1",
+        "isCurrent": true
+      },
+      {
+        "season": "RWK LG Auflage 2026/2027",
+        "discipline": "RWK  LG Auflage",
+        "className": "Gruppe 4",
+        "date": "2026-10-09",
+        "turnNumber": 1,
+        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
+        "opponent": "Bürgersch.Verein 1952 Gollhofen 1",
+        "score": 277.3,
+        "scoreStr": "277,3",
+        "isCurrent": true
+      }
+    ],
     "Weigand, Erich": [
       {
         "season": "RWK LG Auflage 2026/2027",
@@ -4391,130 +4515,6 @@
         "isCurrent": false
       }
     ],
-    "Kaaden, Martin": [
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-12-04",
-        "turnNumber": 5,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
-        "score": 308.7,
-        "scoreStr": "308,7",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-11-20",
-        "turnNumber": 4,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "SG 1965 e.V. Sugenheim 1",
-        "score": 303.2,
-        "scoreStr": "303,2",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-11-06",
-        "turnNumber": 3,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 2",
-        "score": 297.8,
-        "scoreStr": "297,8",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-10-23",
-        "turnNumber": 2,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.Schützenges.1604 Uffenheim 1",
-        "score": 299.7,
-        "scoreStr": "299,7",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-10-09",
-        "turnNumber": 1,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Bürgersch.Verein 1952 Gollhofen 1",
-        "score": 304.2,
-        "scoreStr": "304,2",
-        "isCurrent": true
-      }
-    ],
-    "Käfer, Volker": [
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-12-04",
-        "turnNumber": 5,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.Schützengilde Burgbernheim 3",
-        "score": 294.3,
-        "scoreStr": "294,3",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-11-20",
-        "turnNumber": 4,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "SG 1965 e.V. Sugenheim 1",
-        "score": 291.1,
-        "scoreStr": "291,1",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-11-06",
-        "turnNumber": 3,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.SG 1463 Bad Windsheim 2",
-        "score": 288.2,
-        "scoreStr": "288,2",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-10-23",
-        "turnNumber": 2,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Kgl.priv.Schützenges.1604 Uffenheim 1",
-        "score": 290.1,
-        "scoreStr": "290,1",
-        "isCurrent": true
-      },
-      {
-        "season": "RWK LG Auflage 2026/2027",
-        "discipline": "RWK  LG Auflage",
-        "className": "Gruppe 4",
-        "date": "2026-10-09",
-        "turnNumber": 1,
-        "team": "Bgl.SG 1776 e.V. Markt Nordheim 2",
-        "opponent": "Bürgersch.Verein 1952 Gollhofen 1",
-        "score": 277.3,
-        "scoreStr": "277,3",
-        "isCurrent": true
-      }
-    ],
     "Teufel, Horst": [
       {
         "season": "RWK LG Auflage 2025/2026",
@@ -4628,5 +4628,5 @@
       }
     ]
   },
-  "updated_at": "21.12.2026, 03:50 Uhr"
+  "updated_at": "22.12.2026, 03:44 Uhr"
 }
