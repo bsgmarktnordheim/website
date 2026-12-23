@@ -140,6 +140,135 @@
     .card li:last-child { border-bottom: none; }
     .highlight-card { border-top: 4px solid var(--accent); }
 
+    /* Zeitlich begrenztes Info- / Feiertags-Banner */
+    .info-banner {
+      background: linear-gradient(135deg, #fdfbf6 0%, #f4f8f5 100%);
+      border: 1px solid #e2d4a7;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .info-banner h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+    .info-banner .md-content {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Termine & Markdown */
+    .heute-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .termin-subhead {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 12px 0 4px 0;
+    }
+
+    .termin-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #eef1ee;
+      transition: background-color 0.15s;
+    }
+    .termin-row:last-child { border-bottom: none; }
+    .termin-row.clickable { cursor: pointer; }
+    .termin-row.clickable:hover .termin-title { color: var(--primary); }
+    .termin-row.heute-row {
+      background: #fdfbf6;
+      margin: 4px -10px;
+      padding: 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      border-bottom: none;
+    }
+    .termin-row.open {
+      background: #f4f7f5;
+      margin: 8px -10px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #cfd9d2;
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .termin-row.heute-row.open {
+      background: #fcf8ee;
+      border-color: #e6d5a8;
+      border-left: 4px solid var(--accent);
+    }
+    .termin-row.open .termin-title {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .termin-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .termin-summary-left { flex: 1; }
+    .termin-date { font-weight: 700; color: var(--primary); margin-right: 6px; white-space: nowrap; }
+    .termin-title { color: var(--text); }
+    .termin-chevron {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 0.15s;
+      user-select: none;
+    }
+    .termin-row.open .termin-chevron { transform: rotate(180deg); }
+
+    .termin-details {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #c2cec6;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .termin-row.open .termin-details { display: block; }
+
+    /* Markdown-Styling innerhalb .md-content */
+    .md-content > *:first-child { margin-top: 0; }
+    .md-content > *:last-child { margin-bottom: 0; }
+    .md-content h3, .md-content h4 {
+      color: var(--primary);
+      margin: 10px 0 4px 0;
+      font-size: 0.96rem;
+    }
+    .md-content p { margin-bottom: 8px; }
+    .md-content ul, .md-content ol {
+      margin: 4px 0 8px 18px;
+      padding: 0;
+    }
+    .md-content ul { list-style: disc; }
+    .md-content ol { list-style: decimal; }
+    .md-content li { padding: 2px 0; border-bottom: none; }
+    .md-content hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+    .md-content a { color: var(--primary); font-weight: 600; text-decoration: underline; }
+    .md-content table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.84rem; background: #ffffff; border-radius: 6px; overflow: hidden; }
+    .md-content th, .md-content td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+    .md-content th:first-child, .md-content td:first-child { white-space: nowrap; }
+    .md-content th { color: var(--primary); font-weight: 700; background: #eef3ef; }
+
     /* RWK */
     .rwk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
 
@@ -305,6 +434,7 @@
       </section>
 
       <div class="container">
+        <div id="start-banner-wrap"></div>
         <div class="grid">
           <div class="card highlight-card">
             <h3>Trainingszeiten</h3>
@@ -312,8 +442,8 @@
             <p style="margin-top: 14px;"><a href="#termine" class="btn btn-outline">Alle Termine</a></p>
           </div>
           <div class="card highlight-card">
-            <h3>Nächste Termine</h3>
-            <ul id="start-termine"><li class="muted">Lade Termine...</li></ul>
+            <h3 id="start-termine-heading">Nächste Termine</h3>
+            <div id="start-termine"><p class="muted">Lade Termine...</p></div>
             <p style="margin-top: 14px;"><a href="#termine" class="btn btn-outline">Terminübersicht</a></p>
           </div>
           <div class="card highlight-card">
@@ -330,13 +460,12 @@
       <div class="container">
         <h2>Training &amp; Termine</h2>
         <div class="grid">
-          <div class="card">
+          <div class="card" style="align-self: start;">
             <h3>Trainingszeiten</h3>
             <ul id="liste-training"><li class="muted">Lade Trainingszeiten...</li></ul>
           </div>
-          <div class="card">
-            <h3>Anstehende Termine</h3>
-            <ul id="liste-termine"><li class="muted">Lade Termine...</li></ul>
+          <div id="termine-container">
+            <div class="card muted">Lade Termine...</div>
           </div>
         </div>
       </div>
@@ -440,10 +569,259 @@
     let selectedRwkEntry = null;
     let selectedShooterName = null;
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function fmtDate(d) {
       if (!d || d.length < 10) return d || "";
       const p = d.slice(0, 10).split("-");
       return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d;
+    }
+
+    function parseTerminDate(str) {
+      if (!str) return null;
+      const s = String(str).trim();
+      let m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+      m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return null;
+    }
+
+    function getEasterSunday(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month - 1, day);
+    }
+
+    function getAutomaticHolidayBanner(now) {
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+
+      if (m === 12 && d >= 24 && d <= 26) {
+        return {
+          titel: "🎄 Frohe Weihnachten!",
+          text: "Die Bürgerliche Schützengesellschaft 1776 e.V. Markt Nordheim wünscht allen Mitgliedern, Freunden und Familien besinnliche und erholsame Weihnachtstage!"
+        };
+      }
+      if (m === 12 && d === 31) {
+        return {
+          titel: "🎆 Einen guten Rutsch ins neue Jahr!",
+          text: `Wir wünschen euch einen schönen Jahresausklang und alles Gute, Gesundheit sowie weiterhin „Gut Schuss“ für ${y + 1}!`
+        };
+      }
+      if (m === 1 && d >= 1 && d <= 2) {
+        return {
+          titel: `🥂 Ein frohes neues Jahr ${y}!`,
+          text: `Die BSG 1776 e.V. Markt Nordheim wünscht allen Schützinnen, Schützen und Freunden ein gesundes, glückliches und erfolgreiches Jahr ${y}!`
+        };
+      }
+
+      const easter = getEasterSunday(y).getTime();
+      const todayTs = new Date(y, now.getMonth(), d).getTime();
+      const dayMs = 86400000;
+      if (todayTs >= easter - 2 * dayMs && todayTs <= easter + dayMs) {
+        return {
+          titel: "🐣 Frohe Ostern!",
+          text: "Die Bürgerliche Schützengesellschaft 1776 e.V. Markt Nordheim wünscht allen Mitgliedern, Familien und Gästen schöne und sonnige Osterfeiertage!"
+        };
+      }
+      return null;
+    }
+
+    function renderStartBanner(customBanners) {
+      const wrap = document.getElementById("start-banner-wrap");
+      const now = new Date();
+      const todayTs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+      const activeCustom = (Array.isArray(customBanners) ? customBanners : []).filter(b => {
+        const start = parseTerminDate(b.von);
+        const end = parseTerminDate(b.bis);
+        if (start && todayTs < start.getTime()) return false;
+        if (end && todayTs > end.getTime()) return false;
+        return !!(b.titel || b.text);
+      });
+
+      let bannersToShow = activeCustom;
+      if (bannersToShow.length === 0) {
+        const auto = getAutomaticHolidayBanner(now);
+        if (auto) bannersToShow = [auto];
+      }
+
+      wrap.innerHTML = bannersToShow.map(b => `
+        <div class="info-banner">
+          ${b.titel ? `<h3>${escapeHtml(b.titel)}</h3>` : ""}
+          ${b.text ? renderMarkdown(b.text) : ""}
+        </div>
+      `).join("");
+    }
+
+    function formatInlineMd(escapedText) {
+      let t = escapedText;
+      t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener" onclick="event.stopPropagation()">$1</a>');
+      t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      t = t.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
+      t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return t;
+    }
+
+    function renderMarkdown(md) {
+      if (!md || !String(md).trim()) return "";
+      const lines = escapeHtml(String(md).replace(/\r\n?/g, "\n")).split("\n");
+      let html = "";
+      let listType = null;
+      let inTable = false;
+      let paraLines = [];
+
+      const flushPara = () => {
+        if (paraLines.length > 0) {
+          html += `<p>${paraLines.map(formatInlineMd).join("<br>")}</p>`;
+          paraLines = [];
+        }
+      };
+      const closeList = () => {
+        if (listType) { html += `</${listType}>`; listType = null; }
+      };
+      const closeTable = () => {
+        if (inTable) { html += "</tbody></table>"; inTable = false; }
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const trimmed = lines[i].trim();
+
+        if (!trimmed) {
+          flushPara(); closeList(); closeTable();
+          continue;
+        }
+        if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+          flushPara(); closeList(); closeTable();
+          html += "<hr>";
+          continue;
+        }
+        const hMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+        if (hMatch) {
+          flushPara(); closeList(); closeTable();
+          const tag = trimmed.startsWith("###") ? "h4" : "h3";
+          html += `<${tag}>${formatInlineMd(hMatch[1])}</${tag}>`;
+          continue;
+        }
+        if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+          flushPara(); closeList();
+          const cells = trimmed.slice(1, -1).split("|").map(c => c.trim());
+          if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+          if (!inTable) {
+            html += "<table><thead><tr>" + cells.map(c => `<th>${formatInlineMd(c)}</th>`).join("") + "</tr></thead><tbody>";
+            inTable = true;
+          } else {
+            html += "<tr>" + cells.map(c => `<td>${formatInlineMd(c)}</td>`).join("") + "</tr>";
+          }
+          continue;
+        } else {
+          closeTable();
+        }
+        const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
+        if (ulMatch) {
+          flushPara();
+          if (listType === "ol") closeList();
+          if (!listType) { html += "<ul>"; listType = "ul"; }
+          html += `<li>${formatInlineMd(ulMatch[1])}</li>`;
+          continue;
+        }
+        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+          flushPara();
+          if (listType === "ul") closeList();
+          if (!listType) { html += "<ol>"; listType = "ol"; }
+          html += `<li>${formatInlineMd(olMatch[1])}</li>`;
+          continue;
+        }
+
+        closeList();
+        paraLines.push(trimmed);
+      }
+
+      flushPara(); closeList(); closeTable();
+      return `<div class="md-content">${html}</div>`;
+    }
+
+    function categorizeTermine(termine) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const twoMonthsAhead = new Date(now.getFullYear(), now.getMonth() + 2, now.getDate()).getTime();
+      const twelveMonthsAgo = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate()).getTime();
+
+      const heute = [];
+      const naechste = [];
+      const naechste2Monate = [];
+      const vergangen = [];
+
+      (termine || []).forEach(t => {
+        const d = parseTerminDate(t.datum);
+        const ts = d ? d.getTime() : null;
+        if (ts === null) {
+          naechste.push({ ...t, _ts: Infinity });
+        } else if (ts === today) {
+          heute.push({ ...t, _ts: ts });
+        } else if (ts > today) {
+          const item = { ...t, _ts: ts };
+          naechste.push(item);
+          if (ts <= twoMonthsAhead) naechste2Monate.push(item);
+        } else if (ts < today && ts >= twelveMonthsAgo) {
+          vergangen.push({ ...t, _ts: ts });
+        }
+      });
+
+      naechste.sort((a, b) => a._ts - b._ts);
+      naechste2Monate.sort((a, b) => a._ts - b._ts);
+      vergangen.sort((a, b) => b._ts - a._ts);
+      return { heute, naechste, naechste2Monate, vergangen };
+    }
+
+    function toggleTermin(rowEl) {
+      const container = rowEl.closest("#start-termine, #termine-container");
+      const shouldOpen = !rowEl.classList.contains("open");
+      if (container) {
+        container.querySelectorAll(".termin-row.open").forEach(el => el.classList.remove("open"));
+      }
+      if (shouldOpen) rowEl.classList.add("open");
+    }
+
+    function renderTerminRow(t, isHeute) {
+      const hasInfo = !!(t.info && String(t.info).trim());
+      const badge = isHeute ? `<span class="heute-badge">Heute</span>` : "";
+      const rowCls = ["termin-row", hasInfo ? "clickable" : "", isHeute ? "heute-row" : ""].filter(Boolean).join(" ");
+      return `
+        <div class="${rowCls}" ${hasInfo ? `onclick="toggleTermin(this)"` : ""}>
+          <div class="termin-summary">
+            <div class="termin-summary-left">
+              ${badge}<span class="termin-date">${escapeHtml(t.datum)}:</span>
+              <span class="termin-title">${escapeHtml(t.titel)}</span>
+            </div>
+            ${hasInfo ? `<span class="termin-chevron">&#9662;</span>` : ""}
+          </div>
+          ${hasInfo ? `<div class="termin-details">${renderMarkdown(t.info)}</div>` : ""}
+        </div>
+      `;
     }
 
     function showPage(pageId) {
@@ -483,25 +861,61 @@
         if (!resp.ok) return;
         const d = await resp.json();
 
+        renderStartBanner(d.banner);
+
         if (d.vorstellung) document.getElementById("text-vorstellung").textContent = d.vorstellung;
 
         if (Array.isArray(d.trainingszeiten) && d.trainingszeiten.length > 0) {
-          const html = d.trainingszeiten.map(t => `<li><strong>${t.gruppe}:</strong> ${t.zeit}</li>`).join("");
+          const html = d.trainingszeiten.map(t => `<li><strong>${escapeHtml(t.gruppe)}:</strong> ${escapeHtml(t.zeit)}</li>`).join("");
           document.getElementById("liste-training").innerHTML = html;
           document.getElementById("start-training").innerHTML = html;
         }
 
-        if (Array.isArray(d.termine) && d.termine.length > 0) {
-          document.getElementById("liste-termine").innerHTML = d.termine.map(t => `<li><strong>${t.datum}:</strong> ${t.titel}</li>`).join("");
-          document.getElementById("start-termine").innerHTML = d.termine.slice(0, 3).map(t => `<li><strong>${t.datum}:</strong> ${t.titel}</li>`).join("");
+        const { heute, naechste, naechste2Monate, vergangen } = categorizeTermine(d.termine);
+
+        // Startseite: Nur HEUTE + Termine der nächsten 2 Monate (max. 3 Einträge insgesamt)
+        const startBox = document.getElementById("start-termine");
+        const startHeading = document.getElementById("start-termine-heading");
+        if (heute.length === 0 && naechste2Monate.length === 0) {
+          startHeading.textContent = "Nächste Termine";
+          startBox.innerHTML = "<p class='muted'>Keine Termine in den nächsten 2 Monaten.</p>";
         } else {
-          const empty = "<li class='muted'>Aktuell keine Termine eingetragen.</li>";
-          document.getElementById("liste-termine").innerHTML = empty;
-          document.getElementById("start-termine").innerHTML = empty;
+          startHeading.textContent = heute.length > 0 ? "Termine" : "Nächste Termine";
+          const items = [];
+          heute.forEach(t => items.push(renderTerminRow(t, true)));
+          const remaining = Math.max(0, 3 - heute.length);
+          naechste2Monate.slice(0, remaining).forEach(t => items.push(renderTerminRow(t, false)));
+          startBox.innerHTML = items.join("");
         }
 
+        // Termine-Tab: Alle zukünftigen Termine + vergangene 12 Monate
+        const tabBox = document.getElementById("termine-container");
+        let tabHtml = `<div class="card"><h3>Anstehende Termine</h3>`;
+        if (heute.length === 0 && naechste.length === 0) {
+          tabHtml += `<p class="muted">Aktuell keine anstehenden Termine eingetragen.</p>`;
+        } else {
+          if (heute.length > 0) {
+            tabHtml += `<div class="termin-subhead" style="margin-top:4px;">Heute</div>`;
+            tabHtml += heute.map(t => renderTerminRow(t, true)).join("");
+          }
+          if (naechste.length > 0) {
+            if (heute.length > 0) tabHtml += `<div class="termin-subhead">Nächste Termine</div>`;
+            tabHtml += naechste.map(t => renderTerminRow(t, false)).join("");
+          }
+        }
+        tabHtml += `</div>`;
+
+        if (vergangen.length > 0) {
+          tabHtml += `<div class="card" style="margin-top:18px;">
+            <h3 style="color:var(--muted);">Vergangene Termine (letzte 12 Monate)</h3>
+            ${vergangen.map(t => renderTerminRow(t, false)).join("")}
+          </div>`;
+        }
+
+        tabBox.innerHTML = tabHtml;
+
         if (Array.isArray(d.vorstand) && d.vorstand.length > 0) {
-          document.getElementById("liste-vorstand").innerHTML = d.vorstand.map(v => `<li><strong>${v.amt}:</strong> ${v.name}</li>`).join("");
+          document.getElementById("liste-vorstand").innerHTML = d.vorstand.map(v => `<li><strong>${escapeHtml(v.amt)}:</strong> ${escapeHtml(v.name)}</li>`).join("");
         }
 
         if (d.satzung_pdf) {
