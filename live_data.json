@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:22:24",
-  "updated_ts": 1798226544191,
+  "updated_at": "25.12.2026, 20:22:49",
+  "updated_ts": 1798226569194,
   "ranges": [
     {
       "range": 3,
@@ -246,7 +246,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226527616,
+      "lastShotAt": 1798226550104,
       "shots": [
         {
           "uuid": "83C9D2EC-A6D4-40BF-A8A4-5695ABD84860",
@@ -624,6 +624,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:22:07.000"
+        },
+        {
+          "uuid": "5DBDE899-09B2-434C-87F6-3A5B099058BD",
+          "count": 29,
+          "x": 274,
+          "y": 836,
+          "dist": 879.7,
+          "full": 7,
+          "dec": 7.4,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:22:29.000"
         }
       ]
     },
@@ -636,7 +649,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226523494,
+      "lastShotAt": 1798226550515,
       "shots": [
         {
           "uuid": "8C0A9276-65AE-47D6-A4A2-65F43E2046AC",
@@ -1092,6 +1105,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:22:03.000"
+        },
+        {
+          "uuid": "6B1BD8BB-4B00-4E5F-8C86-1B9DDB1EDA74",
+          "count": 35,
+          "x": -684,
+          "y": 297,
+          "dist": 745.6,
+          "full": 8,
+          "dec": 8,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:22:30.000"
         }
       ]
     }
