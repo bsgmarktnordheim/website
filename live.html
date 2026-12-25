@@ -29,6 +29,11 @@
       flex-direction: column;
     }
 
+    body.mode-disag {
+      background-color: #141414;
+      color: #f3f4f6;
+    }
+
     header {
       background-color: var(--primary);
       color: #ffffff;
@@ -37,7 +42,7 @@
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 10px 18px;
       display: flex;
@@ -63,22 +68,57 @@
     }
     .back-link:hover { background: rgba(255,255,255,0.12); }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 24px 18px; width: 100%; flex: 1; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 22px 18px; width: 100%; flex: 1; }
+    body.mode-disag .container { max-width: 1460px; padding: 16px 14px; }
 
     .status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
+    .status-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     h1 {
       font-size: 1.5rem;
       color: var(--primary);
       border-bottom: 3px solid var(--accent);
       padding-bottom: 4px;
       display: inline-block;
+    }
+    body.mode-disag h1 { color: #ffffff; }
+
+    .view-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    body.mode-disag .view-switch {
+      background: #242424;
+      border-color: #3f3f46;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    body.mode-disag .view-btn { color: #d1d5db; }
+    .view-btn.active {
+      background: var(--primary);
+      color: #ffffff;
     }
 
     .live-pill {
@@ -92,9 +132,15 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+    body.mode-disag .live-pill {
+      background: #242424;
+      border-color: #3f3f46;
+      color: #e5e7eb;
+    }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; }
-    .dot.live { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.2); }
+    .dot.live { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.25); }
 
+    /* --- KARTEN-ANSICHT --- */
     .empty-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -109,7 +155,7 @@
 
     .range-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 16px;
     }
 
@@ -193,6 +239,116 @@
       color: var(--muted);
     }
 
+    /* --- DISAG-ORIGINAL-ANSICHT (5x2 Raster) --- */
+    .disag-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      background: #0a0a0a;
+      border: 2px solid #0a0a0a;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    @media (max-width: 1050px) {
+      .disag-board { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .disag-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .disag-cell {
+      display: flex;
+      flex-direction: column;
+      background: #1f1f1f;
+      min-width: 0;
+    }
+
+    .disag-head {
+      background: linear-gradient(180deg, #13626f 0%, #0d4b56 100%);
+      color: #ffffff;
+      padding: 4px 8px;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-bottom: 1px solid #07333b;
+    }
+    .disag-head strong {
+      font-size: 1.08rem;
+      margin-right: 4px;
+    }
+
+    .disag-target-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #141414;
+      overflow: hidden;
+    }
+    canvas.disag-cvs {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .disag-foot-idle {
+      background: #333333;
+      color: #e5e7eb;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 500;
+      padding: 8px;
+      text-align: center;
+    }
+    .disag-foot-idle span {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .disag-foot-active {
+      background: #d4d4d4;
+      color: #111111;
+      min-height: 74px;
+      padding: 4px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    .disag-row-big {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .disag-row-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .disag-row-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #262626;
+      line-height: 1.15;
+    }
+    .disag-tag-probe {
+      color: #92400e;
+    }
+
     footer {
       background-color: var(--primary-dark);
       color: #d8e2dc;
@@ -222,9 +378,15 @@
   <main class="container">
     <div class="status-bar">
       <h1>Live-Stände</h1>
-      <div class="live-pill">
-        <span id="live-dot" class="dot"></span>
-        <span id="live-status">Prüfe Standdaten...</span>
+      <div class="status-actions">
+        <div class="view-switch" role="group" aria-label="Ansicht wählen">
+          <button id="btn-view-cards" class="view-btn active" onclick="setView('cards')">Karten-Ansicht</button>
+          <button id="btn-view-disag" class="view-btn" onclick="setView('disag')">DISAG-Ansicht</button>
+        </div>
+        <div class="live-pill">
+          <span id="live-dot" class="dot"></span>
+          <span id="live-status">Prüfe Standdaten...</span>
+        </div>
       </div>
     </div>
 
@@ -250,13 +412,48 @@
       LP: { ring10: 1150, innerTen: 500, black: 5950, step: 800, bullet: 450 }
     };
 
+    const TOTAL_RANGES = 10;
+    let currentView = 'cards';
+    let lastData = null;
+
+    function initView() {
+      const hash = window.location.hash.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const saved = localStorage.getItem('bsg_live_view');
+      if (hash === '#disag' || params.get('view') === 'disag') {
+        currentView = 'disag';
+      } else if (hash === '#cards' || params.get('view') === 'cards') {
+        currentView = 'cards';
+      } else if (saved === 'disag' || saved === 'cards') {
+        currentView = saved;
+      }
+      applyViewClasses();
+    }
+
+    function applyViewClasses() {
+      document.body.classList.toggle('mode-disag', currentView === 'disag');
+      document.getElementById('btn-view-cards').classList.toggle('active', currentView === 'cards');
+      document.getElementById('btn-view-disag').classList.toggle('active', currentView === 'disag');
+    }
+
+    function setView(view) {
+      currentView = view === 'disag' ? 'disag' : 'cards';
+      localStorage.setItem('bsg_live_view', currentView);
+      applyViewClasses();
+      if (lastData) {
+        renderData(lastData);
+      } else {
+        renderInactive('');
+      }
+    }
+
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;")
         .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function drawTarget(canvas, shots, discType) {
+    function drawTarget(canvas, shots, discType, isDisagMode = false) {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
@@ -265,36 +462,55 @@
 
       const isLP = discType === 'LP';
       const def = TARGET_DEFS[isLP ? 'LP' : 'LG'];
-
-      // Auto-Zoom exakt auf den äußersten Schuss + Geschossradius
-      let maxOuterEdge = 0;
-      shots.forEach(s => {
-        const d = (s.x || s.y) ? Math.hypot(s.x, s.y) : (s.dist || 0);
-        const outer = d + (def.bullet / 2);
-        if (outer > maxOuterEdge) maxOuterEdge = outer;
-      });
-
-      // Mindest-Zoom (wie bei DISAG: bei LG ca. Ring 7-8, bei LP ca. Ring 8)
-      const minHalfView = isLP
-        ? (def.ring10 / 2) + 2.2 * def.step
-        : (def.ring10 / 2) + 2.6 * def.step;
-
       const maxCardRadius = (def.ring10 / 2) + 9 * def.step;
-      const halfView = Math.min(
-        Math.max(maxOuterEdge * 1.18, minHalfView),
-        maxCardRadius * 1.08
-      );
+
+      let halfView;
+      if (!shots || shots.length === 0) {
+        // Volle Scheibe für freie DISAG-Stände
+        halfView = maxCardRadius * 1.02;
+      } else {
+        // Auto-Zoom exakt auf den äußersten Schuss + Geschossradius
+        let maxOuterEdge = 0;
+        shots.forEach(s => {
+          const d = (s.x || s.y) ? Math.hypot(s.x, s.y) : (s.dist || 0);
+          const outer = d + (def.bullet / 2);
+          if (outer > maxOuterEdge) maxOuterEdge = outer;
+        });
+
+        const minHalfView = isLP
+          ? (def.ring10 / 2) + (isDisagMode ? 1.8 : 2.2) * def.step
+          : (def.ring10 / 2) + (isDisagMode ? 2.0 : 2.6) * def.step;
+
+        halfView = Math.min(
+          Math.max(maxOuterEdge * 1.18, minHalfView),
+          maxCardRadius * 1.04
+        );
+      }
+
       const scale = (W / 2) / halfView;
+      const showingFullCard = halfView >= maxCardRadius * 0.92;
 
-      // Hintergrund (dunkelgrau außerhalb der Scheibe wie bei DISAG)
-      ctx.fillStyle = '#374151';
-      ctx.fillRect(0, 0, W, H);
+      if (showingFullCard) {
+        // Weiße Papier-Scheibe mit abgeschnittener oberer rechter Ecke (wie DISAG-Streifen)
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
 
-      // Weiße Scheibenfläche (bis Ring 1)
-      ctx.beginPath();
-      ctx.arc(CX, CY, maxCardRadius * scale, 0, 2 * Math.PI);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
+        ctx.fillStyle = '#6b7280';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.74, 0);
+        ctx.lineTo(W, 0);
+        ctx.lineTo(W, H * 0.26);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#374151';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.beginPath();
+        ctx.arc(CX, CY, maxCardRadius * scale, 0, 2 * Math.PI);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+      }
 
       // Schwarzer Spiegel
       const blackRadius = (def.black / 2) * scale;
@@ -334,9 +550,9 @@
         const rMid = (rInner + rOuter) / 2;
         const band = rOuter - rInner;
 
-        if (band < 10 || rMid > W * 0.68) continue;
+        if (band < 8 || rMid > W * 0.68) continue;
 
-        const fontSize = Math.max(9, Math.min(band * 0.62, 22));
+        const fontSize = Math.max(8, Math.min(band * 0.62, 22));
         ctx.font = `bold ${fontSize.toFixed(0)}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
         ctx.fillStyle = rMid <= blackRadius ? 'rgba(255,255,255,0.92)' : '#1f2937';
         ctx.textAlign = 'center';
@@ -350,7 +566,7 @@
       }
 
       // Treffer einzeichnen: 10er = Rot, 9er = Gelb, alles andere = Grün
-      shots.forEach((s, idx) => {
+      (shots || []).forEach((s, idx) => {
         const isLast = idx === shots.length - 1;
         const px = CX + (s.x * scale);
         const py = CY + (-s.y * scale);
@@ -379,7 +595,94 @@
       });
     }
 
+    function renderDisagBoard(ranges, isLive, updatedAt) {
+      document.getElementById('live-dot').classList.toggle('live', isLive);
+      document.getElementById('live-status').textContent = isLive
+        ? `Live • Stand: ${updatedAt || 'aktuell'}`
+        : (updatedAt ? `Inaktiv • Stand: ${updatedAt}` : 'Kein aktiver Wettkampf');
+
+      const rangeMap = {};
+      if (isLive && Array.isArray(ranges)) {
+        ranges.forEach(r => { rangeMap[Number(r.range)] = r; });
+      }
+
+      let html = `<div class="disag-board">`;
+      for (let num = 1; num <= TOTAL_RANGES; num++) {
+        const r = rangeMap[num];
+        const title = r ? escapeHtml(r.shooter) : `Stand ${num}`;
+
+        let footHtml = `
+          <div class="disag-foot-idle">
+            Stand ${num}
+            <span>${isLive ? 'Frei' : 'Offline'}</span>
+          </div>
+        `;
+
+        if (r && Array.isArray(r.shots) && r.shots.length > 0) {
+          const shots = r.shots;
+          const hotShots = shots.filter(s => !s.warmup);
+          const evalShots = hotShots.length > 0 ? hotShots : shots;
+          const last = shots[shots.length - 1];
+
+          const sumDec = evalShots.reduce((a, s) => a + (s.dec || 0), 0);
+          const sumFull = evalShots.reduce((a, s) => a + (s.full || 0), 0);
+          const count = evalShots.length;
+          const avg = count > 0 ? (sumDec / count).toFixed(1).replace('.', ',') : '-';
+          const lastDec = last ? last.dec.toFixed(1).replace('.', ',') : '-';
+          const teiler = last ? `${last.dist.toFixed(1).replace('.', ',')}T` : '---';
+          const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
+          const totalText = r.isWarmup ? sumDec.toFixed(1).replace('.', ',') : `${sumFull} (${sumDec.toFixed(1).replace('.', ',')})`;
+          const modeLabel = r.isWarmup ? `<span class="disag-tag-probe">Probe</span>` : `Wertung`;
+
+          footHtml = `
+            <div class="disag-foot-active">
+              <div class="disag-row-big">
+                <span>${lastDec}</span>
+                <span>${totalText}</span>
+              </div>
+              <div class="disag-row-mid">
+                <span>${teiler}</span>
+                <span>${modeLabel}</span>
+              </div>
+              <div class="disag-row-sub">
+                <span>${countText}</span>
+                <span>Ø ${avg}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="disag-cell">
+            <div class="disag-head"><strong>${num}</strong>| ${title}</div>
+            <div class="disag-target-box">
+              <canvas id="disag-cvs-${num}" class="disag-cvs" width="300" height="300"></canvas>
+            </div>
+            ${footHtml}
+          </div>
+        `;
+      }
+      html += `</div>`;
+
+      document.getElementById('live-content').innerHTML = html;
+
+      for (let num = 1; num <= TOTAL_RANGES; num++) {
+        const r = rangeMap[num];
+        drawTarget(
+          document.getElementById(`disag-cvs-${num}`),
+          r ? (r.shots || []) : [],
+          r ? r.discType : 'LG',
+          true
+        );
+      }
+    }
+
     function renderInactive(updatedAt) {
+      if (currentView === 'disag') {
+        renderDisagBoard([], false, updatedAt);
+        return;
+      }
+
       document.getElementById('live-dot').classList.remove('live');
       document.getElementById('live-status').textContent = updatedAt ? `Stand: ${updatedAt}` : 'Kein aktiver Wettkampf';
       document.getElementById('live-content').innerHTML = `
@@ -390,12 +693,18 @@
       `;
     }
 
-    function renderRanges(data) {
+    function renderData(data) {
       const ranges = Array.isArray(data.ranges) ? data.ranges : [];
       const maxAgeMs = 45 * 60 * 1000;
       const isTooOld = data.updated_ts && (Date.now() - data.updated_ts > maxAgeMs);
+      const isLive = !!(data.active && ranges.length > 0 && !isTooOld);
 
-      if (!data.active || ranges.length === 0 || isTooOld) {
+      if (currentView === 'disag') {
+        renderDisagBoard(ranges, isLive, data.updated_at);
+        return;
+      }
+
+      if (!isLive) {
         renderInactive(data.updated_at);
         return;
       }
@@ -464,7 +773,7 @@
       }).join('') + `</div>`;
 
       ranges.forEach((r, idx) => {
-        drawTarget(document.getElementById(`cvs-${idx}`), r.shots || [], r.discType);
+        drawTarget(document.getElementById(`cvs-${idx}`), r.shots || [], r.discType, false);
       });
     }
 
@@ -491,6 +800,7 @@
           liveEndpointUrl = await fetchLiveUrl();
         }
         if (!liveEndpointUrl) {
+          lastData = null;
           renderInactive('');
           return;
         }
@@ -506,15 +816,18 @@
 
         if (!resp.ok) throw new Error('Keine Live-Daten');
         const data = await resp.json();
-        renderRanges(data);
+        lastData = data;
+        renderData(data);
       } catch (e) {
         liveEndpointUrl = null;
+        lastData = null;
         renderInactive('');
       } finally {
         isFetchingLive = false;
       }
     }
 
+    initView();
     loadLive();
     setInterval(loadLive, 3000);
   </script>
