@@ -158,12 +158,19 @@
 
     .target-wrap { flex-shrink: 0; }
     canvas.target-cvs {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
+      width: 145px;
+      height: 145px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: #374151;
       display: block;
+    }
+
+    @media (max-width: 440px) {
+      canvas.target-cvs {
+        width: 120px;
+        height: 120px;
+      }
     }
 
     .stats-col { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -256,52 +263,119 @@
       const CX = W / 2, CY = H / 2;
       ctx.clearRect(0, 0, W, H);
 
-      const def = TARGET_DEFS[discType === 'LP' ? 'LP' : 'LG'];
+      const isLP = discType === 'LP';
+      const def = TARGET_DEFS[isLP ? 'LP' : 'LG'];
 
-      // Auto-Zoom auf die geschossenen Treffer
-      let maxDist = 0;
+      // Auto-Zoom exakt auf den äußersten Schuss + Geschossradius
+      let maxOuterEdge = 0;
       shots.forEach(s => {
         const d = (s.x || s.y) ? Math.hypot(s.x, s.y) : (s.dist || 0);
-        if (d > maxDist) maxDist = d;
+        const outer = d + (def.bullet / 2);
+        if (outer > maxOuterEdge) maxOuterEdge = outer;
       });
-      const minView = def.black * 1.4;
-      const viewDiameter = Math.max(maxDist * 2.35, minView);
-      const scale = W / viewDiameter;
 
+      // Mindest-Zoom (wie bei DISAG: bei LG ca. Ring 7-8, bei LP ca. Ring 8)
+      const minHalfView = isLP
+        ? (def.ring10 / 2) + 2.2 * def.step
+        : (def.ring10 / 2) + 2.6 * def.step;
+
+      const maxCardRadius = (def.ring10 / 2) + 9 * def.step;
+      const halfView = Math.min(
+        Math.max(maxOuterEdge * 1.18, minHalfView),
+        maxCardRadius * 1.08
+      );
+      const scale = (W / 2) / halfView;
+
+      // Hintergrund (dunkelgrau außerhalb der Scheibe wie bei DISAG)
+      ctx.fillStyle = '#374151';
+      ctx.fillRect(0, 0, W, H);
+
+      // Weiße Scheibenfläche (bis Ring 1)
       ctx.beginPath();
-      ctx.arc(CX, CY, W / 2 - 1, 0, 2 * Math.PI);
+      ctx.arc(CX, CY, maxCardRadius * scale, 0, 2 * Math.PI);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
 
+      // Schwarzer Spiegel
       const blackRadius = (def.black / 2) * scale;
       ctx.beginPath();
       ctx.arc(CX, CY, blackRadius, 0, 2 * Math.PI);
-      ctx.fillStyle = '#1f2937';
+      ctx.fillStyle = '#141414';
       ctx.fill();
 
+      // Ringe 10 bis 1 zeichnen
       for (let i = 10; i >= 1; i--) {
         const ringRadius = ((def.ring10 / 2) + ((10 - i) * def.step)) * scale;
-        if (ringRadius > W / 2) continue;
+        if (ringRadius > W * 0.75) continue;
         ctx.beginPath();
         ctx.arc(CX, CY, ringRadius, 0, 2 * Math.PI);
-        ctx.strokeStyle = ringRadius < blackRadius ? 'rgba(255,255,255,0.65)' : '#374151';
+        ctx.strokeStyle = ringRadius <= blackRadius + 0.5
+          ? 'rgba(255,255,255,0.88)'
+          : '#1f2937';
+        ctx.lineWidth = (i === 10) ? 1.6 : 1.25;
+        ctx.stroke();
+      }
+
+      // Innenzehner bei LP
+      if (def.innerTen > 0) {
+        const innerRadius = (def.innerTen / 2) * scale;
+        ctx.beginPath();
+        ctx.arc(CX, CY, innerRadius, 0, 2 * Math.PI);
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
+      // Ringzahlen (bei LG 8..1, bei LP 9..1) in alle 4 Richtungen
+      const maxNum = isLP ? 9 : 8;
+      for (let n = maxNum; n >= 1; n--) {
+        const rInner = ((def.ring10 / 2) + ((10 - (n + 1)) * def.step)) * scale;
+        const rOuter = ((def.ring10 / 2) + ((10 - n) * def.step)) * scale;
+        const rMid = (rInner + rOuter) / 2;
+        const band = rOuter - rInner;
+
+        if (band < 10 || rMid > W * 0.68) continue;
+
+        const fontSize = Math.max(9, Math.min(band * 0.62, 22));
+        ctx.font = `bold ${fontSize.toFixed(0)}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        ctx.fillStyle = rMid <= blackRadius ? 'rgba(255,255,255,0.92)' : '#1f2937';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const label = String(n);
+        ctx.fillText(label, CX, CY - rMid);
+        ctx.fillText(label, CX, CY + rMid);
+        ctx.fillText(label, CX - rMid, CY);
+        ctx.fillText(label, CX + rMid, CY);
+      }
+
+      // Treffer einzeichnen: 10er = Rot, 9er = Gelb, alles andere = Grün
       shots.forEach((s, idx) => {
         const isLast = idx === shots.length - 1;
         const px = CX + (s.x * scale);
-        const py = CY + (-s.y * scale); // Y-Achse invertiert für Canvas
-        const bulletRad = Math.max((def.bullet / 2) * scale, 3);
+        const py = CY + (-s.y * scale);
+        const bulletRad = Math.max((def.bullet / 2) * scale, 4);
 
+        const decVal = Number(s.dec) || 0;
+        const fullVal = Number(s.full) || Math.floor(decVal);
+
+        let fillColor = '#22c55e'; // Grün (< 9)
+        if (decVal >= 10 || fullVal >= 10) {
+          fillColor = '#ef4444';   // Rot (10er)
+        } else if (decVal >= 9 || fullVal === 9) {
+          fillColor = '#facc15';   // Gelb (9er)
+        }
+
+        ctx.save();
+        ctx.globalAlpha = isLast ? 1 : 0.85;
         ctx.beginPath();
         ctx.arc(px, py, bulletRad, 0, 2 * Math.PI);
-        ctx.fillStyle = isLast ? '#dc2626' : (s.dec >= 10 ? '#facc15' : '#22c55e');
+        ctx.fillStyle = fillColor;
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = isLast ? 1.5 : 1;
+        ctx.lineWidth = isLast ? 2.2 : 1.2;
         ctx.stroke();
+        ctx.restore();
       });
     }
 
@@ -371,7 +445,7 @@
 
             <div class="range-body">
               <div class="target-wrap">
-                <canvas id="cvs-${idx}" class="target-cvs" width="220" height="220"></canvas>
+                <canvas id="cvs-${idx}" class="target-cvs" width="300" height="300"></canvas>
               </div>
               <div class="stats-col">
                 <div class="stat-mini"><span>Schüsse</span><strong>${countText}</strong></div>
@@ -394,7 +468,7 @@
       });
     }
 
-let liveEndpointUrl = null;
+    let liveEndpointUrl = null;
     let isFetchingLive = false;
 
     async function fetchLiveUrl() {
@@ -434,7 +508,6 @@ let liveEndpointUrl = null;
         const data = await resp.json();
         renderRanges(data);
       } catch (e) {
-        // Falls der PC neu gestartet wurde, beim nächsten Takt URL neu aus live_url.json laden
         liveEndpointUrl = null;
         renderInactive('');
       } finally {
