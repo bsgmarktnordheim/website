@@ -500,7 +500,7 @@
       return Number.isInteger(num) ? String(num) : num.toFixed(1).replace('.', ',');
     }
 
-    function drawTarget(canvas, shots, discType, isDisagMode = false) {
+    function drawTarget(canvas, shots, discType, isDisagMode = false, isWarmup = false) {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
@@ -538,14 +538,6 @@
       if (showingFullCard) {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = '#6b7280';
-        ctx.beginPath();
-        ctx.moveTo(W * 0.74, 0);
-        ctx.lineTo(W, 0);
-        ctx.lineTo(W, H * 0.26);
-        ctx.closePath();
-        ctx.fill();
       } else {
         ctx.fillStyle = '#374151';
         ctx.fillRect(0, 0, W, H);
@@ -605,30 +597,49 @@
         ctx.fillText(label, CX + rMid, CY);
       }
 
-      // Treffer einzeichnen: 10er = Rot, 9er = Gelb, alles andere = Grün
+      // Probe-Dreieck oben rechts nur im Probe-Modus
+      if (isWarmup) {
+        ctx.save();
+        ctx.fillStyle = '#9ca3af';
+        ctx.beginPath();
+        ctx.moveTo(W * 0.76, 0);
+        ctx.lineTo(W, 0);
+        ctx.lineTo(W, H * 0.24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#374151';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Treffer einzeichnen: ältere Schüsse grau, nur der letzte Schuss farbig
       (shots || []).forEach((s, idx) => {
         const isLast = idx === shots.length - 1;
         const px = CX + ((Number(s.x) || 0) * scale);
         const py = CY + (-(Number(s.y) || 0) * scale);
         const bulletRad = Math.max((def.bullet / 2) * scale, 4);
 
-        const decVal = Number(s.dec) || 0;
-        const fullVal = Number(s.full) || Math.floor(decVal);
-
-        let fillColor = '#22c55e';
-        if (decVal >= 10 || fullVal >= 10) {
-          fillColor = '#ef4444';
-        } else if (decVal >= 9 || fullVal === 9) {
-          fillColor = '#facc15';
+        let fillColor = '#9ca3af';
+        if (isLast) {
+          const decVal = Number(s.dec) || 0;
+          const fullVal = Number(s.full) || Math.floor(decVal);
+          if (decVal >= 10 || fullVal >= 10) {
+            fillColor = '#ef4444';
+          } else if (decVal >= 9 || fullVal === 9) {
+            fillColor = '#facc15';
+          } else {
+            fillColor = '#84cc16';
+          }
         }
 
         ctx.save();
-        ctx.globalAlpha = isLast ? 1 : 0.85;
+        ctx.globalAlpha = isLast ? 1 : 0.88;
         ctx.beginPath();
         ctx.arc(px, py, bulletRad, 0, 2 * Math.PI);
         ctx.fillStyle = fillColor;
         ctx.fill();
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = isLast ? '#ffffff' : '#e5e7eb';
         ctx.lineWidth = isLast ? 2.2 : 1.2;
         ctx.stroke();
         ctx.restore();
@@ -734,7 +745,8 @@
           document.getElementById(`disag-cvs-${num}`),
           r ? (r.shots || []) : [],
           r ? r.discType : 'LG',
-          true
+          true,
+          r ? !!r.isWarmup : false
         );
       }
     }
@@ -850,7 +862,7 @@
       }).join('') + `</div>`;
 
       ranges.forEach((r, idx) => {
-        drawTarget(document.getElementById(`cvs-${idx}`), r.shots || [], r.discType, false);
+        drawTarget(document.getElementById(`cvs-${idx}`), r.shots || [], r.discType, false, !!r.isWarmup);
       });
     }
 
