@@ -1,33 +1,6 @@
 {
-  "active": true,
-  "updated_at": "25.12.2026, 19:05:37",
-  "updated_ts": 1798221937855,
-  "ranges": [
-    {
-      "range": 8,
-      "sessionKey": "anon__100_1",
-      "shooter": "Stand 8",
-      "discType": "Default",
-      "menuPoint": "Luftgewehr",
-      "menuItem": "10 Schuss",
-      "targetShots": 10,
-      "isWarmup": true,
-      "lastShotAt": 1798221932686,
-      "shots": [
-        {
-          "uuid": "85A3C6B5-D08C-4789-BB95-D0B8C370A186",
-          "count": -1,
-          "x": -8320,
-          "y": 8095,
-          "dist": 11608.6,
-          "full": 0,
-          "dec": 0,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 19:05:32.000"
-        }
-      ]
-    }
-  ]
+  "active": false,
+  "updated_at": "25.12.2026, 19:50:38",
+  "updated_ts": 1798224638762,
+  "ranges": []
 }
