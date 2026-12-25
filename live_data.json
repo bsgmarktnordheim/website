@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:06:33",
-  "updated_ts": 1798225593955,
+  "updated_at": "25.12.2026, 20:06:58",
+  "updated_ts": 1798225618968,
   "ranges": [
     {
       "range": 3,
@@ -12,7 +12,7 @@
       "menuItem": "LG 30 Schuss Auflage",
       "targetShots": 30,
       "isWarmup": true,
-      "lastShotAt": 1798225571982,
+      "lastShotAt": 1798225615483,
       "shots": [
         {
           "uuid": "9E8053AE-2408-41AD-8B83-81ADE9CB23BA",
@@ -91,6 +91,45 @@
           "hot": false,
           "innerten": false,
           "time": "2026-12-25 20:06:11.000"
+        },
+        {
+          "uuid": "F5AB0ADB-31A8-4C9B-B2D5-75BC2DC6410A",
+          "count": 6,
+          "x": 46,
+          "y": 9,
+          "dist": 46.8,
+          "full": 10,
+          "dec": 10.8,
+          "warmup": true,
+          "hot": false,
+          "innerten": true,
+          "time": "2026-12-25 20:06:55.000"
+        }
+      ]
+    },
+    {
+      "range": 6,
+      "sessionKey": "0__50_2",
+      "shooter": "Christian Vogel",
+      "discType": "LG",
+      "menuPoint": "Sportordnung",
+      "menuItem": "LG 40 Schuss",
+      "targetShots": 40,
+      "isWarmup": true,
+      "lastShotAt": 1798225602481,
+      "shots": [
+        {
+          "uuid": "AD229B0A-EAE6-4776-BCCE-8C9EF544D00E",
+          "count": 1,
+          "x": 160,
+          "y": 217,
+          "dist": 269.6,
+          "full": 9,
+          "dec": 9.9,
+          "warmup": true,
+          "hot": false,
+          "innerten": false,
+          "time": "2026-12-25 20:06:42.000"
         }
       ]
     },
@@ -102,99 +141,21 @@
       "menuPoint": "Sportordnung",
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
-      "isWarmup": true,
-      "lastShotAt": 1798225571370,
+      "isWarmup": false,
+      "lastShotAt": 1798225602072,
       "shots": [
         {
-          "uuid": "202A5940-D24E-45B0-8EF8-A0699A9168F8",
-          "count": 3,
-          "x": 8,
-          "y": 299,
-          "dist": 299.1,
+          "uuid": "8C0A9276-65AE-47D6-A4A2-65F43E2046AC",
+          "count": 1,
+          "x": 202,
+          "y": -320,
+          "dist": 378.4,
           "full": 9,
-          "dec": 9.8,
-          "warmup": true,
-          "hot": false,
+          "dec": 9.4,
+          "warmup": false,
+          "hot": true,
           "innerten": false,
-          "time": "2026-12-25 20:01:20.000"
-        },
-        {
-          "uuid": "CAB81DD8-3FB2-4969-93FD-4749CFEBC1EF",
-          "count": 4,
-          "x": 331,
-          "y": -438,
-          "dist": 549,
-          "full": 8,
-          "dec": 8.8,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:03:46.000"
-        },
-        {
-          "uuid": "86444C2F-8BC1-433A-BC23-A686BD922AD2",
-          "count": 5,
-          "x": 91,
-          "y": -809,
-          "dist": 814.1,
-          "full": 7,
-          "dec": 7.7,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:04:08.000"
-        },
-        {
-          "uuid": "2F990BBC-29BF-4F49-8E1B-590654AC4DED",
-          "count": 6,
-          "x": -501,
-          "y": 689,
-          "dist": 851.8,
-          "full": 7,
-          "dec": 7.5,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:04:56.000"
-        },
-        {
-          "uuid": "493D92E3-E3FC-4627-AFAF-682D4268214A",
-          "count": 7,
-          "x": -198,
-          "y": 215,
-          "dist": 292.2,
-          "full": 9,
-          "dec": 9.8,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:05:20.000"
-        },
-        {
-          "uuid": "1C6EC500-315F-4964-BAF9-AFD16344333C",
-          "count": 8,
-          "x": 49,
-          "y": -225,
-          "dist": 230.2,
-          "full": 10,
-          "dec": 10,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:05:45.000"
-        },
-        {
-          "uuid": "CE8AE34D-1B84-4577-A415-AED2C9D418A9",
-          "count": 9,
-          "x": -415,
-          "y": -105,
-          "dist": 428,
-          "full": 9,
-          "dec": 9.2,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:06:11.000"
+          "time": "2026-12-25 20:06:41.000"
         }
       ]
     }
