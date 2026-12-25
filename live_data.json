@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:05:18",
-  "updated_ts": 1798225518928,
+  "updated_at": "25.12.2026, 20:05:43",
+  "updated_ts": 1798225543928,
   "ranges": [
     {
       "range": 3,
@@ -90,7 +90,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": true,
-      "lastShotAt": 1798225496832,
+      "lastShotAt": 1798225520899,
       "shots": [
         {
           "uuid": "202A5940-D24E-45B0-8EF8-A0699A9168F8",
@@ -143,6 +143,19 @@
           "hot": false,
           "innerten": false,
           "time": "2026-12-25 20:04:56.000"
+        },
+        {
+          "uuid": "493D92E3-E3FC-4627-AFAF-682D4268214A",
+          "count": 7,
+          "x": -198,
+          "y": 215,
+          "dist": 292.2,
+          "full": 9,
+          "dec": 9.8,
+          "warmup": true,
+          "hot": false,
+          "innerten": false,
+          "time": "2026-12-25 20:05:20.000"
         }
       ]
     }
