@@ -240,6 +240,27 @@
     }
 
     /* --- DISAG-ORIGINAL-ANSICHT (5x2 Raster) --- */
+    .disag-match-banner {
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border: 2px solid #0a0a0a;
+      border-bottom: 1px solid #262626;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .disag-match-teams {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .disag-match-score {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
     .disag-board {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -466,10 +487,8 @@
 
       let halfView;
       if (!shots || shots.length === 0) {
-        // Volle Scheibe für freie DISAG-Stände
         halfView = maxCardRadius * 1.02;
       } else {
-        // Auto-Zoom exakt auf den äußersten Schuss + Geschossradius
         let maxOuterEdge = 0;
         shots.forEach(s => {
           const d = (s.x || s.y) ? Math.hypot(s.x, s.y) : (s.dist || 0);
@@ -491,7 +510,6 @@
       const showingFullCard = halfView >= maxCardRadius * 0.92;
 
       if (showingFullCard) {
-        // Weiße Papier-Scheibe mit abgeschnittener oberer rechter Ecke (wie DISAG-Streifen)
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, W, H);
 
@@ -512,14 +530,12 @@
         ctx.fill();
       }
 
-      // Schwarzer Spiegel
       const blackRadius = (def.black / 2) * scale;
       ctx.beginPath();
       ctx.arc(CX, CY, blackRadius, 0, 2 * Math.PI);
       ctx.fillStyle = '#141414';
       ctx.fill();
 
-      // Ringe 10 bis 1 zeichnen
       for (let i = 10; i >= 1; i--) {
         const ringRadius = ((def.ring10 / 2) + ((10 - i) * def.step)) * scale;
         if (ringRadius > W * 0.75) continue;
@@ -532,7 +548,6 @@
         ctx.stroke();
       }
 
-      // Innenzehner bei LP
       if (def.innerTen > 0) {
         const innerRadius = (def.innerTen / 2) * scale;
         ctx.beginPath();
@@ -542,7 +557,6 @@
         ctx.stroke();
       }
 
-      // Ringzahlen (bei LG 8..1, bei LP 9..1) in alle 4 Richtungen
       const maxNum = isLP ? 9 : 8;
       for (let n = maxNum; n >= 1; n--) {
         const rInner = ((def.ring10 / 2) + ((10 - (n + 1)) * def.step)) * scale;
@@ -575,11 +589,11 @@
         const decVal = Number(s.dec) || 0;
         const fullVal = Number(s.full) || Math.floor(decVal);
 
-        let fillColor = '#22c55e'; // Grün (< 9)
+        let fillColor = '#22c55e';
         if (decVal >= 10 || fullVal >= 10) {
-          fillColor = '#ef4444';   // Rot (10er)
+          fillColor = '#ef4444';
         } else if (decVal >= 9 || fullVal === 9) {
-          fillColor = '#facc15';   // Gelb (9er)
+          fillColor = '#facc15';
         }
 
         ctx.save();
@@ -595,7 +609,7 @@
       });
     }
 
-    function renderDisagBoard(ranges, isLive, updatedAt) {
+    function renderDisagBoard(ranges, isLive, updatedAt, dataObj) {
       document.getElementById('live-dot').classList.toggle('live', isLive);
       document.getElementById('live-status').textContent = isLive
         ? `Live • Stand: ${updatedAt || 'aktuell'}`
@@ -606,7 +620,58 @@
         ranges.forEach(r => { rangeMap[Number(r.range)] = r; });
       }
 
-      let html = `<div class="disag-board">`;
+      // Mannschafts-Hochrechnung (aus UDP-Teamnamen oder live_config.json -> teams)
+      let matchBannerHtml = '';
+      if (isLive) {
+        const calcTeamHr = (rangeList) => {
+          return rangeList.reduce((sum, r) => {
+            const shots = Array.isArray(r.shots) ? r.shots : [];
+            const hotShots = shots.filter(s => !s.warmup);
+            const evalShots = hotShots.length > 0 ? hotShots : shots;
+            if (evalShots.length === 0 || r.isWarmup) return sum;
+            const sumDec = evalShots.reduce((a, s) => a + (s.dec || 0), 0);
+            const proj = r.targetShots
+              ? (sumDec / evalShots.length) * r.targetShots
+              : sumDec;
+            return sum + proj;
+          }, 0);
+        };
+
+        const byTeam = {};
+        ranges.forEach(r => {
+          if (!r.team) return;
+          if (!byTeam[r.team]) byTeam[r.team] = [];
+          byTeam[r.team].push(r);
+        });
+        const udpTeamNames = Object.keys(byTeam);
+
+        if (udpTeamNames.length >= 2) {
+          const hr1 = Math.round(calcTeamHr(byTeam[udpTeamNames[0]]));
+          const hr2 = Math.round(calcTeamHr(byTeam[udpTeamNames[1]]));
+          matchBannerHtml = `
+            <div class="disag-match-banner">
+              <div class="disag-match-teams">${escapeHtml(udpTeamNames[0])} : ${escapeHtml(udpTeamNames[1])}</div>
+              <div class="disag-match-score">HR/Ergebnis ${hr1} : ${hr2}</div>
+            </div>
+          `;
+        } else {
+          const cfgTeams = dataObj?.teams;
+          if (cfgTeams && (cfgTeams.team1Name || cfgTeams.team2Name)) {
+            const t1Ranges = (cfgTeams.team1Ranges || []).map(n => rangeMap[n]).filter(Boolean);
+            const t2Ranges = (cfgTeams.team2Ranges || []).map(n => rangeMap[n]).filter(Boolean);
+            const hr1 = Math.round(calcTeamHr(t1Ranges));
+            const hr2 = Math.round(calcTeamHr(t2Ranges));
+            matchBannerHtml = `
+              <div class="disag-match-banner">
+                <div class="disag-match-teams">${escapeHtml(cfgTeams.team1Name || 'Mannschaft 1')} : ${escapeHtml(cfgTeams.team2Name || 'Mannschaft 2')}</div>
+                <div class="disag-match-score">HR/Ergebnis ${hr1} : ${hr2}</div>
+              </div>
+            `;
+          }
+        }
+      }
+
+      let html = matchBannerHtml + `<div class="disag-board">`;
       for (let num = 1; num <= TOTAL_RANGES; num++) {
         const r = rangeMap[num];
         const title = r ? escapeHtml(r.shooter) : `Stand ${num}`;
@@ -625,14 +690,22 @@
           const last = shots[shots.length - 1];
 
           const sumDec = evalShots.reduce((a, s) => a + (s.dec || 0), 0);
-          const sumFull = evalShots.reduce((a, s) => a + (s.full || 0), 0);
           const count = evalShots.length;
           const avg = count > 0 ? (sumDec / count).toFixed(1).replace('.', ',') : '-';
           const lastDec = last ? last.dec.toFixed(1).replace('.', ',') : '-';
           const teiler = last ? `${last.dist.toFixed(1).replace('.', ',')}T` : '---';
           const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
-          const totalText = r.isWarmup ? sumDec.toFixed(1).replace('.', ',') : `${sumFull} (${sumDec.toFixed(1).replace('.', ',')})`;
-          const modeLabel = r.isWarmup ? `<span class="disag-tag-probe">Probe</span>` : `Wertung`;
+          const totalText = sumDec.toFixed(1).replace('.', ',');
+
+          let midRight = `<span class="disag-tag-probe">Probe</span>`;
+          if (!r.isWarmup) {
+            if (r.targetShots && count > 0) {
+              const hrVal = ((sumDec / count) * r.targetShots).toFixed(1).replace('.', ',');
+              midRight = `<span>HR: ${hrVal}</span>`;
+            } else {
+              midRight = `<span>Wertung</span>`;
+            }
+          }
 
           footHtml = `
             <div class="disag-foot-active">
@@ -642,7 +715,7 @@
               </div>
               <div class="disag-row-mid">
                 <span>${teiler}</span>
-                <span>${modeLabel}</span>
+                ${midRight}
               </div>
               <div class="disag-row-sub">
                 <span>${countText}</span>
@@ -679,7 +752,7 @@
 
     function renderInactive(updatedAt) {
       if (currentView === 'disag') {
-        renderDisagBoard([], false, updatedAt);
+        renderDisagBoard([], false, updatedAt, null);
         return;
       }
 
@@ -700,7 +773,7 @@
       const isLive = !!(data.active && ranges.length > 0 && !isTooOld);
 
       if (currentView === 'disag') {
-        renderDisagBoard(ranges, isLive, data.updated_at);
+        renderDisagBoard(ranges, isLive, data.updated_at, data);
         return;
       }
 
