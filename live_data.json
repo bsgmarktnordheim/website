@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:14:04",
-  "updated_ts": 1798226044083,
+  "updated_at": "25.12.2026, 20:14:29",
+  "updated_ts": 1798226069088,
   "ranges": [
     {
       "range": 3,
@@ -12,7 +12,7 @@
       "menuItem": "LG 30 Schuss Auflage",
       "targetShots": 30,
       "isWarmup": false,
-      "lastShotAt": 1798226012303,
+      "lastShotAt": 1798226046314,
       "shots": [
         {
           "uuid": "19C60C63-7FDF-408C-8477-38CB1DAAA45A",
@@ -91,6 +91,19 @@
           "hot": true,
           "innerten": true,
           "time": "2026-12-25 20:13:32.000"
+        },
+        {
+          "uuid": "F1F0BD7D-0883-4E8B-BAA9-E56ED6CB38AB",
+          "count": 6,
+          "x": -120,
+          "y": 51,
+          "dist": 130.3,
+          "full": 10,
+          "dec": 10.4,
+          "warmup": false,
+          "hot": true,
+          "innerten": true,
+          "time": "2026-12-25 20:14:06.000"
         }
       ]
     },
@@ -103,7 +116,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226034362,
+      "lastShotAt": 1798226055794,
       "shots": [
         {
           "uuid": "83C9D2EC-A6D4-40BF-A8A4-5695ABD84860",
@@ -195,6 +208,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:13:54.000"
+        },
+        {
+          "uuid": "42781BEA-CC43-4773-A26D-00EB89BF6FFA",
+          "count": 7,
+          "x": -40,
+          "y": 471,
+          "dist": 472.6,
+          "full": 9,
+          "dec": 9.1,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:14:15.000"
         }
       ]
     },
@@ -207,7 +233,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226044255,
+      "lastShotAt": 1798226067770,
       "shots": [
         {
           "uuid": "8C0A9276-65AE-47D6-A4A2-65F43E2046AC",
@@ -416,6 +442,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:14:04.000"
+        },
+        {
+          "uuid": "8E6F4664-7264-4A3B-BA73-E2D8BC8BD7FB",
+          "count": 16,
+          "x": 730,
+          "y": -617,
+          "dist": 955.8,
+          "full": 7,
+          "dec": 7.1,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:14:27.000"
         }
       ]
     }
