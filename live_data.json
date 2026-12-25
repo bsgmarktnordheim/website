@@ -1,6 +1,37 @@
-{
-  "active": false,
-  "updated_at": "25.12.2026, 20:39:13",
-  "updated_ts": 1798227553111,
-  "ranges": []
+let liveEndpointUrl = null;
+
+async function fetchLiveUrl() {
+  try {
+    const res = await fetch(`./live_url.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const info = await res.json();
+    return info.url || null;
+  } catch {
+    return null;
+  }
 }
+
+async function loadLiveData() {
+  // Tunnel-URL holen (falls noch nicht bekannt)
+  if (!liveEndpointUrl) {
+    liveEndpointUrl = await fetchLiveUrl();
+  }
+  if (!liveEndpointUrl) {
+    // Anzeige auf "Kein Live-Wettkampf" setzen
+    return;
+  }
+
+  try {
+    const res = await fetch(`${liveEndpointUrl}/live_data.json`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('Nicht erreichbar');
+    const data = await res.json();
+    // Hier deine bestehende Funktion aufrufen, z. B. renderLiveData(data);
+  } catch (err) {
+    // Falls PC neu gestartet wurde -> URL beim nächsten Durchlauf neu aus live_url.json laden
+    liveEndpointUrl = null;
+    // Anzeige auf "Kein Live-Wettkampf" setzen
+  }
+}
+
+loadLiveData();
+setInterval(loadLiveData, 3000); // Alle 3 Sekunden direkt vom PC aktualisieren!
