@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:15:19",
-  "updated_ts": 1798226119103,
+  "updated_at": "25.12.2026, 20:15:44",
+  "updated_ts": 1798226144111,
   "ranges": [
     {
       "range": 3,
@@ -129,7 +129,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226098289,
+      "lastShotAt": 1798226123433,
       "shots": [
         {
           "uuid": "83C9D2EC-A6D4-40BF-A8A4-5695ABD84860",
@@ -260,6 +260,19 @@
           "hot": true,
           "innerten": true,
           "time": "2026-12-25 20:14:58.000"
+        },
+        {
+          "uuid": "ADAD0412-BEFE-4941-969F-6963B67A9B64",
+          "count": 10,
+          "x": 73,
+          "y": 200,
+          "dist": 212.9,
+          "full": 10,
+          "dec": 10.1,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:15:23.000"
         }
       ]
     },
@@ -272,7 +285,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226094803,
+      "lastShotAt": 1798226144269,
       "shots": [
         {
           "uuid": "8C0A9276-65AE-47D6-A4A2-65F43E2046AC",
@@ -507,6 +520,32 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:14:54.000"
+        },
+        {
+          "uuid": "9C8F9F72-8692-4A0C-B189-ADFB863263A9",
+          "count": 18,
+          "x": 617,
+          "y": -1314,
+          "dist": 1451.6,
+          "full": 5,
+          "dec": 5.1,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:15:20.000"
+        },
+        {
+          "uuid": "4F51965C-AB83-4AAA-B9E7-1EDB861AE9B4",
+          "count": 19,
+          "x": -453,
+          "y": -6,
+          "dist": 453,
+          "full": 9,
+          "dec": 9.1,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:15:44.000"
         }
       ]
     }
