@@ -394,19 +394,56 @@
       });
     }
 
-    async function loadLive() {
+let liveEndpointUrl = null;
+    let isFetchingLive = false;
+
+    async function fetchLiveUrl() {
       try {
-        const resp = await fetch('live_data.json?t=' + Date.now());
+        const resp = await fetch('live_url.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) return null;
+        const info = await resp.json();
+        return info && info.url ? info.url.replace(/\/+$/, '') : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function loadLive() {
+      if (isFetchingLive) return;
+      isFetchingLive = true;
+
+      try {
+        if (!liveEndpointUrl) {
+          liveEndpointUrl = await fetchLiveUrl();
+        }
+        if (!liveEndpointUrl) {
+          renderInactive('');
+          return;
+        }
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
+
+        const resp = await fetch(`${liveEndpointUrl}/live_data.json?t=${Date.now()}`, {
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+
         if (!resp.ok) throw new Error('Keine Live-Daten');
         const data = await resp.json();
         renderRanges(data);
       } catch (e) {
+        // Falls der PC neu gestartet wurde, beim nächsten Takt URL neu aus live_url.json laden
+        liveEndpointUrl = null;
         renderInactive('');
+      } finally {
+        isFetchingLive = false;
       }
     }
 
     loadLive();
-    setInterval(loadLive, 15000);
+    setInterval(loadLive, 3000);
   </script>
 
 </body>
