@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:23:14",
-  "updated_ts": 1798226594205,
+  "updated_at": "25.12.2026, 20:23:39",
+  "updated_ts": 1798226619217,
   "ranges": [
     {
       "range": 3,
@@ -12,7 +12,7 @@
       "menuItem": "LG 30 Schuss Auflage",
       "targetShots": 30,
       "isWarmup": false,
-      "lastShotAt": 1798226541034,
+      "lastShotAt": 1798226619188,
       "shots": [
         {
           "uuid": "19C60C63-7FDF-408C-8477-38CB1DAAA45A",
@@ -234,6 +234,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:22:20.000"
+        },
+        {
+          "uuid": "40501FD8-C507-462A-A3A0-DC1723897B16",
+          "count": 17,
+          "x": -132,
+          "y": 252,
+          "dist": 284.4,
+          "full": 9,
+          "dec": 9.8,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:23:38.000"
         }
       ]
     },
@@ -662,7 +675,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226574000,
+      "lastShotAt": 1798226597095,
       "shots": [
         {
           "uuid": "8C0A9276-65AE-47D6-A4A2-65F43E2046AC",
@@ -1144,6 +1157,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:22:53.000"
+        },
+        {
+          "uuid": "6420AA7C-335F-41C0-9220-767DEAC1DEA9",
+          "count": 37,
+          "x": -1295,
+          "y": 402,
+          "dist": 1355.9,
+          "full": 5,
+          "dec": 5.5,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:23:17.000"
         }
       ]
     }
