@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:28:39",
-  "updated_ts": 1798226919305,
+  "updated_at": "25.12.2026, 20:29:29",
+  "updated_ts": 1798226969317,
   "ranges": [
     {
       "range": 3,
@@ -12,7 +12,7 @@
       "menuItem": "LG 30 Schuss Auflage",
       "targetShots": 30,
       "isWarmup": false,
-      "lastShotAt": 1798226902696,
+      "lastShotAt": 1798226949323,
       "shots": [
         {
           "uuid": "19C60C63-7FDF-408C-8477-38CB1DAAA45A",
@@ -325,6 +325,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:28:22.000"
+        },
+        {
+          "uuid": "4B4FF9BD-2BC5-46B5-817D-E531FDD1A3A6",
+          "count": 24,
+          "x": -76,
+          "y": 25,
+          "dist": 80,
+          "full": 10,
+          "dec": 10.6,
+          "warmup": false,
+          "hot": true,
+          "innerten": true,
+          "time": "2026-12-25 20:29:09.000"
         }
       ]
     },
