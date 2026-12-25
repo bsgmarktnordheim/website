@@ -69,10 +69,11 @@
     nav a {
       color: #e2ece6;
       text-decoration: none;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 6px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 500;
+      white-space: nowrap;
     }
     nav a:hover { background: rgba(255,255,255,0.1); color: #ffffff; }
     nav a.active { background-color: var(--accent); color: #ffffff; font-weight: 600; }
@@ -269,6 +270,28 @@
     .md-content th:first-child, .md-content td:first-child { white-space: nowrap; }
     .md-content th { color: var(--primary); font-weight: 700; background: #eef3ef; }
 
+    /* Downloads */
+    .download-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eef1ee;
+      flex-wrap: wrap;
+    }
+    .download-row:last-child { border-bottom: none; }
+    .download-ext {
+      display: inline-block;
+      background: #eef3ef;
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
     /* RWK */
     .rwk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
 
@@ -377,7 +400,7 @@
     footer { background-color: var(--primary-dark); color: #d8e2dc; text-align: center; padding: 22px 20px; font-size: 0.9rem; margin-top: auto; }
     footer a { color: #ffffff; text-decoration: underline; margin: 0 10px; }
 
-    @media (max-width: 780px) {
+    @media (max-width: 880px) {
       .menu-toggle { display: block; }
       nav {
         display: none;
@@ -417,6 +440,7 @@
         <a href="#termine" data-page="termine">Training &amp; Termine</a>
         <a href="#rwk" data-page="rwk">RWK-Ergebnisse</a>
         <a href="#verein" data-page="verein">Verein &amp; Vorstand</a>
+        <a href="#downloads" data-page="downloads">Downloads</a>
         <a href="#kontakt" data-page="kontakt">Kontakt &amp; Anfahrt</a>
       </nav>
     </div>
@@ -527,6 +551,16 @@
       </div>
     </div>
 
+    <!-- DOWNLOADS -->
+    <div id="page-downloads" class="page">
+      <div class="container">
+        <h2>Downloads &amp; Formulare</h2>
+        <div class="card" id="downloads-list">
+          <p class="muted">Lade Dokumente...</p>
+        </div>
+      </div>
+    </div>
+
     <!-- KONTAKT -->
     <div id="page-kontakt" class="page">
       <div class="container">
@@ -563,7 +597,7 @@
   </footer>
 
   <script>
-    const pages = ["start", "termine", "rwk", "verein", "kontakt"];
+    const pages = ["start", "termine", "rwk", "verein", "downloads", "kontakt"];
     let rwkCurrentSeasons = [];
     let shooterHistory = {};
     let selectedRwkEntry = null;
@@ -936,6 +970,36 @@
       } catch (e) { console.error(e); }
     }
 
+    async function loadDownloads() {
+      const box = document.getElementById("downloads-list");
+      try {
+        const resp = await fetch("downloads.json?t=" + Date.now());
+        if (!resp.ok) throw new Error("Keine Download-Liste");
+        const data = await resp.json();
+        const files = Array.isArray(data.files) ? data.files : [];
+
+        if (files.length === 0) {
+          box.innerHTML = "<p class='muted'>Aktuell sind keine Dokumente zum Download hinterlegt.</p>";
+          return;
+        }
+
+        box.innerHTML = files.map(f => `
+          <div class="download-row">
+            <div>
+              <div><strong>${escapeHtml(f.title || f.filename)}</strong></div>
+              <div class="muted" style="margin-top:2px;">
+                <span class="download-ext">${escapeHtml(f.ext || "DATEI")}</span>
+                ${escapeHtml(f.size || "")}
+              </div>
+            </div>
+            <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="btn btn-outline">Öffnen / Laden</a>
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = "<p class='muted'>Aktuell sind keine Dokumente zum Download hinterlegt.</p>";
+      }
+    }
+
     async function loadRWK() {
       const statusEl = document.getElementById("rwk-status");
       const cardsEl = document.getElementById("rwk-cards");
@@ -1203,6 +1267,7 @@
     }
 
     loadDaten();
+    loadDownloads();
     loadRWK();
   </script>
 
