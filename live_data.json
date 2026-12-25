@@ -1,6 +1,33 @@
 {
-  "active": false,
-  "updated_at": "25.12.2026, 19:59:15",
-  "updated_ts": 1798225155154,
-  "ranges": []
+  "active": true,
+  "updated_at": "25.12.2026, 20:01:33",
+  "updated_ts": 1798225293878,
+  "ranges": [
+    {
+      "range": 8,
+      "sessionKey": "0__50_2",
+      "shooter": "Paul Schwarz",
+      "discType": "LG",
+      "menuPoint": "Sportordnung",
+      "menuItem": "LG 40 Schuss",
+      "targetShots": 40,
+      "isWarmup": true,
+      "lastShotAt": 1798225280821,
+      "shots": [
+        {
+          "uuid": "202A5940-D24E-45B0-8EF8-A0699A9168F8",
+          "count": 3,
+          "x": 8,
+          "y": 299,
+          "dist": 299.1,
+          "full": 9,
+          "dec": 9.8,
+          "warmup": true,
+          "hot": false,
+          "innerten": false,
+          "time": "2026-12-25 20:01:20.000"
+        }
+      ]
+    }
+  ]
 }
