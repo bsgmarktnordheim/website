@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live-Stände – BSG 1776 e.V. Markt Nordheim</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-dark: #122e22;
+      --accent: #b0892e;
+      --bg: #f4f6f4;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #5f6c7b;
+      --border: #dce2de;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #ffffff; }
+    .brand img { height: 44px; width: auto; }
+    .brand-text strong { display: block; font-size: 1rem; line-height: 1.2; }
+    .brand-text span { font-size: 0.92rem; color: #d8e2dc; }
+
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 6px;
+    }
+    .back-link:hover { background: rgba(255,255,255,0.12); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 18px; width: 100%; flex: 1; }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 4px;
+      display: inline-block;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; }
+    .dot.live { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.2); }
+
+    .empty-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .empty-card h2 { color: var(--primary); margin-bottom: 8px; font-size: 1.3rem; }
+    .empty-card p { color: var(--muted); }
+
+    .range-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .range-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .range-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .shooter-name { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+    .disc-info { font-size: 0.84rem; color: var(--muted); }
+
+    .mode-badge {
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mode-hot { background: var(--primary); color: #ffffff; }
+    .mode-warmup { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+
+    .range-body {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .target-wrap { flex-shrink: 0; }
+    canvas.target-cvs {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: block;
+    }
+
+    .stats-col { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-mini {
+      background: #f5f7f5;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .stat-mini span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .stat-mini strong { font-size: 1.02rem; color: var(--text); }
+    .stat-mini.accent strong { color: var(--primary); }
+
+    .last-shot-bar {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background-color: var(--primary-dark);
+      color: #d8e2dc;
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+    footer a { color: #ffffff; text-decoration: underline; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Wappen BSG Markt Nordheim" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <strong>BSG 1776 e.V. Markt Nordheim</strong>
+          <span>Live-Standanzeige</span>
+        </div>
+      </a>
+      <a href="index.html" class="back-link">&#8592; Zur Vereinsseite</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-bar">
+      <h1>Live-Stände</h1>
+      <div class="live-pill">
+        <span id="live-dot" class="dot"></span>
+        <span id="live-status">Prüfe Standdaten...</span>
+      </div>
+    </div>
+
+    <div id="live-content">
+      <div class="empty-card">
+        <h2>Lade Live-Daten...</h2>
+        <p>Bitte einen Moment Geduld.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bürgerliche Schützengesellschaft 1776 e.V. Markt Nordheim</p>
+    <p style="margin-top: 6px;">
+      <a href="impressum.html">Impressum</a> |
+      <a href="datenschutz.html">Datenschutzerklärung</a>
+    </p>
+  </footer>
+
+  <script>
+    const TARGET_DEFS = {
+      LG: { ring10: 50, innerTen: 0, black: 3050, step: 250, bullet: 450 },
+      LP: { ring10: 1150, innerTen: 500, black: 5950, step: 800, bullet: 450 }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function drawTarget(canvas, shots, discType) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const CX = W / 2, CY = H / 2;
+      ctx.clearRect(0, 0, W, H);
+
+      const def = TARGET_DEFS[discType === 'LP' ? 'LP' : 'LG'];
+
+      // Auto-Zoom auf die geschossenen Treffer
+      let maxDist = 0;
+      shots.forEach(s => {
+        const d = (s.x || s.y) ? Math.hypot(s.x, s.y) : (s.dist || 0);
+        if (d > maxDist) maxDist = d;
+      });
+      const minView = def.black * 1.4;
+      const viewDiameter = Math.max(maxDist * 2.35, minView);
+      const scale = W / viewDiameter;
+
+      ctx.beginPath();
+      ctx.arc(CX, CY, W / 2 - 1, 0, 2 * Math.PI);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      const blackRadius = (def.black / 2) * scale;
+      ctx.beginPath();
+      ctx.arc(CX, CY, blackRadius, 0, 2 * Math.PI);
+      ctx.fillStyle = '#1f2937';
+      ctx.fill();
+
+      for (let i = 10; i >= 1; i--) {
+        const ringRadius = ((def.ring10 / 2) + ((10 - i) * def.step)) * scale;
+        if (ringRadius > W / 2) continue;
+        ctx.beginPath();
+        ctx.arc(CX, CY, ringRadius, 0, 2 * Math.PI);
+        ctx.strokeStyle = ringRadius < blackRadius ? 'rgba(255,255,255,0.65)' : '#374151';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      shots.forEach((s, idx) => {
+        const isLast = idx === shots.length - 1;
+        const px = CX + (s.x * scale);
+        const py = CY + (-s.y * scale); // Y-Achse invertiert für Canvas
+        const bulletRad = Math.max((def.bullet / 2) * scale, 3);
+
+        ctx.beginPath();
+        ctx.arc(px, py, bulletRad, 0, 2 * Math.PI);
+        ctx.fillStyle = isLast ? '#dc2626' : (s.dec >= 10 ? '#facc15' : '#22c55e');
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = isLast ? 1.5 : 1;
+        ctx.stroke();
+      });
+    }
+
+    function renderInactive(updatedAt) {
+      document.getElementById('live-dot').classList.remove('live');
+      document.getElementById('live-status').textContent = updatedAt ? `Stand: ${updatedAt}` : 'Kein aktiver Wettkampf';
+      document.getElementById('live-content').innerHTML = `
+        <div class="empty-card">
+          <h2>Aktuell findet kein aktiver Wettkampf statt</h2>
+          <p>Sobald Schüsse auf unseren DISAG-Ständen eingehen, erscheinen sie hier automatisch.</p>
+        </div>
+      `;
+    }
+
+    function renderRanges(data) {
+      const ranges = Array.isArray(data.ranges) ? data.ranges : [];
+      const maxAgeMs = 45 * 60 * 1000;
+      const isTooOld = data.updated_ts && (Date.now() - data.updated_ts > maxAgeMs);
+
+      if (!data.active || ranges.length === 0 || isTooOld) {
+        renderInactive(data.updated_at);
+        return;
+      }
+
+      document.getElementById('live-dot').classList.add('live');
+      document.getElementById('live-status').textContent = `Live • Stand: ${data.updated_at || 'aktuell'}`;
+
+      const content = document.getElementById('live-content');
+      content.innerHTML = `<div class="range-grid">` + ranges.map((r, idx) => {
+        const shots = Array.isArray(r.shots) ? r.shots : [];
+        const hotShots = shots.filter(s => !s.warmup);
+        const evalShots = hotShots.length > 0 ? hotShots : shots;
+
+        const sumFull = evalShots.reduce((a, s) => a + (s.full || 0), 0);
+        const sumDec = evalShots.reduce((a, s) => a + (s.dec || 0), 0);
+        const count = evalShots.length;
+        const avg = count > 0 ? sumDec / count : 0;
+
+        let projHtml = `<div class="stat-mini"><span>Schnitt Ø</span><strong>${avg.toFixed(1).replace('.', ',')}</strong></div>`;
+        if (r.targetShots && count > 0 && !r.isWarmup) {
+          const projFull = Math.round((sumFull / count) * r.targetShots);
+          const projDec = ((sumDec / count) * r.targetShots).toFixed(1).replace('.', ',');
+          projHtml = `
+            <div class="stat-mini accent">
+              <span>Hochrechnung (${r.targetShots})</span>
+              <strong>${projFull} (${projDec})</strong>
+            </div>
+          `;
+        }
+
+        const last = shots[shots.length - 1];
+        const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
+        const label = [r.discType, r.menuPoint, r.menuItem].filter(Boolean).join(' • ');
+
+        return `
+          <div class="range-card">
+            <div class="range-head">
+              <div>
+                <div class="range-num">Stand ${escapeHtml(r.range)}</div>
+                <div class="shooter-name">${escapeHtml(r.shooter)}</div>
+                <div class="disc-info">${escapeHtml(label)}</div>
+              </div>
+              <span class="mode-badge ${r.isWarmup ? 'mode-warmup' : 'mode-hot'}">
+                ${r.isWarmup ? 'Probe' : 'Wertung'}
+              </span>
+            </div>
+
+            <div class="range-body">
+              <div class="target-wrap">
+                <canvas id="cvs-${idx}" class="target-cvs" width="220" height="220"></canvas>
+              </div>
+              <div class="stats-col">
+                <div class="stat-mini"><span>Schüsse</span><strong>${countText}</strong></div>
+                <div class="stat-mini accent"><span>Gesamt</span><strong>${sumFull} (${sumDec.toFixed(1).replace('.', ',')})</strong></div>
+                ${projHtml}
+                <div class="stat-mini"><span>Letzter</span><strong>${last ? last.dec.toFixed(1).replace('.', ',') : '-'}</strong></div>
+              </div>
+            </div>
+
+            <div class="last-shot-bar">
+              <span>Letzter Teiler: <strong>${last ? last.dist.toFixed(1).replace('.', ',') : '-'}</strong></span>
+              <span>${last?.time ? last.time.slice(11, 19) : ''}</span>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+
+      ranges.forEach((r, idx) => {
+        drawTarget(document.getElementById(`cvs-${idx}`), r.shots || [], r.discType);
+      });
+    }
+
+    async function loadLive() {
+      try {
+        const resp = await fetch('live_data.json?t=' + Date.now());
+        if (!resp.ok) throw new Error('Keine Live-Daten');
+        const data = await resp.json();
+        renderRanges(data);
+      } catch (e) {
+        renderInactive('');
+      }
+    }
+
+    loadLive();
+    setInterval(loadLive, 15000);
+  </script>
+
+</body>
+</html>
