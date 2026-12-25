@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:09:54",
-  "updated_ts": 1798225794017,
+  "updated_at": "25.12.2026, 20:10:19",
+  "updated_ts": 1798225819028,
   "ranges": [
     {
       "range": 3,
@@ -11,138 +11,21 @@
       "menuPoint": "Sportordnung",
       "menuItem": "LG 30 Schuss Auflage",
       "targetShots": 30,
-      "isWarmup": true,
-      "lastShotAt": 1798225733978,
+      "isWarmup": false,
+      "lastShotAt": 1798225798520,
       "shots": [
         {
-          "uuid": "9E8053AE-2408-41AD-8B83-81ADE9CB23BA",
+          "uuid": "19C60C63-7FDF-408C-8477-38CB1DAAA45A",
           "count": 1,
-          "x": 322,
-          "y": -70,
-          "dist": 329.5,
-          "full": 9,
-          "dec": 9.6,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:02:27.000"
-        },
-        {
-          "uuid": "09B4C26B-EEA8-430A-986A-5D19B4CC8C99",
-          "count": 1,
-          "x": 47,
-          "y": 205,
-          "dist": 210.3,
-          "full": 10,
-          "dec": 10.1,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:03:02.000"
-        },
-        {
-          "uuid": "44E17079-FE01-4654-8BFB-2287B5A6FF2B",
-          "count": 2,
-          "x": -2,
-          "y": 60,
-          "dist": 60,
-          "full": 10,
-          "dec": 10.7,
-          "warmup": true,
-          "hot": false,
-          "innerten": true,
-          "time": "2026-12-25 20:03:41.000"
-        },
-        {
-          "uuid": "07529EC4-B8C4-4A07-B59E-12A7C9C21359",
-          "count": 3,
-          "x": -379,
-          "y": 76,
-          "dist": 386.5,
-          "full": 9,
-          "dec": 9.4,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:04:17.000"
-        },
-        {
-          "uuid": "25401758-1D25-4757-AC23-BD638DA15DBA",
-          "count": 4,
-          "x": -262,
-          "y": 162,
-          "dist": 308,
+          "x": 313,
+          "y": -81,
+          "dist": 323.3,
           "full": 9,
           "dec": 9.7,
-          "warmup": true,
-          "hot": false,
+          "warmup": false,
+          "hot": true,
           "innerten": false,
-          "time": "2026-12-25 20:04:58.000"
-        },
-        {
-          "uuid": "97ED9E55-78A6-4409-8C88-BB3D074BBCB1",
-          "count": 5,
-          "x": -95,
-          "y": -196,
-          "dist": 217.8,
-          "full": 10,
-          "dec": 10.1,
-          "warmup": true,
-          "hot": false,
-          "innerten": false,
-          "time": "2026-12-25 20:06:11.000"
-        },
-        {
-          "uuid": "F5AB0ADB-31A8-4C9B-B2D5-75BC2DC6410A",
-          "count": 6,
-          "x": 46,
-          "y": 9,
-          "dist": 46.8,
-          "full": 10,
-          "dec": 10.8,
-          "warmup": true,
-          "hot": false,
-          "innerten": true,
-          "time": "2026-12-25 20:06:55.000"
-        },
-        {
-          "uuid": "08E0115D-3775-4504-9988-6CDBB8E9D63E",
-          "count": 7,
-          "x": 137,
-          "y": 12,
-          "dist": 137.5,
-          "full": 10,
-          "dec": 10.4,
-          "warmup": true,
-          "hot": false,
-          "innerten": true,
-          "time": "2026-12-25 20:07:29.000"
-        },
-        {
-          "uuid": "0026C9C2-F8F6-4920-9149-9A3084553B7A",
-          "count": 8,
-          "x": -117,
-          "y": 96,
-          "dist": 151.3,
-          "full": 10,
-          "dec": 10.3,
-          "warmup": true,
-          "hot": false,
-          "innerten": true,
-          "time": "2026-12-25 20:08:11.000"
-        },
-        {
-          "uuid": "C06EFF59-0FF1-493A-BFFA-F785F91ED228",
-          "count": 9,
-          "x": -9,
-          "y": 88,
-          "dist": 88.4,
-          "full": 10,
-          "dec": 10.6,
-          "warmup": true,
-          "hot": false,
-          "innerten": true,
-          "time": "2026-12-25 20:08:53.000"
+          "time": "2026-12-25 20:09:58.000"
         }
       ]
     },
@@ -155,7 +38,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": true,
-      "lastShotAt": 1798225765081,
+      "lastShotAt": 1798225798302,
       "shots": [
         {
           "uuid": "AD229B0A-EAE6-4776-BCCE-8C9EF544D00E",
@@ -260,6 +143,19 @@
           "hot": false,
           "innerten": false,
           "time": "2026-12-25 20:09:25.000"
+        },
+        {
+          "uuid": "1376A456-DC30-4DF6-835C-0141BAE450BB",
+          "count": 8,
+          "x": -642,
+          "y": -32,
+          "dist": 642.7,
+          "full": 8,
+          "dec": 8.4,
+          "warmup": true,
+          "hot": false,
+          "innerten": false,
+          "time": "2026-12-25 20:09:58.000"
         }
       ]
     },
@@ -272,7 +168,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798225770648,
+      "lastShotAt": 1798225806549,
       "shots": [
         {
           "uuid": "8C0A9276-65AE-47D6-A4A2-65F43E2046AC",
@@ -351,6 +247,19 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:09:30.000"
+        },
+        {
+          "uuid": "B23D6C14-A99F-414F-97C2-2D18467A4165",
+          "count": 6,
+          "x": -278,
+          "y": 435,
+          "dist": 516.2,
+          "full": 8,
+          "dec": 8.9,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:10:06.000"
         }
       ]
     }
