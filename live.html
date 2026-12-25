@@ -425,6 +425,11 @@
           <button id="btn-view-cards" class="view-btn active" onclick="setView('cards')">Karten-Ansicht</button>
           <button id="btn-view-disag" class="view-btn" onclick="setView('disag')">DISAG-Ansicht</button>
         </div>
+        <div class="view-switch" role="group" aria-label="Wertung wählen">
+          <button id="btn-score-auto" class="view-btn active" onclick="setScoreMode('auto')">Auto</button>
+          <button id="btn-score-full" class="view-btn" onclick="setScoreMode('full')">Ganze</button>
+          <button id="btn-score-dec" class="view-btn" onclick="setScoreMode('dec')">1/10</button>
+        </div>
         <div class="live-pill">
           <span id="live-dot" class="dot"></span>
           <span id="live-status">Prüfe Standdaten...</span>
@@ -456,6 +461,7 @@
 
     const TOTAL_RANGES = 10;
     let currentView = 'cards';
+    let scoreMode = 'auto';
     let lastData = null;
 
     function initView() {
@@ -469,6 +475,11 @@
       } else if (saved === 'disag' || saved === 'cards') {
         currentView = saved;
       }
+
+      const savedScore = localStorage.getItem('bsg_live_score_mode');
+      if (savedScore === 'auto' || savedScore === 'full' || savedScore === 'dec') {
+        scoreMode = savedScore;
+      }
       applyViewClasses();
     }
 
@@ -476,6 +487,10 @@
       document.body.classList.toggle('mode-disag', currentView === 'disag');
       document.getElementById('btn-view-cards').classList.toggle('active', currentView === 'cards');
       document.getElementById('btn-view-disag').classList.toggle('active', currentView === 'disag');
+
+      document.getElementById('btn-score-auto').classList.toggle('active', scoreMode === 'auto');
+      document.getElementById('btn-score-full').classList.toggle('active', scoreMode === 'full');
+      document.getElementById('btn-score-dec').classList.toggle('active', scoreMode === 'dec');
     }
 
     function setView(view) {
@@ -487,6 +502,23 @@
       } else {
         renderInactive('');
       }
+    }
+
+    function setScoreMode(mode) {
+      if (!['auto', 'full', 'dec'].includes(mode)) return;
+      scoreMode = mode;
+      localStorage.setItem('bsg_live_score_mode', scoreMode);
+      applyViewClasses();
+      if (lastData) {
+        renderData(lastData);
+      }
+    }
+
+    function isDecimalRange(r) {
+      if (scoreMode === 'dec') return true;
+      if (scoreMode === 'full') return false;
+      const txt = `${r?.menuItem || ''} ${r?.menuPoint || ''}`.toLowerCase();
+      return /(auflage|zehntel|1\/10|10tel|finale)/.test(txt);
     }
 
     function escapeHtml(str) {
@@ -600,7 +632,7 @@
       // Probe-Dreieck oben rechts nur im Probe-Modus
       if (isWarmup) {
         ctx.save();
-        ctx.fillStyle = '#9ca3af';
+        ctx.fillStyle = '#6b7280';
         ctx.beginPath();
         ctx.moveTo(W * 0.76, 0);
         ctx.lineTo(W, 0);
@@ -688,19 +720,25 @@
           const hotShots = shots.filter(s => !s.warmup);
           const evalShots = hotShots.length > 0 ? hotShots : shots;
           const last = shots[shots.length - 1];
+          const useDec = isDecimalRange(r);
 
+          const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
           const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
           const count = evalShots.length;
-          const avg = count > 0 ? (sumDec / count).toFixed(1).replace('.', ',') : '-';
+
+          const activeSum = useDec ? sumDec : sumFull;
+          const avg = count > 0 ? (activeSum / count).toFixed(1).replace('.', ',') : '-';
           const lastDec = last ? (Number(last.dec) || 0).toFixed(1).replace('.', ',') : '-';
           const teiler = last ? `${(Number(last.dist) || 0).toFixed(1).replace('.', ',')}T` : '---';
           const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
-          const totalText = sumDec.toFixed(1).replace('.', ',');
+          const totalText = useDec ? sumDec.toFixed(1).replace('.', ',') : String(sumFull);
 
           let midRight = `<span class="disag-tag-probe">Probe</span>`;
           if (!r.isWarmup) {
             if (r.targetShots && count > 0) {
-              const hrVal = ((sumDec / count) * r.targetShots).toFixed(1).replace('.', ',');
+              const hrVal = useDec
+                ? ((sumDec / count) * r.targetShots).toFixed(1).replace('.', ',')
+                : String(Math.round((sumFull / count) * r.targetShots));
               midRight = `<span>HR: ${hrVal}</span>`;
             } else {
               midRight = `<span>Wertung</span>`;
@@ -806,11 +844,12 @@
         const shots = Array.isArray(r.shots) ? r.shots : [];
         const hotShots = shots.filter(s => !s.warmup);
         const evalShots = hotShots.length > 0 ? hotShots : shots;
+        const useDec = isDecimalRange(r);
 
         const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
         const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
         const count = evalShots.length;
-        const avg = count > 0 ? sumDec / count : 0;
+        const avg = count > 0 ? (useDec ? sumDec : sumFull) / count : 0;
 
         let projHtml = `<div class="stat-mini"><span>Schnitt Ø</span><strong>${avg.toFixed(1).replace('.', ',')}</strong></div>`;
         if (r.targetShots && count > 0 && !r.isWarmup) {
@@ -819,10 +858,14 @@
           projHtml = `
             <div class="stat-mini accent">
               <span>Hochrechnung (${r.targetShots})</span>
-              <strong>${projFull} (${projDec})</strong>
+              <strong>${useDec ? `${projDec} (${projFull})` : `${projFull} (${projDec})`}</strong>
             </div>
           `;
         }
+
+        const totalHtml = useDec
+          ? `${sumDec.toFixed(1).replace('.', ',')} (${sumFull})`
+          : `${sumFull} (${sumDec.toFixed(1).replace('.', ',')})`;
 
         const last = shots[shots.length - 1];
         const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
@@ -847,7 +890,7 @@
               </div>
               <div class="stats-col">
                 <div class="stat-mini"><span>Schüsse</span><strong>${countText}</strong></div>
-                <div class="stat-mini accent"><span>Gesamt</span><strong>${sumFull} (${sumDec.toFixed(1).replace('.', ',')})</strong></div>
+                <div class="stat-mini accent"><span>Gesamt</span><strong>${totalHtml}</strong></div>
                 ${projHtml}
                 <div class="stat-mini"><span>Letzter</span><strong>${last ? (Number(last.dec) || 0).toFixed(1).replace('.', ',') : '-'}</strong></div>
               </div>
