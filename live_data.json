@@ -1,8 +1,34 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:01:33",
-  "updated_ts": 1798225293878,
+  "updated_at": "25.12.2026, 20:02:48",
+  "updated_ts": 1798225368896,
   "ranges": [
+    {
+      "range": 3,
+      "sessionKey": "0__50_4",
+      "shooter": "Werner Vogel",
+      "discType": "LG",
+      "menuPoint": "Sportordnung",
+      "menuItem": "LG 30 Schuss Auflage",
+      "targetShots": 30,
+      "isWarmup": true,
+      "lastShotAt": 1798225347800,
+      "shots": [
+        {
+          "uuid": "9E8053AE-2408-41AD-8B83-81ADE9CB23BA",
+          "count": 1,
+          "x": 322,
+          "y": -70,
+          "dist": 329.5,
+          "full": 9,
+          "dec": 9.6,
+          "warmup": true,
+          "hot": false,
+          "innerten": false,
+          "time": "2026-12-25 20:02:27.000"
+        }
+      ]
+    },
     {
       "range": 8,
       "sessionKey": "0__50_2",
