@@ -1,7 +1,7 @@
 {
   "active": true,
-  "updated_at": "25.12.2026, 20:15:44",
-  "updated_ts": 1798226144111,
+  "updated_at": "25.12.2026, 20:16:09",
+  "updated_ts": 1798226169114,
   "ranges": [
     {
       "range": 3,
@@ -12,7 +12,7 @@
       "menuItem": "LG 30 Schuss Auflage",
       "targetShots": 30,
       "isWarmup": false,
-      "lastShotAt": 1798226100760,
+      "lastShotAt": 1798226153324,
       "shots": [
         {
           "uuid": "19C60C63-7FDF-408C-8477-38CB1DAAA45A",
@@ -117,6 +117,19 @@
           "hot": true,
           "innerten": true,
           "time": "2026-12-25 20:15:00.000"
+        },
+        {
+          "uuid": "9A8A1865-0CCD-4A42-AC87-FEF0A3CBBAD4",
+          "count": 8,
+          "x": 96,
+          "y": 89,
+          "dist": 130.9,
+          "full": 10,
+          "dec": 10.4,
+          "warmup": false,
+          "hot": true,
+          "innerten": true,
+          "time": "2026-12-25 20:15:53.000"
         }
       ]
     },
@@ -129,7 +142,7 @@
       "menuItem": "LG 40 Schuss",
       "targetShots": 40,
       "isWarmup": false,
-      "lastShotAt": 1798226123433,
+      "lastShotAt": 1798226163822,
       "shots": [
         {
           "uuid": "83C9D2EC-A6D4-40BF-A8A4-5695ABD84860",
@@ -273,6 +286,32 @@
           "hot": true,
           "innerten": false,
           "time": "2026-12-25 20:15:23.000"
+        },
+        {
+          "uuid": "68900458-E46D-4C50-87FD-383432F63F14",
+          "count": 11,
+          "x": -302,
+          "y": -340,
+          "dist": 454.7,
+          "full": 9,
+          "dec": 9.1,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:15:44.000"
+        },
+        {
+          "uuid": "505C3147-EDEF-404A-868B-EB0DE14A580C",
+          "count": 12,
+          "x": 791,
+          "y": 347,
+          "dist": 863.7,
+          "full": 7,
+          "dec": 7.5,
+          "warmup": false,
+          "hot": true,
+          "innerten": false,
+          "time": "2026-12-25 20:16:03.000"
         }
       ]
     },
