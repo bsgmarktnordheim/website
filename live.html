@@ -517,7 +517,7 @@
       } else {
         let maxOuterEdge = 0;
         shots.forEach(s => {
-          const d = (s.x || s.y) ? Math.hypot(s.x, s.y) : (s.dist || 0);
+          const d = (s.x || s.y) ? Math.hypot(s.x, s.y) : (Number(s.dist) || 0);
           const outer = d + (def.bullet / 2);
           if (outer > maxOuterEdge) maxOuterEdge = outer;
         });
@@ -608,8 +608,8 @@
       // Treffer einzeichnen: 10er = Rot, 9er = Gelb, alles andere = Grün
       (shots || []).forEach((s, idx) => {
         const isLast = idx === shots.length - 1;
-        const px = CX + (s.x * scale);
-        const py = CY + (-s.y * scale);
+        const px = CX + ((Number(s.x) || 0) * scale);
+        const py = CY + (-(Number(s.y) || 0) * scale);
         const bulletRad = Math.max((def.bullet / 2) * scale, 4);
 
         const decVal = Number(s.dec) || 0;
@@ -678,11 +678,11 @@
           const evalShots = hotShots.length > 0 ? hotShots : shots;
           const last = shots[shots.length - 1];
 
-          const sumDec = evalShots.reduce((a, s) => a + (s.dec || 0), 0);
+          const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
           const count = evalShots.length;
           const avg = count > 0 ? (sumDec / count).toFixed(1).replace('.', ',') : '-';
-          const lastDec = last ? last.dec.toFixed(1).replace('.', ',') : '-';
-          const teiler = last ? `${last.dist.toFixed(1).replace('.', ',')}T` : '---';
+          const lastDec = last ? (Number(last.dec) || 0).toFixed(1).replace('.', ',') : '-';
+          const teiler = last ? `${(Number(last.dist) || 0).toFixed(1).replace('.', ',')}T` : '---';
           const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
           const totalText = sumDec.toFixed(1).replace('.', ',');
 
@@ -795,8 +795,8 @@
         const hotShots = shots.filter(s => !s.warmup);
         const evalShots = hotShots.length > 0 ? hotShots : shots;
 
-        const sumFull = evalShots.reduce((a, s) => a + (s.full || 0), 0);
-        const sumDec = evalShots.reduce((a, s) => a + (s.dec || 0), 0);
+        const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
+        const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
         const count = evalShots.length;
         const avg = count > 0 ? sumDec / count : 0;
 
@@ -837,12 +837,12 @@
                 <div class="stat-mini"><span>Schüsse</span><strong>${countText}</strong></div>
                 <div class="stat-mini accent"><span>Gesamt</span><strong>${sumFull} (${sumDec.toFixed(1).replace('.', ',')})</strong></div>
                 ${projHtml}
-                <div class="stat-mini"><span>Letzter</span><strong>${last ? last.dec.toFixed(1).replace('.', ',') : '-'}</strong></div>
+                <div class="stat-mini"><span>Letzter</span><strong>${last ? (Number(last.dec) || 0).toFixed(1).replace('.', ',') : '-'}</strong></div>
               </div>
             </div>
 
             <div class="last-shot-bar">
-              <span>Letzter Teiler: <strong>${last ? last.dist.toFixed(1).replace('.', ',') : '-'}</strong></span>
+              <span>Letzter Teiler: <strong>${last ? (Number(last.dist) || 0).toFixed(1).replace('.', ',') : '-'}</strong></span>
               <span>${last?.time ? last.time.slice(11, 19) : ''}</span>
             </div>
           </div>
@@ -856,8 +856,14 @@
 
     let liveEndpointUrl = null;
     let isFetchingLive = false;
+    let pollTimer = null;
 
     async function fetchLiveUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('local') === '1') {
+        const host = window.location.hostname || '127.0.0.1';
+        return `http://${host}:3080`;
+      }
       try {
         const resp = await fetch('live_url.json?t=' + Date.now(), { cache: 'no-store' });
         if (!resp.ok) return null;
@@ -871,6 +877,7 @@
     async function loadLive() {
       if (isFetchingLive) return;
       isFetchingLive = true;
+      let nextDelayMs = 15000;
 
       try {
         if (!liveEndpointUrl) {
@@ -895,18 +902,20 @@
         const data = await resp.json();
         lastData = data;
         renderData(data);
+        nextDelayMs = 3000;
       } catch (e) {
         liveEndpointUrl = null;
         lastData = null;
         renderInactive('');
       } finally {
         isFetchingLive = false;
+        if (pollTimer) clearTimeout(pollTimer);
+        pollTimer = setTimeout(loadLive, nextDelayMs);
       }
     }
 
     initView();
     loadLive();
-    setInterval(loadLive, 3000);
   </script>
 
 </body>
