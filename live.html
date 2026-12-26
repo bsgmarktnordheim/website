@@ -2,9 +2,16 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Live-Stände – BSG 1776 e.V. Markt Nordheim</title>
+  <meta name="theme-color" content="#1b4332">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BSG Live">
   <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="manifest" href="live_manifest.json">
   <style>
     :root {
       --primary: #1b4332;
@@ -95,30 +102,26 @@
     }
     body.mode-disag h1 { color: #ffffff; }
 
-    .view-switch {
-      display: inline-flex;
-      background: #ffffff;
+    .fs-btn {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    body.mode-disag .view-switch {
-      background: #242424;
-      border-color: #3f3f46;
-    }
-    .view-btn {
-      border: none;
-      background: transparent;
+      background: #ffffff;
+      color: var(--text);
       padding: 6px 12px;
+      border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      color: var(--muted);
     }
-    body.mode-disag .view-btn { color: #d1d5db; }
-    .view-btn.active {
-      background: var(--primary);
+    body.mode-disag .fs-btn {
+      background: #242424;
+      border-color: #3f3f46;
+      color: #e5e7eb;
+    }
+    .fs-btn:hover { opacity: 0.88; }
+    .fs-btn.active {
+      background: #15803d;
       color: #ffffff;
+      border-color: #facc15;
     }
 
     .live-pill {
@@ -140,7 +143,75 @@
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; }
     .dot.live { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.25); }
 
-    /* --- KARTEN-ANSICHT --- */
+    :fullscreen header, :fullscreen footer { display: none; }
+    :-webkit-full-screen header, :-webkit-full-screen footer { display: none; }
+
+    /* --- ANIMATIONEN --- */
+    @keyframes shotPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.9), 0 0 22px rgba(250, 204, 21, 0.75); }
+      50%  { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.95), 0 0 28px rgba(250, 204, 21, 0.85); }
+      100% { box-shadow: 0 0 0 2px rgba(176, 137, 46, 0.4), 0 0 10px rgba(176, 137, 46, 0.2); }
+    }
+    @keyframes leadChangeGlow {
+      0%   { background-color: #fef3c7; border-color: #f59e0b; }
+      50%  { background-color: #fde68a; border-color: #d97706; }
+      100% { background-color: #fef3c7; border-color: #f59e0b; }
+    }
+    @keyframes leadChangeGlowDark {
+      0%   { background-color: #3b2f0b; border-color: #f59e0b; }
+      50%  { background-color: #52400c; border-color: #fbbf24; }
+      100% { background-color: #3b2f0b; border-color: #f59e0b; }
+    }
+    @keyframes emojiFloat {
+      0%   { opacity: 0; transform: translate(-50%, -25%) scale(0.4); }
+      18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+      32%  { opacity: 1; transform: translate(-50%, -54%) scale(1.05); }
+      75%  { opacity: 1; transform: translate(-50%, -72%) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -95%) scale(0.85); }
+    }
+
+    .emoji-overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 12;
+      pointer-events: none;
+      font-size: 3.1rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.75));
+      animation: emojiFloat 2s ease-out forwards;
+    }
+
+    .range-card.just-shot, .siz-shell.just-shot {
+      animation: shotPulse 1.5s ease-out;
+      border-color: #eab308;
+    }
+    .disag-cell.just-shot {
+      position: relative;
+      z-index: 5;
+      animation: shotPulse 1.5s ease-out;
+      outline: 3px solid #facc15;
+      outline-offset: -3px;
+    }
+    .disag-cell.just-shot .disag-head {
+      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+    }
+
+    .cards-league-banner.lead-change { animation: leadChangeGlow 1s ease-in-out 3; }
+    .disag-match-banner.lead-change { animation: leadChangeGlowDark 1s ease-in-out 3; }
+    .lead-badge {
+      display: inline-block;
+      background: #b0892e;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* --- KARTEN-ANSICHT (versteckt unter ?view=cards) --- */
     .cards-league-banner {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -183,7 +254,10 @@
       border-radius: 10px;
       padding: 16px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      transition: box-shadow 0.25s ease, transform 0.15s ease;
+      cursor: pointer;
     }
+    .range-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
 
     .range-head {
       display: flex;
@@ -219,7 +293,7 @@
       margin-top: 8px;
     }
 
-    .target-wrap { flex-shrink: 0; }
+    .target-wrap { position: relative; flex-shrink: 0; }
     canvas.target-cvs {
       width: 145px;
       height: 145px;
@@ -267,11 +341,7 @@
       flex-direction: column;
       gap: 2px;
     }
-    .disag-match-teams {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
+    .disag-match-teams { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.01em; }
     .disag-match-score {
       display: flex;
       justify-content: space-between;
@@ -303,7 +373,9 @@
       flex-direction: column;
       background: #1f1f1f;
       min-width: 0;
+      cursor: pointer;
     }
+    .disag-cell:hover .disag-head { filter: brightness(1.12); }
 
     .disag-head {
       background: linear-gradient(180deg, #13626f 0%, #0d4b56 100%);
@@ -314,11 +386,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
       border-bottom: 1px solid #07333b;
+      transition: background 0.25s ease;
     }
-    .disag-head strong {
-      font-size: 1.08rem;
-      margin-right: 4px;
-    }
+    .disag-head strong { font-size: 1.08rem; margin-right: 4px; }
 
     .disag-target-box {
       position: relative;
@@ -327,11 +397,7 @@
       background: #141414;
       overflow: hidden;
     }
-    canvas.disag-cvs {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    canvas.disag-cvs { width: 100%; height: 100%; display: block; }
 
     .disag-foot-idle {
       background: #333333;
@@ -346,11 +412,7 @@
       padding: 8px;
       text-align: center;
     }
-    .disag-foot-idle span {
-      font-size: 0.78rem;
-      color: #9ca3af;
-      margin-top: 2px;
-    }
+    .disag-foot-idle span { font-size: 0.78rem; color: #9ca3af; margin-top: 2px; }
 
     .disag-foot-active {
       background: #d4d4d4;
@@ -387,8 +449,231 @@
       color: #262626;
       line-height: 1.15;
     }
-    .disag-tag-probe {
-      color: #92400e;
+    .disag-tag-probe { color: #92400e; }
+
+    /* --- EINZELANSICHT (Modernes DISAG-SIZ-Tablet-Layout) --- */
+    .siz-shell {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 84px 1fr 300px;
+      min-height: 540px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    body.mode-disag .siz-shell {
+      background: #1b1b1b;
+      border-color: #3f3f46;
+      color: #f3f4f6;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+
+    .siz-toolbar {
+      background: #f1f5f3;
+      border-right: 1px solid var(--border);
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+    body.mode-disag .siz-toolbar {
+      background: #242424;
+      border-color: #3f3f46;
+    }
+
+    .siz-tool-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+    body.mode-disag .siz-tool-btn {
+      background: #1c1c1c;
+      border-color: #3f3f46;
+      color: #9ca3af;
+    }
+    .siz-tool-btn .ico { font-size: 1.15rem; line-height: 1; }
+    .siz-tool-btn.active {
+      background: #166534;
+      color: #ffffff;
+      border: 2px solid #eab308;
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.35);
+    }
+    body.mode-disag .siz-tool-btn.active {
+      background: #15803d;
+      color: #ffffff;
+      border: 2px solid #facc15;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.42);
+    }
+    .siz-tool-btn.back {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+    .siz-tool-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+    body.mode-disag .siz-tool-sep { background: #3f3f46; }
+
+    .siz-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: #eef2ef;
+    }
+    body.mode-disag .siz-stage { background: #141414; }
+
+    .siz-target-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+    }
+    canvas.single-cvs {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #374151;
+      display: block;
+    }
+    body.mode-disag canvas.single-cvs { border-color: #3f3f46; }
+
+    .siz-sidebar {
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      min-width: 0;
+    }
+    body.mode-disag .siz-sidebar {
+      background: #1f1f1f;
+      border-color: #3f3f46;
+    }
+
+    .siz-side-head {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .siz-side-stand {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d8e2dc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .siz-side-shooter {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .siz-side-disc {
+      font-size: 0.82rem;
+      color: #e2ece6;
+      margin-top: 2px;
+    }
+
+    .siz-shot-list {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 360px;
+    }
+    .siz-shot-row {
+      display: grid;
+      grid-template-columns: 30px 1fr auto 22px;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #eef1ee;
+      font-size: 0.92rem;
+    }
+    body.mode-disag .siz-shot-row { border-color: #2e2e32; }
+    .siz-shot-row:nth-child(even) { background: #f8faf8; }
+    body.mode-disag .siz-shot-row:nth-child(even) { background: #252528; }
+    .siz-shot-row.latest {
+      background: #fdf8eb;
+      border-left: 4px solid var(--accent);
+    }
+    body.mode-disag .siz-shot-row.latest {
+      background: #332a12;
+      border-left: 4px solid #facc15;
+    }
+
+    .siz-shot-num { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+    body.mode-disag .siz-shot-num { color: #9ca3af; }
+    .siz-shot-teiler { color: #16a34a; font-weight: 600; font-size: 0.88rem; text-align: right; padding-right: 6px; }
+    body.mode-disag .siz-shot-teiler { color: #4ade80; }
+    .siz-shot-val { font-size: 1.12rem; font-weight: 700; text-align: right; }
+    .siz-shot-arrow { font-size: 0.95rem; font-weight: 700; text-align: center; color: var(--muted); }
+    body.mode-disag .siz-shot-arrow { color: #d1d5db; }
+
+    .siz-side-foot {
+      border-top: 2px solid var(--border);
+      background: #f4f7f5;
+      padding: 12px 14px;
+    }
+    body.mode-disag .siz-side-foot {
+      background: #262629;
+      border-color: #3f3f46;
+    }
+    .siz-total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .siz-total-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    body.mode-disag .siz-total-label { color: #9ca3af; }
+    .siz-total-val { font-size: 1.8rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    body.mode-disag .siz-total-val { color: #ffffff; }
+
+    .siz-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    body.mode-disag .siz-meta-grid { color: #d1d5db; }
+
+    @media (max-width: 920px) {
+      .siz-shell { grid-template-columns: 1fr; }
+      .siz-toolbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px;
+      }
+      .siz-tool-btn {
+        flex-direction: row;
+        padding: 6px 10px;
+        gap: 5px;
+      }
+      .siz-tool-sep { display: none; }
+      .siz-sidebar { border-left: none; border-top: 1px solid var(--border); }
+      .siz-shot-list { max-height: 240px; }
     }
 
     footer {
@@ -421,15 +706,7 @@
     <div class="status-bar">
       <h1>Live-Stände</h1>
       <div class="status-actions">
-        <div class="view-switch" role="group" aria-label="Ansicht wählen">
-          <button id="btn-view-cards" class="view-btn active" onclick="setView('cards')">Karten-Ansicht</button>
-          <button id="btn-view-disag" class="view-btn" onclick="setView('disag')">DISAG-Ansicht</button>
-        </div>
-        <div class="view-switch" role="group" aria-label="Wertung wählen">
-          <button id="btn-score-auto" class="view-btn active" onclick="setScoreMode('auto')">Auto</button>
-          <button id="btn-score-full" class="view-btn" onclick="setScoreMode('full')">Ganze</button>
-          <button id="btn-score-dec" class="view-btn" onclick="setScoreMode('dec')">1/10</button>
-        </div>
+        <button id="btn-fullscreen" class="fs-btn" onclick="toggleFullscreen()">&#x26F6; Vollbild</button>
         <div class="live-pill">
           <span id="live-dot" class="dot"></span>
           <span id="live-status">Prüfe Standdaten...</span>
@@ -459,66 +736,264 @@
       LP: { ring10: 1150, innerTen: 500, black: 5950, step: 800, bullet: 450 }
     };
 
+    const GOOD_EMOJIS = ['🎯', '🔥', '🏆', '💯', '🤩'];
+    const BAD_EMOJIS = ['😅', '🙈', '😬', '💨'];
+
     const TOTAL_RANGES = 10;
-    let currentView = 'cards';
-    let scoreMode = 'auto';
+    let currentView = 'disag';
+    let selectedRange = null;
+    let emojisEnabled = false;
     let lastData = null;
+    let rangeSettings = {};
 
-    function initView() {
-      const hash = window.location.hash.toLowerCase();
-      const params = new URLSearchParams(window.location.search);
-      const saved = localStorage.getItem('bsg_live_view');
-      if (hash === '#disag' || params.get('view') === 'disag') {
-        currentView = 'disag';
-      } else if (hash === '#cards' || params.get('view') === 'cards') {
-        currentView = 'cards';
-      } else if (saved === 'disag' || saved === 'cards') {
-        currentView = saved;
-      }
+    let isFirstRender = true;
+    const lastSeenShotUuid = {};
+    const flashUntil = {};
+    const activeEmoji = {};
+    let prevLeagueLeader = null;
+    let leagueFlashUntil = 0;
 
-      const savedScore = localStorage.getItem('bsg_live_score_mode');
-      if (savedScore === 'auto' || savedScore === 'full' || savedScore === 'dec') {
-        scoreMode = savedScore;
+    function loadRangeSettings() {
+      try {
+        const raw = localStorage.getItem('bsg_live_range_settings_v2');
+        if (raw) rangeSettings = JSON.parse(raw) || {};
+      } catch {
+        rangeSettings = {};
       }
-      applyViewClasses();
     }
 
-    function applyViewClasses() {
-      document.body.classList.toggle('mode-disag', currentView === 'disag');
-      document.getElementById('btn-view-cards').classList.toggle('active', currentView === 'cards');
-      document.getElementById('btn-view-disag').classList.toggle('active', currentView === 'disag');
-
-      document.getElementById('btn-score-auto').classList.toggle('active', scoreMode === 'auto');
-      document.getElementById('btn-score-full').classList.toggle('active', scoreMode === 'full');
-      document.getElementById('btn-score-dec').classList.toggle('active', scoreMode === 'dec');
+    function saveRangeSettings() {
+      try {
+        localStorage.setItem('bsg_live_range_settings_v2', JSON.stringify(rangeSettings));
+      } catch {}
     }
 
-    function setView(view) {
-      currentView = view === 'disag' ? 'disag' : 'cards';
-      localStorage.setItem('bsg_live_view', currentView);
-      applyViewClasses();
+    function getRangeSetting(rangeNo) {
+      const s = rangeSettings[rangeNo] || {};
+      return {
+        tenthShot: typeof s.tenthShot === 'boolean' ? s.tenthShot : null,
+        tenthSum: typeof s.tenthSum === 'boolean' ? s.tenthSum : null,
+        showCircle: !!s.showCircle,
+        showCenter: !!s.showCenter
+      };
+    }
+
+    function setRangeSetting(rangeNo, patch) {
+      const cur = getRangeSetting(rangeNo);
+      rangeSettings[rangeNo] = { ...cur, ...patch };
+      saveRangeSettings();
       if (lastData) {
-        renderData(lastData);
+        renderData(lastData, false);
+      }
+    }
+
+    function isTenthShot(r) {
+      const s = getRangeSetting(Number(r?.range));
+      if (typeof s.tenthShot === 'boolean') return s.tenthShot;
+      return true;
+    }
+
+    function isTenthSum(r) {
+      const s = getRangeSetting(Number(r?.range));
+      if (typeof s.tenthSum === 'boolean') return s.tenthSum;
+      if (typeof r?.tenthSum === 'boolean') return r.tenthSum;
+      const txt = `${r?.menuItem || ''} ${r?.menuPoint || ''}`.toLowerCase();
+      return /(auflage|zehntel|1\/10|10tel|finale)/.test(txt);
+    }
+
+    function formatShotVal(shot, useTenth) {
+      if (!shot) return '-';
+      return useTenth
+        ? (Number(shot.dec) || 0).toFixed(1).replace('.', ',')
+        : String(Number(shot.full) || Math.floor(Number(shot.dec) || 0));
+    }
+
+    function openSingleRange(rangeNo) {
+      selectedRange = Number(rangeNo);
+      if (lastData) {
+        renderData(lastData, false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeSingleRange() {
+      selectedRange = null;
+      if (lastData) {
+        renderData(lastData, false);
       } else {
         renderInactive('');
       }
     }
 
-    function setScoreMode(mode) {
-      if (!['auto', 'full', 'dec'].includes(mode)) return;
-      scoreMode = mode;
-      localStorage.setItem('bsg_live_score_mode', scoreMode);
-      applyViewClasses();
-      if (lastData) {
-        renderData(lastData);
+    function initView() {
+      loadRangeSettings();
+      const hash = window.location.hash.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      // Standard ist DISAG-Ansicht; Karten-Ansicht nur ueber ?view=cards oder #cards
+      currentView = (hash === '#cards' || params.get('view') === 'cards') ? 'cards' : 'disag';
+      // Emojis standardmaessig aus, nur ueber ?emojis=1 aktivierbar
+      emojisEnabled = params.get('emojis') === '1';
+      document.body.classList.toggle('mode-disag', currentView === 'disag');
+    }
+
+    function toggleFullscreen() {
+      const docEl = document.documentElement;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) {
+        if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+        else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
       }
     }
 
-    function isDecimalRange(r) {
-      if (scoreMode === 'dec') return true;
-      if (scoreMode === 'full') return false;
-      const txt = `${r?.menuItem || ''} ${r?.menuPoint || ''}`.toLowerCase();
-      return /(auflage|zehntel|1\/10|10tel|finale)/.test(txt);
+    function updateFsButton() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      const btn = document.getElementById('btn-fullscreen');
+      btn.classList.toggle('active', isFs);
+      btn.innerHTML = isFs ? '&#x2715; Vollbild aus' : '&#x26F6; Vollbild';
+    }
+    document.addEventListener('fullscreenchange', updateFsButton);
+    document.addEventListener('webkitfullscreenchange', updateFsButton);
+
+    function getCurrentSeriesShots(r) {
+      if (!r || !Array.isArray(r.shots) || r.shots.length === 0) return [];
+      const shots = r.shots;
+      const hotShots = shots.filter(s => !s.warmup);
+      const base = (!r.isWarmup && hotShots.length > 0) ? hotShots : shots;
+      const rem = base.length % 10;
+      const visCount = rem === 0 ? 10 : rem;
+      return base.slice(-visCount);
+    }
+
+    function getShotArrow(x, y, dist) {
+      const nx = Number(x) || 0;
+      const ny = Number(y) || 0;
+      if ((nx === 0 && ny === 0) || (Number(dist) || 0) < 30) return '&bull;';
+      const deg = Math.atan2(ny, nx) * 180 / Math.PI;
+      if (deg >= -22.5 && deg < 22.5) return '&#8594;';
+      if (deg >= 22.5 && deg < 67.5) return '&#8599;';
+      if (deg >= 67.5 && deg < 112.5) return '&#8593;';
+      if (deg >= 112.5 && deg < 157.5) return '&#8598;';
+      if (deg >= 157.5 || deg < -157.5) return '&#8592;';
+      if (deg >= -157.5 && deg < -112.5) return '&#8601;';
+      if (deg >= -112.5 && deg < -67.5) return '&#8595;';
+      return '&#8600;';
+    }
+
+    function computeGroupMetrics(shots, bulletDiameter) {
+      if (!shots || shots.length === 0) return null;
+      const pts = shots.map(s => ({ x: Number(s.x) || 0, y: Number(s.y) || 0 }));
+      const n = pts.length;
+      const cx = pts.reduce((a, p) => a + p.x, 0) / n;
+      const cy = pts.reduce((a, p) => a + p.y, 0) / n;
+
+      const enclosesAll = (circle) =>
+        pts.every(p => Math.hypot(p.x - circle.x, p.y - circle.y) <= circle.r + 0.001);
+
+      let mec = null;
+      if (n === 1) {
+        mec = { x: pts[0].x, y: pts[0].y, r: 0 };
+      } else {
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const c = {
+              x: (pts[i].x + pts[j].x) / 2,
+              y: (pts[i].y + pts[j].y) / 2,
+              r: Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) / 2
+            };
+            if (enclosesAll(c) && (!mec || c.r < mec.r)) mec = c;
+          }
+        }
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            for (let k = j + 1; k < n; k++) {
+              const ax = pts[i].x, ay = pts[i].y;
+              const bx = pts[j].x, by = pts[j].y;
+              const cxp = pts[k].x, cyp = pts[k].y;
+              const d = 2 * (ax * (by - cyp) + bx * (cyp - ay) + cxp * (ay - by));
+              if (Math.abs(d) < 1e-6) continue;
+              const a2 = ax * ax + ay * ay;
+              const b2 = bx * bx + by * by;
+              const c2 = cxp * cxp + cyp * cyp;
+              const ux = (a2 * (by - cyp) + b2 * (cyp - ay) + c2 * (ay - by)) / d;
+              const uy = (a2 * (cxp - bx) + b2 * (ax - cxp) + c2 * (bx - ax)) / d;
+              const r = Math.hypot(ax - ux, ay - uy);
+              const c = { x: ux, y: uy, r };
+              if (enclosesAll(c) && (!mec || c.r < mec.r)) mec = c;
+            }
+          }
+        }
+      }
+
+      const outerRadius = (mec ? mec.r : 0) + (bulletDiameter / 2);
+      return {
+        centerX: cx,
+        centerY: cy,
+        mecX: mec ? mec.x : cx,
+        mecY: mec ? mec.y : cy,
+        outerRadius,
+        diameterMm: (outerRadius * 2) / 100
+      };
+    }
+
+    function pickEmojiForShot(r, evalShots) {
+      if (!emojisEnabled || evalShots.length < 10) return null;
+      const last = evalShots[evalShots.length - 1];
+      const prevShots = evalShots.slice(0, -1);
+      if (prevShots.length === 0) return null;
+
+      const prevAvg = prevShots.reduce((a, s) => a + (Number(s.dec) || 0), 0) / prevShots.length;
+      const lastDec = Number(last?.dec) || 0;
+
+      if (lastDec >= 10.5 || (lastDec - prevAvg >= 1.5 && lastDec >= 9.5)) {
+        return GOOD_EMOJIS[Math.floor(Math.random() * GOOD_EMOJIS.length)];
+      }
+      if (lastDec < 5.0 || (prevAvg - lastDec >= 2.0)) {
+        return BAD_EMOJIS[Math.floor(Math.random() * BAD_EMOJIS.length)];
+      }
+      return null;
+    }
+
+    function detectUpdates(data) {
+      const now = Date.now();
+      const ranges = Array.isArray(data?.ranges) ? data.ranges : [];
+
+      ranges.forEach(r => {
+        const rangeNo = Number(r.range);
+        const shots = Array.isArray(r.shots) ? r.shots : [];
+        const hotShots = shots.filter(s => !s.warmup);
+        const evalShots = (!r.isWarmup && hotShots.length > 0) ? hotShots : shots;
+        const last = shots[shots.length - 1];
+        const uuid = last?.uuid || null;
+
+        if (!isFirstRender && uuid && lastSeenShotUuid[rangeNo] !== uuid) {
+          flashUntil[rangeNo] = now + 1500;
+          const emojiChar = pickEmojiForShot(r, evalShots);
+          if (emojiChar) {
+            activeEmoji[rangeNo] = { char: emojiChar, until: now + 2000 };
+          }
+        }
+        if (uuid) {
+          lastSeenShotUuid[rangeNo] = uuid;
+        }
+      });
+
+      const l = data?.league;
+      if (l && (l.homeTeamName || l.guestTeamName)) {
+        const hp = Number(l.homePrediction) || 0;
+        const gp = Number(l.guestPrediction) || 0;
+        const leader = hp > gp ? 'home' : (gp > hp ? 'guest' : 'tie');
+        if (!isFirstRender && prevLeagueLeader && leader !== prevLeagueLeader && leader !== 'tie') {
+          leagueFlashUntil = now + 3000;
+        }
+        prevLeagueLeader = leader;
+      } else {
+        prevLeagueLeader = null;
+      }
+
+      isFirstRender = false;
     }
 
     function escapeHtml(str) {
@@ -532,7 +1007,7 @@
       return Number.isInteger(num) ? String(num) : num.toFixed(1).replace('.', ',');
     }
 
-    function drawTarget(canvas, shots, discType, isDisagMode = false, isWarmup = false) {
+    function drawTarget(canvas, shots, discType, isDisagMode = false, isWarmup = false, isJustShot = false, opts = {}) {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
@@ -629,7 +1104,6 @@
         ctx.fillText(label, CX + rMid, CY);
       }
 
-      // Probe-Dreieck oben rechts nur im Probe-Modus
       if (isWarmup) {
         ctx.save();
         ctx.fillStyle = '#6b7280';
@@ -645,7 +1119,6 @@
         ctx.restore();
       }
 
-      // Treffer einzeichnen: ältere Schüsse grau, nur der letzte Schuss farbig
       (shots || []).forEach((s, idx) => {
         const isLast = idx === shots.length - 1;
         const px = CX + ((Number(s.x) || 0) * scale);
@@ -665,6 +1138,16 @@
           }
         }
 
+        if (isLast && isJustShot) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, bulletRad + 6, 0, 2 * Math.PI);
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+
         ctx.save();
         ctx.globalAlpha = isLast ? 1 : 0.88;
         ctx.beginPath();
@@ -676,9 +1159,233 @@
         ctx.stroke();
         ctx.restore();
       });
+
+      if ((opts.showCircle || opts.showCenter) && shots && shots.length > 0) {
+        const metrics = computeGroupMetrics(shots, def.bullet);
+        if (metrics) {
+          if (opts.showCircle) {
+            const mx = CX + (metrics.mecX * scale);
+            const my = CY + (-metrics.mecY * scale);
+            const mr = metrics.outerRadius * scale;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(mx, my, mr, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2.4;
+            ctx.setLineDash([6, 4]);
+            ctx.stroke();
+            ctx.restore();
+          }
+          if (opts.showCenter) {
+            const gx = CX + (metrics.centerX * scale);
+            const gy = CY + (-metrics.centerY * scale);
+            const arm = Math.max(8, W * 0.045);
+            ctx.save();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(gx - arm, gy); ctx.lineTo(gx + arm, gy);
+            ctx.moveTo(gx, gy - arm); ctx.lineTo(gx, gy + arm);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#f97316';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(gx - arm, gy); ctx.lineTo(gx + arm, gy);
+            ctx.moveTo(gx, gy - arm); ctx.lineTo(gx, gy + arm);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(gx, gy, 3.2, 0, 2 * Math.PI);
+            ctx.fillStyle = '#f97316';
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+    }
+
+    function scheduleEffectCleanup() {
+      const now = Date.now();
+      document.querySelectorAll('.just-shot').forEach(el => {
+        const rangeNo = Number(el.dataset.range);
+        const rem = (flashUntil[rangeNo] || 0) - now;
+        if (rem > 0) {
+          setTimeout(() => el.classList.remove('just-shot'), rem);
+        } else {
+          el.classList.remove('just-shot');
+        }
+      });
+
+      document.querySelectorAll('.emoji-overlay').forEach(el => {
+        const rangeNo = Number(el.dataset.range);
+        const rem = (activeEmoji[rangeNo]?.until || 0) - now;
+        if (rem > 0) {
+          setTimeout(() => el.remove(), rem);
+        } else {
+          el.remove();
+        }
+      });
+
+      const banner = document.querySelector('.lead-change');
+      if (banner) {
+        const rem = leagueFlashUntil - now;
+        if (rem > 0) {
+          setTimeout(() => banner.classList.remove('lead-change'), rem);
+        } else {
+          banner.classList.remove('lead-change');
+        }
+      }
+    }
+
+    function renderSingleRange(data) {
+      const now = Date.now();
+      const ranges = Array.isArray(data?.ranges) ? data.ranges : [];
+      const r = ranges.find(x => Number(x.range) === selectedRange);
+      const setting = getRangeSetting(selectedRange);
+      const useShotDec = isTenthShot(r || { range: selectedRange });
+      const useSumDec = isTenthSum(r || { range: selectedRange });
+
+      document.getElementById('live-dot').classList.toggle('live', !!r);
+      document.getElementById('live-status').textContent = r
+        ? `Live • Stand ${selectedRange} • ${data.updated_at || 'aktuell'}`
+        : `Stand ${selectedRange} • Keine aktiven Daten`;
+
+      const toolbarHtml = `
+        <div class="siz-toolbar">
+          <button class="siz-tool-btn back" onclick="closeSingleRange()">
+            <span class="ico">&#8592;</span><span>Zurück</span>
+          </button>
+          <div class="siz-tool-sep"></div>
+          <button class="siz-tool-btn ${useShotDec ? 'active' : ''}" onclick="setRangeSetting(${selectedRange}, {tenthShot:${!useShotDec}})" title="Zehntel bei Einzelschüssen">
+            <span class="ico">,X</span><span>Schüsse</span>
+          </button>
+          <button class="siz-tool-btn ${useSumDec ? 'active' : ''}" onclick="setRangeSetting(${selectedRange}, {tenthSum:${!useSumDec}})" title="Zehntel bei Gesamtsumme">
+            <span class="ico">&Sigma;,x</span><span>Summe</span>
+          </button>
+          <div class="siz-tool-sep"></div>
+          <button class="siz-tool-btn ${setting.showCircle ? 'active' : ''}" onclick="setRangeSetting(${selectedRange}, {showCircle:${!setting.showCircle}})">
+            <span class="ico">&#9711;</span><span>Umkreis</span>
+          </button>
+          <button class="siz-tool-btn ${setting.showCenter ? 'active' : ''}" onclick="setRangeSetting(${selectedRange}, {showCenter:${!setting.showCenter}})">
+            <span class="ico">&#10011;</span><span>Schwerp.</span>
+          </button>
+        </div>
+      `;
+
+      if (!r) {
+        document.getElementById('live-content').innerHTML = `
+          <div class="siz-shell">
+            ${toolbarHtml}
+            <div class="siz-stage" style="grid-column: span 2;">
+              <p class="muted">Stand ${selectedRange} ist aktuell nicht belegt.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const shots = Array.isArray(r.shots) ? r.shots : [];
+      const hotShots = shots.filter(s => !s.warmup);
+      const evalShots = hotShots.length > 0 ? hotShots : shots;
+      const displayShots = getCurrentSeriesShots(r);
+      const isJustShot = now < (flashUntil[selectedRange] || 0);
+      const em = (emojisEnabled && activeEmoji[selectedRange] && now < activeEmoji[selectedRange].until)
+        ? `<div class="emoji-overlay" data-range="${selectedRange}">${activeEmoji[selectedRange].char}</div>`
+        : '';
+
+      const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
+      const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
+      const count = evalShots.length;
+      const avg = count > 0 ? (useSumDec ? sumDec : sumFull) / count : 0;
+
+      const def = TARGET_DEFS[r.discType === 'LP' ? 'LP' : 'LG'];
+      const metrics = computeGroupMetrics(displayShots, def.bullet);
+
+      let hrVal = '-';
+      if (r.targetShots && count > 0 && !r.isWarmup) {
+        hrVal = useSumDec
+          ? ((sumDec / count) * r.targetShots).toFixed(1).replace('.', ',')
+          : String(Math.round((sumFull / count) * r.targetShots));
+      }
+
+      const totalMain = useSumDec ? sumDec.toFixed(1).replace('.', ',') : String(sumFull);
+      const totalSub = useSumDec ? `(${sumFull})` : `(${sumDec.toFixed(1).replace('.', ',')})`;
+      const label = [r.discType, r.menuPoint, r.menuItem].filter(Boolean).join(' • ');
+
+      const listHtml = displayShots.map((s, idx) => {
+        const isLatest = idx === displayShots.length - 1;
+        const numInSeries = s.count || (idx + 1);
+        const val = formatShotVal(s, useShotDec);
+        const teiler = (Number(s.dist) || 0).toFixed(1).replace('.', ',') + ' T';
+        const arrow = getShotArrow(s.x, s.y, s.dist);
+        return `
+          <div class="siz-shot-row ${isLatest ? 'latest' : ''}">
+            <span class="siz-shot-num">${numInSeries}</span>
+            <span class="siz-shot-teiler">${teiler}</span>
+            <span class="siz-shot-val">${val}</span>
+            <span class="siz-shot-arrow">${arrow}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('live-content').innerHTML = `
+        <div class="siz-shell ${isJustShot ? 'just-shot' : ''}" data-range="${selectedRange}">
+          ${toolbarHtml}
+          <div class="siz-stage">
+            <div class="siz-target-wrap">
+              <canvas id="single-cvs" class="single-cvs" width="640" height="640"></canvas>
+              ${em}
+            </div>
+          </div>
+          <div class="siz-sidebar">
+            <div class="siz-side-head">
+              <div class="siz-side-stand">
+                <span>Stand ${selectedRange}</span>
+                <span class="mode-badge ${r.isWarmup ? 'mode-warmup' : 'mode-hot'}">${r.isWarmup ? 'Probe' : 'Wertung'}</span>
+              </div>
+              <div class="siz-side-shooter">${escapeHtml(r.shooter)}</div>
+              <div class="siz-side-disc">${escapeHtml(label || 'Freies Schießen')}</div>
+            </div>
+
+            <div class="siz-shot-list">
+              ${listHtml || '<div style="padding:20px; text-align:center;" class="muted">Noch keine Treffer.</div>'}
+            </div>
+
+            <div class="siz-side-foot">
+              <div class="siz-total-line">
+                <span class="siz-total-label">Gesamt (${r.targetShots && !r.isWarmup ? `${count}/${r.targetShots}` : count})</span>
+                <span>
+                  <span class="siz-total-val">${totalMain}</span>
+                  <span style="font-size:0.85rem; opacity:0.75;"> ${totalSub}</span>
+                </span>
+              </div>
+              <div class="siz-meta-grid">
+                <div>Schnitt: <strong>&Oslash; ${avg.toFixed(1).replace('.', ',')}</strong></div>
+                <div style="text-align:right;">HR: <strong>${hrVal}</strong></div>
+                ${setting.showCircle && metrics ? `<div>Umkreis: <strong>${metrics.diameterMm.toFixed(1).replace('.', ',')} mm</strong></div>` : ''}
+                ${setting.showCenter && metrics ? `<div style="text-align:right;">SP: <strong>${(metrics.centerX / 100).toFixed(1).replace('.', ',')} / ${(metrics.centerY / 100).toFixed(1).replace('.', ',')}</strong></div>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      drawTarget(
+        document.getElementById('single-cvs'),
+        displayShots,
+        r.discType,
+        false,
+        !!r.isWarmup,
+        isJustShot,
+        setting
+      );
+
+      scheduleEffectCleanup();
     }
 
     function renderDisagBoard(ranges, isLive, updatedAt, dataObj) {
+      const now = Date.now();
       document.getElementById('live-dot').classList.toggle('live', isLive);
       document.getElementById('live-status').textContent = isLive
         ? `Live • Stand: ${updatedAt || 'aktuell'}`
@@ -692,9 +1399,11 @@
       let matchBannerHtml = '';
       const l = isLive ? dataObj?.league : null;
       if (l && (l.homeTeamName || l.guestTeamName)) {
+        const isLeadChange = now < leagueFlashUntil;
+        const badge = isLeadChange ? `<span class="lead-badge">Führungswechsel!</span>` : '';
         matchBannerHtml = `
-          <div class="disag-match-banner">
-            <div class="disag-match-teams">${escapeHtml(l.homeTeamName)} : ${escapeHtml(l.guestTeamName)}</div>
+          <div class="disag-match-banner ${isLeadChange ? 'lead-change' : ''}">
+            <div class="disag-match-teams">${escapeHtml(l.homeTeamName)} : ${escapeHtml(l.guestTeamName)}${badge}</div>
             <div class="disag-match-score">
               <span>HR/Ergebnis ${formatPred(l.homePrediction)} : ${formatPred(l.guestPrediction)}</span>
               <span>Aktuelle Ringe: ${l.homeScore} : ${l.guestScore}</span>
@@ -707,6 +1416,10 @@
       for (let num = 1; num <= TOTAL_RANGES; num++) {
         const r = rangeMap[num];
         const title = r ? escapeHtml(r.shooter) : `Stand ${num}`;
+        const isJustShot = !!(r && now < (flashUntil[num] || 0));
+        const em = (emojisEnabled && r && activeEmoji[num] && now < activeEmoji[num].until)
+          ? `<div class="emoji-overlay" data-range="${num}">${activeEmoji[num].char}</div>`
+          : '';
 
         let footHtml = `
           <div class="disag-foot-idle">
@@ -720,23 +1433,24 @@
           const hotShots = shots.filter(s => !s.warmup);
           const evalShots = hotShots.length > 0 ? hotShots : shots;
           const last = shots[shots.length - 1];
-          const useDec = isDecimalRange(r);
+          const useShotDec = isTenthShot(r);
+          const useSumDec = isTenthSum(r);
 
           const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
           const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
           const count = evalShots.length;
 
-          const activeSum = useDec ? sumDec : sumFull;
+          const activeSum = useSumDec ? sumDec : sumFull;
           const avg = count > 0 ? (activeSum / count).toFixed(1).replace('.', ',') : '-';
-          const lastDec = last ? (Number(last.dec) || 0).toFixed(1).replace('.', ',') : '-';
+          const lastVal = formatShotVal(last, useShotDec);
           const teiler = last ? `${(Number(last.dist) || 0).toFixed(1).replace('.', ',')}T` : '---';
           const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
-          const totalText = useDec ? sumDec.toFixed(1).replace('.', ',') : String(sumFull);
+          const totalText = useSumDec ? sumDec.toFixed(1).replace('.', ',') : String(sumFull);
 
           let midRight = `<span class="disag-tag-probe">Probe</span>`;
           if (!r.isWarmup) {
             if (r.targetShots && count > 0) {
-              const hrVal = useDec
+              const hrVal = useSumDec
                 ? ((sumDec / count) * r.targetShots).toFixed(1).replace('.', ',')
                 : String(Math.round((sumFull / count) * r.targetShots));
               midRight = `<span>HR: ${hrVal}</span>`;
@@ -748,7 +1462,7 @@
           footHtml = `
             <div class="disag-foot-active">
               <div class="disag-row-big">
-                <span>${lastDec}</span>
+                <span>${lastVal}</span>
                 <span>${totalText}</span>
               </div>
               <div class="disag-row-mid">
@@ -764,10 +1478,11 @@
         }
 
         html += `
-          <div class="disag-cell">
+          <div class="disag-cell ${isJustShot ? 'just-shot' : ''}" data-range="${num}" onclick="openSingleRange(${num})">
             <div class="disag-head"><strong>${num}</strong>| ${title}</div>
             <div class="disag-target-box">
               <canvas id="disag-cvs-${num}" class="disag-cvs" width="300" height="300"></canvas>
+              ${em}
             </div>
             ${footHtml}
           </div>
@@ -779,17 +1494,26 @@
 
       for (let num = 1; num <= TOTAL_RANGES; num++) {
         const r = rangeMap[num];
+        const isJustShot = !!(r && now < (flashUntil[num] || 0));
         drawTarget(
           document.getElementById(`disag-cvs-${num}`),
-          r ? (r.shots || []) : [],
+          getCurrentSeriesShots(r),
           r ? r.discType : 'LG',
           true,
-          r ? !!r.isWarmup : false
+          r ? !!r.isWarmup : false,
+          isJustShot,
+          getRangeSetting(num)
         );
       }
+
+      scheduleEffectCleanup();
     }
 
     function renderInactive(updatedAt) {
+      if (selectedRange !== null) {
+        renderSingleRange({ ranges: [], updated_at: updatedAt });
+        return;
+      }
       if (currentView === 'disag') {
         renderDisagBoard([], false, updatedAt, null);
         return;
@@ -805,11 +1529,23 @@
       `;
     }
 
-    function renderData(data) {
+    function renderData(data, checkUpdates = true) {
+      if (checkUpdates) detectUpdates(data);
+
+      const now = Date.now();
       const ranges = Array.isArray(data.ranges) ? data.ranges : [];
       const maxAgeMs = 45 * 60 * 1000;
-      const isTooOld = data.updated_ts && (Date.now() - data.updated_ts > maxAgeMs);
+      const isTooOld = data.updated_ts && (now - data.updated_ts > maxAgeMs);
       const isLive = !!(data.active && ranges.length > 0 && !isTooOld);
+
+      if (selectedRange !== null) {
+        if (!isLive) {
+          renderSingleRange({ ranges: [], updated_at: data.updated_at });
+        } else {
+          renderSingleRange(data);
+        }
+        return;
+      }
 
       if (currentView === 'disag') {
         renderDisagBoard(ranges, isLive, data.updated_at, data);
@@ -827,9 +1563,11 @@
       let leagueBanner = '';
       const l = data.league;
       if (l && (l.homeTeamName || l.guestTeamName)) {
+        const isLeadChange = now < leagueFlashUntil;
+        const badge = isLeadChange ? `<span class="lead-badge">Führungswechsel!</span>` : '';
         leagueBanner = `
-          <div class="cards-league-banner">
-            <div class="cards-league-teams">${escapeHtml(l.homeTeamName)} : ${escapeHtml(l.guestTeamName)}</div>
+          <div class="cards-league-banner ${isLeadChange ? 'lead-change' : ''}">
+            <div class="cards-league-teams">${escapeHtml(l.homeTeamName)} : ${escapeHtml(l.guestTeamName)}${badge}</div>
             <div class="cards-league-scores">
               Hochrechnung: <strong>${formatPred(l.homePrediction)} : ${formatPred(l.guestPrediction)}</strong>
               &nbsp;&bull;&nbsp;
@@ -841,15 +1579,21 @@
 
       const content = document.getElementById('live-content');
       content.innerHTML = leagueBanner + `<div class="range-grid">` + ranges.map((r, idx) => {
+        const rangeNo = Number(r.range);
         const shots = Array.isArray(r.shots) ? r.shots : [];
         const hotShots = shots.filter(s => !s.warmup);
         const evalShots = hotShots.length > 0 ? hotShots : shots;
-        const useDec = isDecimalRange(r);
+        const useShotDec = isTenthShot(r);
+        const useSumDec = isTenthSum(r);
+        const isJustShot = now < (flashUntil[rangeNo] || 0);
+        const em = (emojisEnabled && activeEmoji[rangeNo] && now < activeEmoji[rangeNo].until)
+          ? `<div class="emoji-overlay" data-range="${rangeNo}">${activeEmoji[rangeNo].char}</div>`
+          : '';
 
         const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
         const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
         const count = evalShots.length;
-        const avg = count > 0 ? (useDec ? sumDec : sumFull) / count : 0;
+        const avg = count > 0 ? (useSumDec ? sumDec : sumFull) / count : 0;
 
         let projHtml = `<div class="stat-mini"><span>Schnitt Ø</span><strong>${avg.toFixed(1).replace('.', ',')}</strong></div>`;
         if (r.targetShots && count > 0 && !r.isWarmup) {
@@ -858,12 +1602,12 @@
           projHtml = `
             <div class="stat-mini accent">
               <span>Hochrechnung (${r.targetShots})</span>
-              <strong>${useDec ? `${projDec} (${projFull})` : `${projFull} (${projDec})`}</strong>
+              <strong>${useSumDec ? `${projDec} (${projFull})` : `${projFull} (${projDec})`}</strong>
             </div>
           `;
         }
 
-        const totalHtml = useDec
+        const totalHtml = useSumDec
           ? `${sumDec.toFixed(1).replace('.', ',')} (${sumFull})`
           : `${sumFull} (${sumDec.toFixed(1).replace('.', ',')})`;
 
@@ -872,7 +1616,7 @@
         const label = [r.discType, r.menuPoint, r.menuItem].filter(Boolean).join(' • ');
 
         return `
-          <div class="range-card">
+          <div class="range-card ${isJustShot ? 'just-shot' : ''}" data-range="${escapeHtml(r.range)}" onclick="openSingleRange(${rangeNo})">
             <div class="range-head">
               <div>
                 <div class="range-num">Stand ${escapeHtml(r.range)}</div>
@@ -887,12 +1631,13 @@
             <div class="range-body">
               <div class="target-wrap">
                 <canvas id="cvs-${idx}" class="target-cvs" width="300" height="300"></canvas>
+                ${em}
               </div>
               <div class="stats-col">
                 <div class="stat-mini"><span>Schüsse</span><strong>${countText}</strong></div>
                 <div class="stat-mini accent"><span>Gesamt</span><strong>${totalHtml}</strong></div>
                 ${projHtml}
-                <div class="stat-mini"><span>Letzter</span><strong>${last ? (Number(last.dec) || 0).toFixed(1).replace('.', ',') : '-'}</strong></div>
+                <div class="stat-mini"><span>Letzter</span><strong>${formatShotVal(last, useShotDec)}</strong></div>
               </div>
             </div>
 
@@ -905,8 +1650,20 @@
       }).join('') + `</div>`;
 
       ranges.forEach((r, idx) => {
-        drawTarget(document.getElementById(`cvs-${idx}`), r.shots || [], r.discType, false, !!r.isWarmup);
+        const rangeNo = Number(r.range);
+        const isJustShot = now < (flashUntil[rangeNo] || 0);
+        drawTarget(
+          document.getElementById(`cvs-${idx}`),
+          getCurrentSeriesShots(r),
+          r.discType,
+          false,
+          !!r.isWarmup,
+          isJustShot,
+          getRangeSetting(rangeNo)
+        );
       });
+
+      scheduleEffectCleanup();
     }
 
     let liveEndpointUrl = null;
@@ -956,7 +1713,7 @@
         if (!resp.ok) throw new Error('Keine Live-Daten');
         const data = await resp.json();
         lastData = data;
-        renderData(data);
+        renderData(data, true);
         nextDelayMs = 3000;
       } catch (e) {
         liveEndpointUrl = null;
