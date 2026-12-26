@@ -75,8 +75,9 @@
     }
     .back-link:hover { background: rgba(255,255,255,0.12); }
 
-    .container { max-width: 1320px; margin: 0 auto; padding: 22px 18px; width: 100%; flex: 1; }
-    body.mode-disag .container { max-width: 1460px; padding: 16px 14px; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 20px 18px; width: 100%; flex: 1; }
+    body.mode-disag .container { max-width: 1480px; padding: 14px 14px; }
+    body.single-view .container { padding-top: 10px; padding-bottom: 12px; }
 
     .status-bar {
       display: flex;
@@ -84,8 +85,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
+    body.single-view .status-bar {
+      margin-bottom: 10px;
+    }
+
     .status-actions {
       display: flex;
       align-items: center;
@@ -101,6 +106,7 @@
       display: inline-block;
     }
     body.mode-disag h1 { color: #ffffff; }
+    body.single-view h1 { font-size: 1.25rem; }
 
     .fs-btn {
       border: 1px solid var(--border);
@@ -361,11 +367,11 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
 
-    @media (max-width: 1050px) {
-      .disag-board { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-    }
-    @media (max-width: 500px) {
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 680px) {
       .disag-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) and (orientation: landscape) {
+      .disag-board { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
     }
 
     .disag-cell {
@@ -380,15 +386,15 @@
     .disag-head {
       background: linear-gradient(180deg, #13626f 0%, #0d4b56 100%);
       color: #ffffff;
-      padding: 4px 8px;
-      font-size: 0.98rem;
+      padding: 5px 8px;
+      font-size: 0.96rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       border-bottom: 1px solid #07333b;
       transition: background 0.25s ease;
     }
-    .disag-head strong { font-size: 1.08rem; margin-right: 4px; }
+    .disag-head strong { font-size: 1.06rem; margin-right: 4px; }
 
     .disag-target-box {
       position: relative;
@@ -402,12 +408,12 @@
     .disag-foot-idle {
       background: #333333;
       color: #e5e7eb;
-      min-height: 74px;
+      min-height: 78px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 500;
       padding: 8px;
       text-align: center;
@@ -417,18 +423,19 @@
     .disag-foot-active {
       background: #d4d4d4;
       color: #111111;
-      min-height: 74px;
-      padding: 4px 8px;
+      min-height: 78px;
+      padding: 6px 9px 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 2px;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
     .disag-row-big {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 1.48rem;
+      font-size: 1.45rem;
       font-weight: 700;
       line-height: 1.1;
     }
@@ -436,7 +443,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       line-height: 1.2;
     }
@@ -444,7 +451,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: #262626;
       line-height: 1.15;
@@ -458,9 +465,16 @@
       border-radius: 14px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 84px 1fr 300px;
-      min-height: 540px;
+      grid-template-columns: 82px 1fr clamp(310px, 28vw, 390px);
+      height: calc(100vh - 140px);
+      min-height: 500px;
+      max-height: 820px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    :fullscreen .siz-shell,
+    :-webkit-full-screen .siz-shell {
+      height: calc(100vh - 76px);
+      max-height: none;
     }
     body.mode-disag .siz-shell {
       background: #1b1b1b;
@@ -532,15 +546,21 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 12px;
       background: #eef2ef;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      container-type: size;
     }
     body.mode-disag .siz-stage { background: #141414; }
 
     .siz-target-wrap {
       position: relative;
-      width: 100%;
-      max-width: 520px;
+      width: min(100cqw, 100cqh);
+      height: min(100cqw, 100cqh);
+      max-width: 100%;
+      max-height: 100%;
       aspect-ratio: 1 / 1;
     }
     canvas.single-cvs {
@@ -559,6 +579,7 @@
       flex-direction: column;
       background: #ffffff;
       min-width: 0;
+      min-height: 0;
     }
     body.mode-disag .siz-sidebar {
       background: #1f1f1f;
@@ -570,6 +591,7 @@
       color: #ffffff;
       padding: 12px 14px;
       border-bottom: 3px solid var(--accent);
+      flex-shrink: 0;
     }
     .siz-side-stand {
       font-size: 0.78rem;
@@ -594,19 +616,66 @@
       margin-top: 2px;
     }
 
+    .siz-series-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #f4f7f5;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    body.mode-disag .siz-series-bar {
+      background: #252528;
+      border-color: #3f3f46;
+    }
+    .siz-series-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    body.mode-disag .siz-series-chip {
+      background: #1a1a1c;
+      border-color: #3f3f46;
+      color: #9ca3af;
+    }
+    .siz-series-chip strong {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    body.mode-disag .siz-series-chip strong {
+      color: #f3f4f6;
+    }
+    .siz-series-chip.current {
+      border-color: var(--accent);
+      background: #fef9ec;
+      color: #92400e;
+    }
+    body.mode-disag .siz-series-chip.current {
+      border-color: #facc15;
+      background: #332a12;
+      color: #fde68a;
+    }
+
     .siz-shot-list {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      max-height: 360px;
     }
     .siz-shot-row {
       display: grid;
-      grid-template-columns: 30px 1fr auto 22px;
+      grid-template-columns: 32px 1fr auto 24px;
       align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
+      gap: 8px;
+      padding: 9px 14px;
       border-bottom: 1px solid #eef1ee;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
     body.mode-disag .siz-shot-row { border-color: #2e2e32; }
     .siz-shot-row:nth-child(even) { background: #f8faf8; }
@@ -620,18 +689,19 @@
       border-left: 4px solid #facc15;
     }
 
-    .siz-shot-num { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+    .siz-shot-num { color: var(--muted); font-size: 0.84rem; font-weight: 600; }
     body.mode-disag .siz-shot-num { color: #9ca3af; }
-    .siz-shot-teiler { color: #16a34a; font-weight: 600; font-size: 0.88rem; text-align: right; padding-right: 6px; }
+    .siz-shot-teiler { color: #16a34a; font-weight: 600; font-size: 0.9rem; text-align: right; padding-right: 6px; }
     body.mode-disag .siz-shot-teiler { color: #4ade80; }
-    .siz-shot-val { font-size: 1.12rem; font-weight: 700; text-align: right; }
-    .siz-shot-arrow { font-size: 0.95rem; font-weight: 700; text-align: center; color: var(--muted); }
+    .siz-shot-val { font-size: 1.15rem; font-weight: 700; text-align: right; }
+    .siz-shot-arrow { font-size: 0.98rem; font-weight: 700; text-align: center; color: var(--muted); }
     body.mode-disag .siz-shot-arrow { color: #d1d5db; }
 
     .siz-side-foot {
       border-top: 2px solid var(--border);
       background: #f4f7f5;
       padding: 12px 14px;
+      flex-shrink: 0;
     }
     body.mode-disag .siz-side-foot {
       background: #262629;
@@ -641,24 +711,29 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .siz-total-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
     body.mode-disag .siz-total-label { color: #9ca3af; }
-    .siz-total-val { font-size: 1.8rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .siz-total-val { font-size: 1.85rem; font-weight: 800; color: var(--primary); line-height: 1; }
     body.mode-disag .siz-total-val { color: #ffffff; }
 
     .siz-meta-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
     body.mode-disag .siz-meta-grid { color: #d1d5db; }
 
-    @media (max-width: 920px) {
-      .siz-shell { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .siz-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+        min-height: 0;
+      }
       .siz-toolbar {
         flex-direction: row;
         flex-wrap: wrap;
@@ -672,8 +747,17 @@
         gap: 5px;
       }
       .siz-tool-sep { display: none; }
+      .siz-stage {
+        container-type: normal;
+        padding: 14px;
+      }
+      .siz-target-wrap {
+        width: 100%;
+        height: auto;
+        max-width: 460px;
+      }
       .siz-sidebar { border-left: none; border-top: 1px solid var(--border); }
-      .siz-shot-list { max-height: 240px; }
+      .siz-shot-list { max-height: 260px; }
     }
 
     footer {
@@ -810,6 +894,7 @@
 
     function openSingleRange(rangeNo) {
       selectedRange = Number(rangeNo);
+      document.body.classList.add('single-view');
       if (lastData) {
         renderData(lastData, false);
       }
@@ -818,6 +903,7 @@
 
     function closeSingleRange() {
       selectedRange = null;
+      document.body.classList.remove('single-view');
       if (lastData) {
         renderData(lastData, false);
       } else {
@@ -865,6 +951,21 @@
       const rem = base.length % 10;
       const visCount = rem === 0 ? 10 : rem;
       return base.slice(-visCount);
+    }
+
+    function buildSeriesSummaries(evalShots, useSumDec) {
+      if (!Array.isArray(evalShots) || evalShots.length === 0) return [];
+      const series = [];
+      for (let i = 0; i < evalShots.length; i += 10) {
+        const chunk = evalShots.slice(i, i + 10);
+        const sum = chunk.reduce((a, s) => a + (useSumDec ? (Number(s.dec) || 0) : (Number(s.full) || 0)), 0);
+        series.push({
+          num: Math.floor(i / 10) + 1,
+          text: useSumDec ? sum.toFixed(1).replace('.', ',') : String(sum),
+          isCurrent: i + 10 >= evalShots.length
+        });
+      }
+      return series;
     }
 
     function getShotArrow(x, y, dist) {
@@ -1246,6 +1347,7 @@
       const useShotDec = isTenthShot(r || { range: selectedRange });
       const useSumDec = isTenthSum(r || { range: selectedRange });
 
+      document.body.classList.add('single-view');
       document.getElementById('live-dot').classList.toggle('live', !!r);
       document.getElementById('live-status').textContent = r
         ? `Live • Stand ${selectedRange} • ${data.updated_at || 'aktuell'}`
@@ -1313,6 +1415,15 @@
       const totalSub = useSumDec ? `(${sumFull})` : `(${sumDec.toFixed(1).replace('.', ',')})`;
       const label = [r.discType, r.menuPoint, r.menuItem].filter(Boolean).join(' • ');
 
+      const seriesList = buildSeriesSummaries(evalShots, useSumDec);
+      const seriesBarHtml = seriesList.length > 0
+        ? `<div class="siz-series-bar">${seriesList.map(sr => `
+            <span class="siz-series-chip ${sr.isCurrent ? 'current' : ''}">
+              <span>S${sr.num}</span><strong>${sr.text}</strong>
+            </span>
+          `).join('')}</div>`
+        : '';
+
       const listHtml = displayShots.map((s, idx) => {
         const isLatest = idx === displayShots.length - 1;
         const numInSeries = s.count || (idx + 1);
@@ -1334,7 +1445,7 @@
           ${toolbarHtml}
           <div class="siz-stage">
             <div class="siz-target-wrap">
-              <canvas id="single-cvs" class="single-cvs" width="640" height="640"></canvas>
+              <canvas id="single-cvs" class="single-cvs" width="720" height="720"></canvas>
               ${em}
             </div>
           </div>
@@ -1347,6 +1458,8 @@
               <div class="siz-side-shooter">${escapeHtml(r.shooter)}</div>
               <div class="siz-side-disc">${escapeHtml(label || 'Freies Schießen')}</div>
             </div>
+
+            ${seriesBarHtml}
 
             <div class="siz-shot-list">
               ${listHtml || '<div style="padding:20px; text-align:center;" class="muted">Noch keine Treffer.</div>'}
@@ -1386,10 +1499,11 @@
 
     function renderDisagBoard(ranges, isLive, updatedAt, dataObj) {
       const now = Date.now();
+      document.body.classList.remove('single-view');
       document.getElementById('live-dot').classList.toggle('live', isLive);
       document.getElementById('live-status').textContent = isLive
-        ? `Live • Stand: ${updatedAt || 'aktuell'}`
-        : (updatedAt ? `Inaktiv • Stand: ${updatedAt}` : 'Kein aktiver Wettkampf');
+        ? `Live • ${updatedAt || 'aktuell'}`
+        : (updatedAt ? `Inaktiv • ${updatedAt}` : 'Kein aktiver Wettkampf');
 
       const rangeMap = {};
       if (isLive && Array.isArray(ranges)) {
@@ -1443,7 +1557,7 @@
           const activeSum = useSumDec ? sumDec : sumFull;
           const avg = count > 0 ? (activeSum / count).toFixed(1).replace('.', ',') : '-';
           const lastVal = formatShotVal(last, useShotDec);
-          const teiler = last ? `${(Number(last.dist) || 0).toFixed(1).replace('.', ',')}T` : '---';
+          const teiler = last ? `${(Number(last.dist) || 0).toFixed(1).replace('.', ',')} T` : '---';
           const countText = r.targetShots && !r.isWarmup ? `${count} / ${r.targetShots}` : `${count}`;
           const totalText = useSumDec ? sumDec.toFixed(1).replace('.', ',') : String(sumFull);
 
@@ -1514,6 +1628,7 @@
         renderSingleRange({ ranges: [], updated_at: updatedAt });
         return;
       }
+      document.body.classList.remove('single-view');
       if (currentView === 'disag') {
         renderDisagBoard([], false, updatedAt, null);
         return;
@@ -1547,6 +1662,8 @@
         return;
       }
 
+      document.body.classList.remove('single-view');
+
       if (currentView === 'disag') {
         renderDisagBoard(ranges, isLive, data.updated_at, data);
         return;
@@ -1558,7 +1675,7 @@
       }
 
       document.getElementById('live-dot').classList.add('live');
-      document.getElementById('live-status').textContent = `Live • Stand: ${data.updated_at || 'aktuell'}`;
+      document.getElementById('live-status').textContent = `Live • ${data.updated_at || 'aktuell'}`;
 
       let leagueBanner = '';
       const l = data.league;
