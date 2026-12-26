@@ -153,6 +153,77 @@
     :fullscreen header, :fullscreen footer { display: none; }
     :-webkit-full-screen header, :-webkit-full-screen footer { display: none; }
 
+    /* Vollbild-Einpassung fuer PC & Tablet (kein Abschneiden unten) */
+    @media (min-width: 768px) and (min-height: 521px) {
+      :fullscreen body.mode-disag .container,
+      :-webkit-full-screen body.mode-disag .container {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      :fullscreen .status-bar,
+      :-webkit-full-screen .status-bar {
+        margin-bottom: 8px;
+        flex-shrink: 0;
+      }
+      :fullscreen #live-content,
+      :-webkit-full-screen #live-content {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      :fullscreen .disag-match-banner,
+      :-webkit-full-screen .disag-match-banner {
+        flex-shrink: 0;
+      }
+      :fullscreen .disag-board,
+      :-webkit-full-screen .disag-board {
+        flex: 1;
+        min-height: 0;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+      }
+      :fullscreen .disag-cell,
+      :-webkit-full-screen .disag-cell {
+        min-height: 0;
+      }
+      :fullscreen .disag-target-box,
+      :-webkit-full-screen .disag-target-box {
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      :fullscreen canvas.disag-cvs,
+      :-webkit-full-screen canvas.disag-cvs {
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        aspect-ratio: 1 / 1;
+      }
+      :fullscreen .disag-foot-idle,
+      :fullscreen .disag-foot-active,
+      :-webkit-full-screen .disag-foot-idle,
+      :-webkit-full-screen .disag-foot-active {
+        min-height: 66px;
+        flex-shrink: 0;
+      }
+      :fullscreen .siz-shell,
+      :-webkit-full-screen .siz-shell {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+      }
+    }
+
     /* --- ANIMATIONEN --- */
     @keyframes shotPulse {
       0%   { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.9), 0 0 22px rgba(250, 204, 21, 0.75); }
@@ -491,12 +562,6 @@
       min-height: 440px;
       max-height: 820px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-    }
-    :fullscreen .siz-shell,
-    :-webkit-full-screen .siz-shell {
-      height: calc(100vh - 76px);
-      height: calc(100dvh - 76px);
-      max-height: none;
     }
     body.mode-disag .siz-shell {
       background: #1b1b1b;
@@ -918,9 +983,11 @@
     let currentView = 'disag';
     let selectedRange = null;
     let selectedSeries = {};
+    let shouldAutoScroll = {};
     let emojisEnabled = false;
     let lastData = null;
     let rangeSettings = {};
+    let wakeLockSentinel = null;
 
     let isFirstRender = true;
     const lastSeenShotUuid = {};
@@ -987,6 +1054,7 @@
     function openSingleRange(rangeNo) {
       selectedRange = Number(rangeNo);
       selectedSeries[selectedRange] = null;
+      shouldAutoScroll[selectedRange] = true;
       document.body.classList.add('single-view');
       if (lastData) {
         renderData(lastData, false);
@@ -1008,7 +1076,9 @@
     }
 
     function selectSeries(rangeNo, seriesNum, totalSeries) {
-      selectedSeries[rangeNo] = (seriesNum >= totalSeries) ? null : seriesNum;
+      const isLatest = seriesNum >= totalSeries;
+      selectedSeries[rangeNo] = isLatest ? null : seriesNum;
+      shouldAutoScroll[rangeNo] = isLatest ? true : 'top';
       if (lastData) {
         renderData(lastData, false);
       }
@@ -1023,6 +1093,24 @@
       // Emojis standardmaessig aus, nur ueber ?emojis=1 aktivierbar
       emojisEnabled = params.get('emojis') === '1';
       document.body.classList.toggle('mode-disag', currentView === 'disag');
+    }
+
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator) || wakeLockSentinel) return;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+        });
+      } catch {}
+    }
+
+    async function releaseWakeLock() {
+      if (!wakeLockSentinel) return;
+      try {
+        await wakeLockSentinel.release();
+      } catch {}
+      wakeLockSentinel = null;
     }
 
     function toggleFullscreen() {
@@ -1042,9 +1130,20 @@
       const btn = document.getElementById('btn-fullscreen');
       btn.classList.toggle('active', isFs);
       btn.innerHTML = isFs ? '&#x2715; Vollbild aus' : '&#x26F6; Vollbild';
+      if (isFs) {
+        requestWakeLock();
+      } else {
+        releaseWakeLock();
+      }
     }
     document.addEventListener('fullscreenchange', updateFsButton);
     document.addEventListener('webkitfullscreenchange', updateFsButton);
+    document.addEventListener('visibilitychange', () => {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (isFs && document.visibilityState === 'visible') {
+        requestWakeLock();
+      }
+    });
 
     function getEvalShots(r) {
       if (!r || !Array.isArray(r.shots) || r.shots.length === 0) return [];
@@ -1179,6 +1278,9 @@
 
         if (!isFirstRender && uuid && lastSeenShotUuid[rangeNo] !== uuid) {
           flashUntil[rangeNo] = now + 1500;
+          if (!selectedSeries[rangeNo]) {
+            shouldAutoScroll[rangeNo] = true;
+          }
           const emojiChar = pickEmojiForShot(r, evalShots);
           if (emojiChar) {
             activeEmoji[rangeNo] = { char: emojiChar, until: now + 2000 };
@@ -1449,6 +1551,11 @@
 
     function renderSingleRange(data) {
       const now = Date.now();
+      const prevShell = document.querySelector('.siz-shell');
+      const prevListEl = document.querySelector('.siz-shot-list');
+      const isSameRange = prevShell && Number(prevShell.dataset.range) === selectedRange;
+      const prevScrollTop = (isSameRange && prevListEl) ? prevListEl.scrollTop : null;
+
       const ranges = Array.isArray(data?.ranges) ? data.ranges : [];
       const r = ranges.find(x => Number(x.range) === selectedRange);
       const setting = getRangeSetting(selectedRange);
@@ -1599,6 +1706,19 @@
           </div>
         </div>
       `;
+
+      const newListEl = document.querySelector('.siz-shot-list');
+      if (newListEl) {
+        const autoMode = shouldAutoScroll[selectedRange];
+        if (autoMode === true) {
+          newListEl.scrollTop = newListEl.scrollHeight;
+        } else if (autoMode === 'top') {
+          newListEl.scrollTop = 0;
+        } else if (prevScrollTop !== null) {
+          newListEl.scrollTop = prevScrollTop;
+        }
+        shouldAutoScroll[selectedRange] = false;
+      }
 
       drawTarget(
         document.getElementById('single-cvs'),
