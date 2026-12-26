@@ -32,6 +32,7 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
@@ -84,7 +85,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
     }
     body.single-view .status-bar {
@@ -486,13 +487,15 @@
       display: grid;
       grid-template-columns: 82px 1fr clamp(310px, 28vw, 390px);
       height: calc(100vh - 140px);
-      min-height: 500px;
+      height: calc(100dvh - 140px);
+      min-height: 440px;
       max-height: 820px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     }
     :fullscreen .siz-shell,
     :-webkit-full-screen .siz-shell {
       height: calc(100vh - 76px);
+      height: calc(100dvh - 76px);
       max-height: none;
     }
     body.mode-disag .siz-shell {
@@ -510,6 +513,7 @@
       flex-direction: column;
       gap: 8px;
       align-items: stretch;
+      overflow-y: auto;
     }
     body.mode-disag .siz-toolbar {
       background: #242424;
@@ -757,7 +761,57 @@
     }
     body.mode-disag .siz-meta-grid { color: #d1d5db; }
 
-    @media (max-width: 900px) {
+    /* Smartphone Querformat: alles kompakt in 3 Spalten einpassen */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .nav-container { padding: 5px 12px; }
+      .brand img { height: 28px; }
+      .brand-text strong { font-size: 0.88rem; }
+      .brand-text span { font-size: 0.76rem; }
+      .container, body.mode-disag .container { padding: 6px 10px; }
+      .status-bar, body.single-view .status-bar { margin-bottom: 6px; gap: 6px; }
+      h1, body.single-view h1 { font-size: 1.05rem; padding-bottom: 2px; }
+      .fs-btn, .live-pill { padding: 4px 9px; font-size: 0.76rem; }
+
+      .disag-head { padding: 3px 6px; font-size: 0.82rem; }
+      .disag-foot-idle, .disag-foot-active { min-height: 60px; padding: 4px 6px; }
+      .disag-row-big { font-size: 1.15rem; }
+      .disag-row-mid { font-size: 0.8rem; }
+      .disag-row-sub { font-size: 0.74rem; }
+
+      .siz-shell {
+        grid-template-columns: 62px 1fr clamp(230px, 34vw, 310px);
+        height: calc(100vh - 102px);
+        height: calc(100dvh - 102px);
+        min-height: 0;
+        max-height: none;
+        border-radius: 10px;
+      }
+      :fullscreen .siz-shell,
+      :-webkit-full-screen .siz-shell {
+        height: calc(100vh - 46px);
+        height: calc(100dvh - 46px);
+      }
+      .siz-toolbar { padding: 5px 4px; gap: 4px; }
+      .siz-tool-btn { padding: 5px 2px; font-size: 0.64rem; gap: 1px; border-radius: 6px; }
+      .siz-tool-btn .ico { font-size: 0.95rem; }
+      .siz-stage { padding: 6px; }
+      .siz-side-head { padding: 6px 10px; }
+      .siz-side-stand { font-size: 0.68rem; }
+      .siz-side-shooter { font-size: 0.95rem; }
+      .siz-side-disc { font-size: 0.72rem; }
+      .siz-series-bar { padding: 4px 8px; gap: 4px; }
+      .siz-series-chip { padding: 2px 7px; font-size: 0.72rem; }
+      .siz-series-chip strong { font-size: 0.8rem; }
+      .siz-shot-row { padding: 4px 10px; font-size: 0.8rem; }
+      .siz-shot-val { font-size: 0.96rem; }
+      .siz-side-foot { padding: 6px 10px; }
+      .siz-total-line { margin-bottom: 3px; }
+      .siz-total-val { font-size: 1.32rem; }
+      .siz-meta-grid { font-size: 0.72rem; gap: 3px; }
+    }
+
+    /* Hochformat / schmale Bildschirme */
+    @media (max-width: 900px) and (min-height: 521px) {
       .siz-shell {
         grid-template-columns: 1fr;
         height: auto;
@@ -779,15 +833,22 @@
       .siz-tool-sep { display: none; }
       .siz-stage {
         container-type: normal;
-        padding: 14px;
+        padding: 12px;
       }
       .siz-target-wrap {
         width: 100%;
         height: auto;
-        max-width: 460px;
+        max-width: 440px;
       }
       .siz-sidebar { border-left: none; border-top: 1px solid var(--border); }
       .siz-shot-list { max-height: 260px; }
+    }
+
+    @media (max-width: 520px) {
+      body.mode-disag .container { padding: 10px 8px; }
+      .status-bar { gap: 8px; margin-bottom: 10px; }
+      h1 { font-size: 1.25rem; }
+      .fs-btn, .live-pill { padding: 5px 10px; font-size: 0.78rem; }
     }
 
     footer {
