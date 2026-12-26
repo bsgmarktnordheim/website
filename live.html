@@ -37,7 +37,7 @@
     }
 
     body.mode-disag {
-      background-color: #141414;
+      background-color: #121513;
       color: #f3f4f6;
     }
 
@@ -119,8 +119,8 @@
       cursor: pointer;
     }
     body.mode-disag .fs-btn {
-      background: #242424;
-      border-color: #3f3f46;
+      background: #1f2622;
+      border-color: #36413b;
       color: #e5e7eb;
     }
     .fs-btn:hover { opacity: 0.88; }
@@ -142,8 +142,8 @@
       color: var(--muted);
     }
     body.mode-disag .live-pill {
-      background: #242424;
-      border-color: #3f3f46;
+      background: #1f2622;
+      border-color: #36413b;
       color: #e5e7eb;
     }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; }
@@ -336,13 +336,13 @@
       color: var(--muted);
     }
 
-    /* --- DISAG-ORIGINAL-ANSICHT (5x2 Raster) --- */
+    /* --- DISAG-ORIGINAL-ANSICHT (5x2 Raster im BSG-Design) --- */
     .disag-match-banner {
-      background: #0a0a0a;
+      background: linear-gradient(180deg, #1b4332 0%, #122e22 100%);
       color: #ffffff;
-      padding: 8px 14px;
-      border: 2px solid #0a0a0a;
-      border-bottom: 1px solid #262626;
+      padding: 9px 14px;
+      border: 2px solid #0d1c15;
+      border-bottom: 2px solid var(--accent);
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -355,15 +355,17 @@
       gap: 8px;
       font-size: 0.98rem;
       font-weight: 600;
-      color: #e5e7eb;
+      color: #e2ece6;
     }
 
     .disag-board {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 2px;
-      background: #0a0a0a;
-      border: 2px solid #0a0a0a;
+      gap: 3px;
+      background: #0d100e;
+      border: 2px solid #0d100e;
+      border-radius: 8px;
+      overflow: hidden;
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
 
@@ -377,24 +379,33 @@
     .disag-cell {
       display: flex;
       flex-direction: column;
-      background: #1f1f1f;
+      background: #1b1f1c;
       min-width: 0;
       cursor: pointer;
     }
     .disag-cell:hover .disag-head { filter: brightness(1.12); }
 
     .disag-head {
-      background: linear-gradient(180deg, #13626f 0%, #0d4b56 100%);
-      color: #ffffff;
+      background: linear-gradient(180deg, #252b27 0%, #1c211e 100%);
+      color: #cbd5d0;
       padding: 5px 8px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      border-bottom: 1px solid #07333b;
+      border-bottom: 1px solid #303833;
       transition: background 0.25s ease;
     }
-    .disag-head strong { font-size: 1.06rem; margin-right: 4px; }
+    .disag-head strong { font-size: 1.05rem; margin-right: 4px; color: #9ca3af; }
+
+    .disag-cell.is-occupied .disag-head {
+      background: linear-gradient(180deg, #1b4332 0%, #122e22 100%);
+      color: #ffffff;
+      border-bottom: 2px solid var(--accent);
+    }
+    .disag-cell.is-occupied .disag-head strong {
+      color: #facc15;
+    }
 
     .disag-target-box {
       position: relative;
@@ -406,29 +417,31 @@
     canvas.disag-cvs { width: 100%; height: 100%; display: block; }
 
     .disag-foot-idle {
-      background: #333333;
-      color: #e5e7eb;
+      background: #202421;
+      color: #d1d5db;
       min-height: 78px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 500;
       padding: 8px;
       text-align: center;
+      border-top: 1px solid #2b312d;
     }
-    .disag-foot-idle span { font-size: 0.78rem; color: #9ca3af; margin-top: 2px; }
+    .disag-foot-idle span { font-size: 0.78rem; color: #8c9690; margin-top: 2px; }
 
     .disag-foot-active {
-      background: #d4d4d4;
-      color: #111111;
+      background: #1e2722;
+      color: #f3f4f6;
       min-height: 78px;
       padding: 6px 9px 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 2px;
+      border-top: 1px solid #2f3e36;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
     .disag-row-big {
@@ -438,14 +451,20 @@
       font-size: 1.45rem;
       font-weight: 700;
       line-height: 1.1;
+      color: #ffffff;
     }
     .disag-row-mid {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 0.94rem;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 600;
       line-height: 1.2;
+      color: #d1d5db;
+    }
+    .disag-teiler-val {
+      color: #4ade80;
+      font-weight: 700;
     }
     .disag-row-sub {
       display: flex;
@@ -453,10 +472,10 @@
       align-items: baseline;
       font-size: 0.82rem;
       font-weight: 600;
-      color: #262626;
+      color: #9ca3af;
       line-height: 1.15;
     }
-    .disag-tag-probe { color: #92400e; }
+    .disag-tag-probe { color: #fbbf24; font-weight: 700; }
 
     /* --- EINZELANSICHT (Modernes DISAG-SIZ-Tablet-Layout) --- */
     .siz-shell {
@@ -633,12 +652,17 @@
       display: inline-flex;
       align-items: baseline;
       gap: 5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
       background: #ffffff;
       border: 1px solid var(--border);
       color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .siz-series-chip:hover {
+      border-color: var(--accent);
     }
     body.mode-disag .siz-series-chip {
       background: #1a1a1c;
@@ -646,21 +670,27 @@
       color: #9ca3af;
     }
     .siz-series-chip strong {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: var(--text);
     }
     body.mode-disag .siz-series-chip strong {
       color: #f3f4f6;
     }
-    .siz-series-chip.current {
-      border-color: var(--accent);
+    .siz-series-chip.active {
+      border: 2px solid var(--accent);
       background: #fef9ec;
       color: #92400e;
     }
-    body.mode-disag .siz-series-chip.current {
-      border-color: #facc15;
+    body.mode-disag .siz-series-chip.active {
+      border: 2px solid #facc15;
       background: #332a12;
       color: #fde68a;
+    }
+    .siz-series-chip.active strong {
+      color: #92400e;
+    }
+    body.mode-disag .siz-series-chip.active strong {
+      color: #ffffff;
     }
 
     .siz-shot-list {
@@ -826,6 +856,7 @@
     const TOTAL_RANGES = 10;
     let currentView = 'disag';
     let selectedRange = null;
+    let selectedSeries = {};
     let emojisEnabled = false;
     let lastData = null;
     let rangeSettings = {};
@@ -894,6 +925,7 @@
 
     function openSingleRange(rangeNo) {
       selectedRange = Number(rangeNo);
+      selectedSeries[selectedRange] = null;
       document.body.classList.add('single-view');
       if (lastData) {
         renderData(lastData, false);
@@ -902,12 +934,22 @@
     }
 
     function closeSingleRange() {
+      if (selectedRange !== null) {
+        selectedSeries[selectedRange] = null;
+      }
       selectedRange = null;
       document.body.classList.remove('single-view');
       if (lastData) {
         renderData(lastData, false);
       } else {
         renderInactive('');
+      }
+    }
+
+    function selectSeries(rangeNo, seriesNum, totalSeries) {
+      selectedSeries[rangeNo] = (seriesNum >= totalSeries) ? null : seriesNum;
+      if (lastData) {
+        renderData(lastData, false);
       }
     }
 
@@ -943,26 +985,32 @@
     document.addEventListener('fullscreenchange', updateFsButton);
     document.addEventListener('webkitfullscreenchange', updateFsButton);
 
-    function getCurrentSeriesShots(r) {
+    function getEvalShots(r) {
       if (!r || !Array.isArray(r.shots) || r.shots.length === 0) return [];
       const shots = r.shots;
       const hotShots = shots.filter(s => !s.warmup);
-      const base = (!r.isWarmup && hotShots.length > 0) ? hotShots : shots;
+      return (!r.isWarmup && hotShots.length > 0) ? hotShots : shots;
+    }
+
+    function getCurrentSeriesShots(r) {
+      const base = getEvalShots(r);
+      if (base.length === 0) return [];
       const rem = base.length % 10;
       const visCount = rem === 0 ? 10 : rem;
       return base.slice(-visCount);
     }
 
-    function buildSeriesSummaries(evalShots, useSumDec) {
+    function buildSeriesSummaries(evalShots, useSumDec, activeSeriesNum) {
       if (!Array.isArray(evalShots) || evalShots.length === 0) return [];
       const series = [];
       for (let i = 0; i < evalShots.length; i += 10) {
+        const num = Math.floor(i / 10) + 1;
         const chunk = evalShots.slice(i, i + 10);
         const sum = chunk.reduce((a, s) => a + (useSumDec ? (Number(s.dec) || 0) : (Number(s.full) || 0)), 0);
         series.push({
-          num: Math.floor(i / 10) + 1,
+          num,
           text: useSumDec ? sum.toFixed(1).replace('.', ',') : String(sum),
-          isCurrent: i + 10 >= evalShots.length
+          isActive: num === activeSeriesNum
         });
       }
       return series;
@@ -1064,8 +1112,7 @@
       ranges.forEach(r => {
         const rangeNo = Number(r.range);
         const shots = Array.isArray(r.shots) ? r.shots : [];
-        const hotShots = shots.filter(s => !s.warmup);
-        const evalShots = (!r.isWarmup && hotShots.length > 0) ? hotShots : shots;
+        const evalShots = getEvalShots(r);
         const last = shots[shots.length - 1];
         const uuid = last?.uuid || null;
 
@@ -1387,12 +1434,20 @@
         return;
       }
 
-      const shots = Array.isArray(r.shots) ? r.shots : [];
-      const hotShots = shots.filter(s => !s.warmup);
-      const evalShots = hotShots.length > 0 ? hotShots : shots;
-      const displayShots = getCurrentSeriesShots(r);
-      const isJustShot = now < (flashUntil[selectedRange] || 0);
-      const em = (emojisEnabled && activeEmoji[selectedRange] && now < activeEmoji[selectedRange].until)
+      const evalShots = getEvalShots(r);
+      const totalSeries = Math.max(1, Math.ceil(evalShots.length / 10));
+      let activeSeriesNum = selectedSeries[selectedRange];
+      if (!activeSeriesNum || activeSeriesNum > totalSeries || activeSeriesNum < 1) {
+        activeSeriesNum = totalSeries;
+        selectedSeries[selectedRange] = null;
+      }
+
+      const startIdx = (activeSeriesNum - 1) * 10;
+      const displayShots = evalShots.slice(startIdx, startIdx + 10);
+      const isShowingLatestSeries = activeSeriesNum === totalSeries;
+
+      const isJustShot = isShowingLatestSeries && (now < (flashUntil[selectedRange] || 0));
+      const em = (isShowingLatestSeries && emojisEnabled && activeEmoji[selectedRange] && now < activeEmoji[selectedRange].until)
         ? `<div class="emoji-overlay" data-range="${selectedRange}">${activeEmoji[selectedRange].char}</div>`
         : '';
 
@@ -1415,24 +1470,24 @@
       const totalSub = useSumDec ? `(${sumFull})` : `(${sumDec.toFixed(1).replace('.', ',')})`;
       const label = [r.discType, r.menuPoint, r.menuItem].filter(Boolean).join(' • ');
 
-      const seriesList = buildSeriesSummaries(evalShots, useSumDec);
+      const seriesList = buildSeriesSummaries(evalShots, useSumDec, activeSeriesNum);
       const seriesBarHtml = seriesList.length > 0
         ? `<div class="siz-series-bar">${seriesList.map(sr => `
-            <span class="siz-series-chip ${sr.isCurrent ? 'current' : ''}">
+            <button type="button" class="siz-series-chip ${sr.isActive ? 'active' : ''}" onclick="selectSeries(${selectedRange}, ${sr.num}, ${totalSeries})">
               <span>S${sr.num}</span><strong>${sr.text}</strong>
-            </span>
+            </button>
           `).join('')}</div>`
         : '';
 
       const listHtml = displayShots.map((s, idx) => {
-        const isLatest = idx === displayShots.length - 1;
-        const numInSeries = s.count || (idx + 1);
+        const isLatest = isShowingLatestSeries && (idx === displayShots.length - 1);
+        const shotNum = startIdx + idx + 1;
         const val = formatShotVal(s, useShotDec);
         const teiler = (Number(s.dist) || 0).toFixed(1).replace('.', ',') + ' T';
         const arrow = getShotArrow(s.x, s.y, s.dist);
         return `
           <div class="siz-shot-row ${isLatest ? 'latest' : ''}">
-            <span class="siz-shot-num">${numInSeries}</span>
+            <span class="siz-shot-num">${shotNum}</span>
             <span class="siz-shot-teiler">${teiler}</span>
             <span class="siz-shot-val">${val}</span>
             <span class="siz-shot-arrow">${arrow}</span>
@@ -1529,6 +1584,7 @@
       let html = matchBannerHtml + `<div class="disag-board">`;
       for (let num = 1; num <= TOTAL_RANGES; num++) {
         const r = rangeMap[num];
+        const isOccupied = !!(r && Array.isArray(r.shots) && r.shots.length > 0);
         const title = r ? escapeHtml(r.shooter) : `Stand ${num}`;
         const isJustShot = !!(r && now < (flashUntil[num] || 0));
         const em = (emojisEnabled && r && activeEmoji[num] && now < activeEmoji[num].until)
@@ -1542,10 +1598,9 @@
           </div>
         `;
 
-        if (r && Array.isArray(r.shots) && r.shots.length > 0) {
+        if (isOccupied) {
           const shots = r.shots;
-          const hotShots = shots.filter(s => !s.warmup);
-          const evalShots = hotShots.length > 0 ? hotShots : shots;
+          const evalShots = getEvalShots(r);
           const last = shots[shots.length - 1];
           const useShotDec = isTenthShot(r);
           const useSumDec = isTenthSum(r);
@@ -1580,7 +1635,7 @@
                 <span>${totalText}</span>
               </div>
               <div class="disag-row-mid">
-                <span>${teiler}</span>
+                <span class="disag-teiler-val">${teiler}</span>
                 ${midRight}
               </div>
               <div class="disag-row-sub">
@@ -1592,7 +1647,7 @@
         }
 
         html += `
-          <div class="disag-cell ${isJustShot ? 'just-shot' : ''}" data-range="${num}" onclick="openSingleRange(${num})">
+          <div class="disag-cell ${isOccupied ? 'is-occupied' : ''} ${isJustShot ? 'just-shot' : ''}" data-range="${num}" onclick="openSingleRange(${num})">
             <div class="disag-head"><strong>${num}</strong>| ${title}</div>
             <div class="disag-target-box">
               <canvas id="disag-cvs-${num}" class="disag-cvs" width="300" height="300"></canvas>
@@ -1698,8 +1753,7 @@
       content.innerHTML = leagueBanner + `<div class="range-grid">` + ranges.map((r, idx) => {
         const rangeNo = Number(r.range);
         const shots = Array.isArray(r.shots) ? r.shots : [];
-        const hotShots = shots.filter(s => !s.warmup);
-        const evalShots = hotShots.length > 0 ? hotShots : shots;
+        const evalShots = getEvalShots(r);
         const useShotDec = isTenthShot(r);
         const useSumDec = isTenthSum(r);
         const isJustShot = now < (flashUntil[rangeNo] || 0);
