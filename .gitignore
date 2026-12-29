@@ -1,0 +1,23 @@
+# .gitignore – Repo bsgmarktnordheim/website (statische Vereins-Webseite)
+
+# macOS
+.DS_Store
+
+# Editoren / temporäre Dateien
+*~
+*.swp
+*.swo
+*.tmp
+
+# Python (Hilfsskripte wie rwk_fetcher.py)
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Umgebungsvariablen & Geheimnisse – niemals committen!
+.env
+.env.*
+*.pem
+*.key
