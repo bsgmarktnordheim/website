@@ -2140,16 +2140,16 @@
     let isFetchingLive = false;
     let pollTimer = null;
 
-    async function fetchLiveUrl() {
+        async function fetchLiveUrl() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('local') === '1') {
-        const host = window.location.hostname || 'localhost';
+        const host = window.location.hostname || '127.0.0.1';
         return `http://${host}:3080`;
       }
       
       // Neu: Feste Endpoint-URL statt dynamischer Lookup via live_url.json!
       return 'https://live.bsg-marktnordheim.de';
-    } {
+    }} {
       const params = new URLSearchParams(window.location.search);
       if (params.get('local') === '1') {
         const host = window.location.hostname || '127.0.0.1';
