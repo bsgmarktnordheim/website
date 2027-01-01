@@ -841,7 +841,7 @@
           naechste.push(item);
           if (startTs <= twoMonthsAhead) naechste2Monate.push(item);
         } else if (endTs < today && endTs >= twelveMonthsAgo) {
-          vergangen.push({ ...t, _ts: endTs });
+          if (!t.nur_aktuell) vergangen.push({ ...t, _ts: endTs });
         }
       });
 
