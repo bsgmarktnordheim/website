@@ -2143,29 +2143,13 @@
         async function fetchLiveUrl() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('local') === '1') {
-        const host = window.location.hostname || '127.0.0.1';
+        const host = window.location.hostname || 'localhost';
         return `http://${host}:3080`;
       }
       
       // Neu: Feste Endpoint-URL statt dynamischer Lookup via live_url.json!
       return 'https://live.bsg-marktnordheim.de';
-    }} {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('local') === '1') {
-        const host = window.location.hostname || '127.0.0.1';
-        return `http://${host}:3080`;
-      }
-      try {
-        const resp = await fetch('live_url.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!resp.ok) return null;
-        const info = await resp.json();
-        return info && info.url ? info.url.replace(/\/+$/, '') : null;
-      } catch {
-        return null;
-      }
-    }
-
-    async function loadLive() {
+    }async function loadLive() {
       if (isFetchingLive) return;
       isFetchingLive = true;
       let nextDelayMs = 15000;
