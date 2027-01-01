@@ -853,7 +853,7 @@
     }
 
     function toggleTermin(rowEl) {
-      const container = rowEl.closest("#start-termine, #termine-container");
+      const container = rowEl.closest("#start-termine, #termine-container, #start-training, #liste-training");
       const shouldOpen = !rowEl.classList.contains("open");
       if (container) {
         container.querySelectorAll(".termin-row.open").forEach(el => el.classList.remove("open"));
@@ -876,6 +876,33 @@
           </div>
           ${hasInfo ? `<div class="termin-details">${renderMarkdown(t.info)}</div>` : ""}
         </div>
+      `;
+    }
+
+    function renderTrainingszeit(t) {
+      const next = t.naechster_termin;
+      const nextDate = next ? parseTerminDate(next.datum) : null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const hasNextInfo = !!(nextDate && nextDate.getTime() >= today && next.info && String(next.info).trim());
+
+      if (!hasNextInfo) {
+        return `<li><strong>${escapeHtml(t.gruppe)}:</strong> ${escapeHtml(t.zeit)}</li>`;
+      }
+
+      const isHeute = nextDate.getTime() === today;
+      const weekday = nextDate.toLocaleDateString("de-DE", { weekday: "long" });
+      const info = `**Nächster Termin:** ${weekday}, ${next.datum}\n\n${next.info}`;
+      return `
+        <li class="termin-row clickable${isHeute ? " heute-row" : ""}" onclick="toggleTermin(this)">
+          <div class="termin-summary">
+            <div class="termin-summary-left">
+              ${isHeute ? `<span class="heute-badge">Heute</span>` : ""}<span class="termin-title"><strong>${escapeHtml(t.gruppe)}:</strong> ${escapeHtml(t.zeit)}</span>
+            </div>
+            <span class="termin-chevron">&#9662;</span>
+          </div>
+          <div class="termin-details">${renderMarkdown(info)}</div>
+        </li>
       `;
     }
 
@@ -921,7 +948,7 @@
         if (d.vorstellung) document.getElementById("text-vorstellung").textContent = d.vorstellung;
 
         if (Array.isArray(d.trainingszeiten) && d.trainingszeiten.length > 0) {
-          const html = d.trainingszeiten.map(t => `<li><strong>${escapeHtml(t.gruppe)}:</strong> ${escapeHtml(t.zeit)}</li>`).join("");
+          const html = d.trainingszeiten.map(renderTrainingszeit).join("");
           document.getElementById("liste-training").innerHTML = html;
           document.getElementById("start-training").innerHTML = html;
         }
