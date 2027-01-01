@@ -628,6 +628,18 @@
       return null;
     }
 
+    function formatTerminDatum(t) {
+      const start = parseTerminDate(t.datum);
+      const end = parseTerminDate(t.datum_bis);
+      if (!start || !end || end <= start) return t.datum;
+
+      const pad = value => String(value).padStart(2, "0");
+      const formatDate = date => `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
+      const sameMonthAndYear = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+      const startText = sameMonthAndYear ? `${pad(start.getDate())}.` : formatDate(start);
+      return `${startText}–${formatDate(end)}`;
+    }
+
     function getEasterSunday(year) {
       const a = year % 19;
       const b = Math.floor(year / 100);
@@ -810,21 +822,30 @@
       const vergangen = [];
 
       (termine || []).forEach(t => {
-        const d = parseTerminDate(t.datum);
-        const ts = d ? d.getTime() : null;
-        if (ts === null) {
+        const startDate = parseTerminDate(t.datum);
+        const parsedEndDate = parseTerminDate(t.datum_bis);
+        const endDate = startDate && parsedEndDate && parsedEndDate >= startDate ? parsedEndDate : startDate;
+        const startTs = startDate ? startDate.getTime() : null;
+        const endTs = endDate ? endDate.getTime() : null;
+
+        if (startTs === null) {
           naechste.push({ ...t, _ts: Infinity });
-        } else if (ts === today) {
-          heute.push({ ...t, _ts: ts });
-        } else if (ts > today) {
-          const item = { ...t, _ts: ts };
+        } else if (today >= startTs && today <= endTs) {
+          heute.push({
+            ...t,
+            _ts: startTs,
+            _badge: today === startTs ? "Heute" : "Läuft"
+          });
+        } else if (startTs > today) {
+          const item = { ...t, _ts: startTs };
           naechste.push(item);
-          if (ts <= twoMonthsAhead) naechste2Monate.push(item);
-        } else if (ts < today && ts >= twelveMonthsAgo) {
-          vergangen.push({ ...t, _ts: ts });
+          if (startTs <= twoMonthsAhead) naechste2Monate.push(item);
+        } else if (endTs < today && endTs >= twelveMonthsAgo) {
+          vergangen.push({ ...t, _ts: endTs });
         }
       });
 
+      heute.sort((a, b) => a._ts - b._ts);
       naechste.sort((a, b) => a._ts - b._ts);
       naechste2Monate.sort((a, b) => a._ts - b._ts);
       vergangen.sort((a, b) => b._ts - a._ts);
@@ -842,13 +863,13 @@
 
     function renderTerminRow(t, isHeute) {
       const hasInfo = !!(t.info && String(t.info).trim());
-      const badge = isHeute ? `<span class="heute-badge">Heute</span>` : "";
+      const badge = isHeute ? `<span class="heute-badge">${escapeHtml(t._badge || "Heute")}</span>` : "";
       const rowCls = ["termin-row", hasInfo ? "clickable" : "", isHeute ? "heute-row" : ""].filter(Boolean).join(" ");
       return `
         <div class="${rowCls}" ${hasInfo ? `onclick="toggleTermin(this)"` : ""}>
           <div class="termin-summary">
             <div class="termin-summary-left">
-              ${badge}<span class="termin-date">${escapeHtml(t.datum)}:</span>
+              ${badge}<span class="termin-date">${escapeHtml(formatTerminDatum(t))}:</span>
               <span class="termin-title">${escapeHtml(t.titel)}</span>
             </div>
             ${hasInfo ? `<span class="termin-chevron">&#9662;</span>` : ""}
@@ -929,7 +950,7 @@
           tabHtml += `<p class="muted">Aktuell keine anstehenden Termine eingetragen.</p>`;
         } else {
           if (heute.length > 0) {
-            tabHtml += `<div class="termin-subhead" style="margin-top:4px;">Heute</div>`;
+            tabHtml += `<div class="termin-subhead" style="margin-top:4px;">${heute.some(t => t._badge === "Läuft") ? "Heute / läuft" : "Heute"}</div>`;
             tabHtml += heute.map(t => renderTerminRow(t, true)).join("");
           }
           if (naechste.length > 0) {
