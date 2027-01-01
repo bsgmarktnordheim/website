@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Live-Stände &amp; Moorhuhn – BSG 1776 e.V. Markt Nordheim</title>
+  <title>Live-Stände – BSG 1776 e.V. Markt Nordheim</title>
   <meta name="theme-color" content="#1b4332">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -581,9 +581,6 @@
       border-bottom: 1px solid #2e2e32;
       font-size: 0.94rem;
     }
-    .siz-shot-row.mh-row {
-      grid-template-columns: 30px 1fr auto;
-    }
     .siz-shot-row:nth-child(even) { background: #252528; }
     .siz-shot-row.latest {
       background: #332a12;
@@ -611,7 +608,6 @@
     }
     .siz-total-label { font-size: 0.85rem; color: #9ca3af; font-weight: 600; }
     .siz-total-val { font-size: 1.85rem; font-weight: 800; color: #ffffff; line-height: 1; }
-    .siz-total-val.mh-val { color: #fde047; }
 
     .siz-meta-grid {
       display: grid;
@@ -730,23 +726,6 @@
       LP: { ring10: 1150, innerTen: 500, black: 5950, step: 800, bullet: 450 }
     };
 
-    // --- MOORHUHN KONFIGURATION ---
-    const FALL_DURATION_MS = 5000;
-    const MH_HALF_VIEW = 8000;
-    const MH_BULLET_RADIUS = 225;
-    const MOORHUHN_TARGETS = [
-      { id: 'h1', type: 'chicken', label: 'Kleines Huhn (links)',   x: -4800, y:  5100, r:  700, pts:  25, dir:  1 },
-      { id: 'h2', type: 'chicken', label: 'Kleines Huhn (Mitte)',   x:   700, y:  5800, r:  680, pts:  25, dir: -1 },
-      { id: 'h3', type: 'chicken', label: 'Kleines Huhn (rechts)',  x:  5200, y:  4600, r:  700, pts:  25, dir: -1 },
-      { id: 'h4', type: 'chicken', label: 'Mittleres Huhn (links)',  x: -5200, y:  1100, r:  950, pts:  10, dir:  1 },
-      { id: 'h5', type: 'chicken', label: 'Mittleres Huhn (Mitte)',  x:   100, y:  1900, r:  950, pts:  10, dir:  1 },
-      { id: 'h6', type: 'chicken', label: 'Mittleres Huhn (rechts)', x:  4900, y:   600, r:  950, pts:  10, dir: -1 },
-      { id: 'h7', type: 'chicken', label: 'Großes Huhn (links)',    x: -1700, y: -3100, r: 1250, pts:   5, dir:  1 },
-      { id: 'h8', type: 'chicken', label: 'Großes Huhn (Mitte)',    x:  3100, y: -4300, r: 1250, pts:   5, dir: -1 },
-      { id: 'h9', type: 'chicken', label: 'Großes Huhn (rechts)',   x:  5600, y: -2100, r: 1150, pts:   5, dir: -1 },
-      { id: 's1', type: 'scarecrow', label: 'Vogelscheuche (Foul!)', x: -5100, y: -4100, r: 1100, pts: -15, dir: 1 }
-    ];
-
     const GOOD_EMOJIS = ['🎯', '🔥', '🏆', '💯', '🤩'];
     const BAD_EMOJIS = ['😅', '🙈', '😬', '💨'];
 
@@ -764,12 +743,8 @@
 
     let isFirstRender = true;
     const lastSeenShotUuid = {};
-    const lastSeenSessionKey = {};
     const flashUntil = {};
     const activeEmoji = {};
-    const activeAnims = {};
-    const ignoredShots = {};
-    let animRafId = null;
     let prevLeagueLeader = null;
     let leagueFlashUntil = 0;
 
@@ -790,8 +765,7 @@
         tenthShot: typeof s.tenthShot === 'boolean' ? s.tenthShot : null,
         tenthSum: typeof s.tenthSum === 'boolean' ? s.tenthSum : null,
         showCircle: !!s.showCircle,
-        showCenter: !!s.showCenter,
-        moorhuhn: typeof s.moorhuhn === 'boolean' ? s.moorhuhn : null
+        showCenter: !!s.showCenter
       };
     }
 
@@ -799,43 +773,6 @@
       const cur = getRangeSetting(rangeNo);
       rangeSettings[rangeNo] = { ...cur, ...patch };
       saveRangeSettings();
-      lastDataFingerprint = null;
-      renderData(lastData || { active: false, ranges: [] }, false);
-    }
-
-    function isMoorhuhnAuto(r) {
-      if (!r) return false;
-      const txt = `${r.menuPoint || ''} ${r.menuItem || ''} ${r.discType || ''}`;
-      return /moorh[uo]hn/i.test(txt);
-    }
-
-    function isMoorhuhnActive(rangeNo, r) {
-      const s = getRangeSetting(rangeNo);
-      if (typeof s.moorhuhn === 'boolean') return s.moorhuhn;
-      return isMoorhuhnAuto(r);
-    }
-
-    function toggleMoorhuhnMode(rangeNo) {
-      const ranges = Array.isArray(lastData?.ranges) ? lastData.ranges : [];
-      const r = ranges.find(x => Number(x.range) === Number(rangeNo));
-      const cur = isMoorhuhnActive(rangeNo, r);
-      setRangeSetting(rangeNo, { moorhuhn: !cur });
-    }
-
-    function getShotKey(s) {
-      return s?.uuid || `${s?.count ?? ''}_${s?.time ?? ''}_${s?.x ?? ''}_${s?.y ?? ''}`;
-    }
-
-    function resetMoorhuhnRange(rangeNo) {
-      const rNo = Number(rangeNo);
-      if (!ignoredShots[rNo]) ignoredShots[rNo] = new Set();
-      const ranges = Array.isArray(lastData?.ranges) ? lastData.ranges : [];
-      const r = ranges.find(x => Number(x.range) === rNo);
-      if (r && Array.isArray(r.shots)) {
-        r.shots.forEach(s => ignoredShots[rNo].add(getShotKey(s)));
-      }
-      delete activeAnims[rNo];
-      delete flashUntil[rNo];
       lastDataFingerprint = null;
       renderData(lastData || { active: false, ranges: [] }, false);
     }
@@ -926,14 +863,10 @@
       if (isFs && document.visibilityState === 'visible') requestWakeLock();
     });
 
-    function getEvalShots(r, applyIgnored = false) {
+    function getEvalShots(r) {
       if (!r || !Array.isArray(r.shots) || r.shots.length === 0) return [];
       const hotShots = r.shots.filter(s => !s.warmup);
-      const base = (!r.isWarmup && hotShots.length > 0) ? hotShots : r.shots;
-      if (!applyIgnored) return base;
-      const ign = ignoredShots[Number(r.range)];
-      if (!ign || ign.size === 0) return base;
-      return base.filter(s => !ign.has(getShotKey(s)));
+      return (!r.isWarmup && hotShots.length > 0) ? hotShots : r.shots;
     }
 
     function getCurrentSeriesShots(r) {
@@ -1013,370 +946,14 @@
       return { centerX: cx, centerY: cy, mecX: mec ? mec.x : cx, mecY: mec ? mec.y : cy, outerRadius, diameterMm: (outerRadius * 2) / 100 };
     }
 
-    // --- MOORHUHN TREFFER (exakt Koerper + Kopf des Huhns / der Vogelscheuche) ---
-    function isPointInTarget(sx, sy, t) {
-      const r = t.r;
-      if (t.type === 'scarecrow') {
-        const dx = Math.abs(sx - t.x);
-        const dy = sy - t.y;
-        const inBody = (dx <= 0.42 * r + MH_BULLET_RADIUS) && (dy >= -0.52 * r - MH_BULLET_RADIUS) && (dy <= 0.22 * r + MH_BULLET_RADIUS);
-        const inHead = Math.hypot(sx - t.x, sy - (t.y + 0.48 * r)) <= 0.36 * r + MH_BULLET_RADIUS;
-        return inBody || inHead;
-      }
-      const bodyCx = t.x;
-      const bodyCy = t.y - 0.18 * r;
-      const rx = 0.66 * r + MH_BULLET_RADIUS;
-      const ry = 0.50 * r + MH_BULLET_RADIUS;
-      const inBody = (((sx - bodyCx) * (sx - bodyCx)) / (rx * rx)) + (((sy - bodyCy) * (sy - bodyCy)) / (ry * ry)) <= 1.0;
-
-      const headCx = t.x + (t.dir * 0.36 * r);
-      const headCy = t.y + 0.32 * r;
-      const inHead = Math.hypot(sx - headCx, sy - headCy) <= 0.38 * r + MH_BULLET_RADIUS;
-
-      return inBody || inHead;
-    }
-
-    function findHitTarget(shot, alreadyHitSet) {
-      const sx = Number(shot.x) || 0, sy = Number(shot.y) || 0;
-      let best = null, bestDist = Infinity;
-      for (const t of MOORHUHN_TARGETS) {
-        if (isPointInTarget(sx, sy, t)) {
-          const d = Math.hypot(sx - t.x, sy - t.y);
-          const isAlive = !alreadyHitSet.has(t.id);
-          const bestAlive = best ? !alreadyHitSet.has(best.id) : false;
-          if (!best || (isAlive && !bestAlive) || (isAlive === bestAlive && d < bestDist)) {
-            best = t; bestDist = d;
-          }
-        }
-      }
-      return best;
-    }
-
-    function evaluateMoorhuhnShots(shots) {
-      const hitSet = new Set(), shotResults = [];
-      let totalScore = 0, hitsCount = 0;
-      for (const s of (shots || [])) {
-        const target = findHitTarget(s, hitSet);
-        if (target && !hitSet.has(target.id)) {
-          hitSet.add(target.id);
-          totalScore += target.pts;
-          if (target.pts > 0) hitsCount++;
-          shotResults.push({ shot: s, targetId: target.id, label: target.label, pts: target.pts, status: target.pts > 0 ? 'hit' : 'penalty' });
-        } else if (target && hitSet.has(target.id)) {
-          shotResults.push({ shot: s, targetId: target.id, label: 'Bereits erlegt', pts: 0, status: 'already' });
-        } else {
-          shotResults.push({ shot: s, targetId: null, label: 'Daneben', pts: 0, status: 'miss' });
-        }
-      }
-      return { hitSet, shotResults, totalScore, hitsCount };
-    }
-
-    function startMoorhuhnAnimLoop() {
-      if (animRafId !== null) return;
-      const tick = () => {
-        const now = Date.now();
-        let hasActive = false;
-        if (lastData && Array.isArray(lastData.ranges)) {
-          for (const r of lastData.ranges) {
-            const rNo = Number(r.range);
-            if (!isMoorhuhnActive(rNo, r)) continue;
-            const map = activeAnims[rNo];
-            if (!map) continue;
-            for (const tid of Object.keys(map)) {
-              if (now - map[tid].startTs < FALL_DURATION_MS) hasActive = true;
-              else delete map[tid];
-            }
-            const evalShots = getEvalShots(r, true);
-            if (selectedRange === rNo) drawMoorhuhnScene(document.getElementById('single-cvs'), evalShots, rNo, !!r.isWarmup);
-            else if (selectedRange === null) drawMoorhuhnScene(document.getElementById(`disag-cvs-${rNo}`), evalShots, rNo, !!r.isWarmup);
-          }
-        }
-        if (hasActive) animRafId = requestAnimationFrame(tick);
-        else animRafId = null;
-      };
-      animRafId = requestAnimationFrame(tick);
-    }
-
-    function drawPineTree(ctx, x, y, h) {
-      ctx.save();
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(x - h * 0.08, y - h * 0.22, h * 0.16, h * 0.22);
-      [{ yOff: 0.18, w: 0.42, th: 0.42, col: '#14532d' }, { yOff: 0.42, w: 0.34, th: 0.38, col: '#166534' }, { yOff: 0.64, w: 0.24, th: 0.36, col: '#15803d' }].forEach(l => {
-        ctx.beginPath();
-        ctx.moveTo(x, y - h * (l.yOff + l.th));
-        ctx.lineTo(x + h * l.w, y - h * l.yOff);
-        ctx.lineTo(x - h * l.w, y - h * l.yOff);
-        ctx.closePath();
-        ctx.fillStyle = l.col;
-        ctx.fill();
-      });
-      ctx.restore();
-    }
-
-    function drawWindmill(ctx, x, y, size) {
-      ctx.save(); ctx.translate(x, y);
-      ctx.beginPath(); ctx.moveTo(-size * 0.22, 0); ctx.lineTo(-size * 0.13, -size * 0.72); ctx.lineTo(size * 0.13, -size * 0.72); ctx.lineTo(size * 0.22, 0); ctx.closePath();
-      ctx.fillStyle = '#d6d3d1'; ctx.fill(); ctx.strokeStyle = '#57534e'; ctx.lineWidth = Math.max(1, size * 0.02); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-size * 0.16, -size * 0.72); ctx.lineTo(0, -size * 0.94); ctx.lineTo(size * 0.16, -size * 0.72); ctx.closePath();
-      ctx.fillStyle = '#991b1b'; ctx.fill();
-      ctx.fillStyle = '#78350f'; ctx.fillRect(-size * 0.06, -size * 0.22, size * 0.12, size * 0.22);
-      ctx.translate(0, -size * 0.66); ctx.rotate(0.45);
-      for (let i = 0; i < 4; i++) {
-        ctx.rotate(Math.PI / 2);
-        ctx.strokeStyle = '#451a03'; ctx.lineWidth = Math.max(1.5, size * 0.028);
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -size * 0.56); ctx.stroke();
-        ctx.fillStyle = 'rgba(254, 243, 199, 0.85)'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = Math.max(1, size * 0.012);
-        ctx.fillRect(size * 0.02, -size * 0.54, size * 0.12, size * 0.36); ctx.strokeRect(size * 0.02, -size * 0.54, size * 0.12, size * 0.36);
-      }
-      ctx.beginPath(); ctx.arc(0, 0, size * 0.04, 0, Math.PI * 2); ctx.fillStyle = '#451a03'; ctx.fill();
-      ctx.restore();
-    }
-
-    function drawComicChicken(ctx, cx, cy, r, dir, isFalling, fallProgress, pts) {
-      ctx.save(); ctx.translate(cx, cy); ctx.scale(dir, 1);
-      if (isFalling) ctx.rotate(fallProgress * Math.PI * 3.2);
-      const lw = Math.max(1.2, r * 0.055); ctx.lineWidth = lw; ctx.strokeStyle = '#451a03';
-      [-0.25, 0, 0.25].forEach(ang => {
-        ctx.save(); ctx.translate(-r * 0.58, r * 0.08); ctx.rotate(ang - 0.35);
-        ctx.beginPath(); ctx.ellipse(-r * 0.18, 0, r * 0.26, r * 0.1, 0, 0, Math.PI * 2); ctx.fillStyle = '#78350f'; ctx.fill(); ctx.stroke(); ctx.restore();
-      });
-      ctx.beginPath(); ctx.ellipse(-r * 0.18, -r * 0.24, r * 0.44, r * 0.22, -0.65, 0, Math.PI * 2); ctx.fillStyle = '#92400e'; ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#ea580c'; ctx.lineWidth = Math.max(1.4, r * 0.07);
-      ctx.beginPath(); ctx.moveTo(-r * 0.1, r * 0.58); ctx.lineTo(-r * 0.18, r * 0.85); ctx.moveTo(r * 0.18, r * 0.58); ctx.lineTo(r * 0.12, r * 0.85); ctx.stroke();
-      ctx.strokeStyle = '#451a03'; ctx.lineWidth = lw;
-      const bodyGrad = ctx.createRadialGradient(-r * 0.1, r * 0.1, r * 0.1, 0, r * 0.18, r * 0.72);
-      bodyGrad.addColorStop(0, '#d97706'); bodyGrad.addColorStop(1, '#92400e');
-      ctx.beginPath(); ctx.ellipse(0, r * 0.18, r * 0.64, r * 0.48, 0, 0, Math.PI * 2); ctx.fillStyle = bodyGrad; ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(r * 0.14, r * 0.26, r * 0.36, r * 0.27, 0.1, 0, Math.PI * 2); ctx.fillStyle = '#fef3c7'; ctx.fill();
-      ctx.beginPath(); ctx.ellipse(-r * 0.16, r * 0.06, r * 0.42, r * 0.21, -0.35, 0, Math.PI * 2); ctx.fillStyle = '#b45309'; ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(r * 0.36, -r * 0.32, r * 0.35, 0, Math.PI * 2); ctx.fillStyle = '#b45309'; ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#dc2626';
-      ctx.beginPath(); ctx.arc(r * 0.22, -r * 0.68, r * 0.11, 0, Math.PI * 2); ctx.arc(r * 0.36, -r * 0.73, r * 0.13, 0, Math.PI * 2); ctx.arc(r * 0.48, -r * 0.65, r * 0.1, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(r * 0.56, -r * 0.08, r * 0.08, r * 0.12, 0.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath(); ctx.moveTo(r * 0.62, -r * 0.39); ctx.lineTo(r * 1.02, -r * 0.28); ctx.lineTo(r * 0.62, -r * 0.17); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(r * 0.48, -r * 0.38, r * 0.14, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.stroke();
-      if (isFalling) {
-        ctx.beginPath(); ctx.moveTo(r * 0.41, -r * 0.45); ctx.lineTo(r * 0.55, -r * 0.31); ctx.moveTo(r * 0.55, -r * 0.45); ctx.lineTo(r * 0.41, -r * 0.31);
-        ctx.strokeStyle = '#111827'; ctx.lineWidth = Math.max(1.5, r * 0.075); ctx.stroke();
-      } else {
-        ctx.beginPath(); ctx.arc(r * 0.51, -r * 0.38, r * 0.06, 0, Math.PI * 2); ctx.fillStyle = '#111827'; ctx.fill();
-        ctx.beginPath(); ctx.arc(r * 0.53, -r * 0.41, r * 0.022, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
-      }
-      ctx.restore();
-      if (!isFalling) {
-        ctx.save();
-        const fontSize = Math.max(10, r * 0.46); ctx.font = `800 ${fontSize.toFixed(0)}px -apple-system, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const txt = `+${pts}`, tw = ctx.measureText(txt).width + r * 0.38, th = fontSize * 1.25, by = cy + r * 0.96;
-        ctx.fillStyle = 'rgba(17, 24, 39, 0.78)'; ctx.beginPath(); ctx.roundRect(cx - tw / 2, by - th / 2, tw, th, th * 0.35); ctx.fill();
-        ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1, r * 0.04); ctx.stroke();
-        ctx.fillStyle = '#fde047'; ctx.fillText(txt, cx, by + 0.5); ctx.restore();
-      }
-    }
-
-    function drawScarecrow(ctx, cx, cy, r, isFalling, fallProgress) {
-      ctx.save(); ctx.translate(cx, cy);
-      if (isFalling) ctx.rotate(fallProgress * Math.PI * 2);
-      ctx.strokeStyle = '#78350f'; ctx.lineWidth = Math.max(2.2, r * 0.16);
-      ctx.beginPath(); ctx.moveTo(0, -r * 0.65); ctx.lineTo(0, r * 0.95); ctx.moveTo(-r * 0.85, -r * 0.08); ctx.lineTo(r * 0.85, -r * 0.08); ctx.stroke();
-      ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1.2, r * 0.05);
-      [-1, 1].forEach(side => { for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(side * r * 0.65, -r * 0.08); ctx.lineTo(side * r * 0.92, -r * 0.08 + i * r * 0.07); ctx.stroke(); } });
-      ctx.fillStyle = '#3b82f6'; ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = Math.max(1.2, r * 0.05);
-      ctx.beginPath(); ctx.roundRect(-r * 0.36, -r * 0.18, r * 0.72, r * 0.66, r * 0.08); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(r * 0.06, r * 0.08, r * 0.2, r * 0.18);
-      ctx.beginPath(); ctx.arc(0, -r * 0.44, r * 0.32, 0, Math.PI * 2); ctx.fillStyle = '#ea580c'; ctx.fill(); ctx.strokeStyle = '#431407'; ctx.stroke();
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.moveTo(-r * 0.15, -r * 0.50); ctx.lineTo(-r * 0.05, -r * 0.50); ctx.lineTo(-r * 0.10, -r * 0.58); ctx.closePath();
-      ctx.moveTo(r * 0.05, -r * 0.50); ctx.lineTo(r * 0.15, -r * 0.50); ctx.lineTo(r * 0.10, -r * 0.58); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#292524'; ctx.beginPath(); ctx.ellipse(0, -r * 0.72, r * 0.48, r * 0.09, -0.06, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(-r * 0.24, -r * 1.05, r * 0.48, r * 0.34); ctx.fillStyle = '#dc2626'; ctx.fillRect(-r * 0.24, -r * 0.80, r * 0.48, r * 0.07);
-      ctx.restore();
-      if (!isFalling) {
-        ctx.save();
-        const fontSize = Math.max(10, r * 0.46); ctx.font = `800 ${fontSize.toFixed(0)}px -apple-system, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const txt = '-15', tw = ctx.measureText(txt).width + r * 0.4, th = fontSize * 1.25, by = cy + r * 1.02;
-        ctx.fillStyle = 'rgba(127, 29, 29, 0.9)'; ctx.beginPath(); ctx.roundRect(cx - tw / 2, by - th / 2, tw, th, th * 0.35); ctx.fill();
-        ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = Math.max(1, r * 0.04); ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.fillText(txt, cx, by + 0.5); ctx.restore();
-      }
-    }
-
-    function drawMoorhuhnScene(canvas, evalShots, rangeNo, isWarmup = false, opts = {}) {
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height, CX = W / 2, CY = H / 2;
-      const scale = (W / 2) / MH_HALF_VIEW, now = Date.now();
-      const isPrint = !!opts.forPrint;
-      ctx.clearRect(0, 0, W, H);
-
-      if (isPrint) {
-        // --- KONTRASTREICHE DRUCKVORLAGE FÜR 10m ENTFERNUNG (ohne störende Kreise) ---
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, W, H);
-
-        // Weiche Wolken (nur gefüllt, KEINE Kreis-Linien!)
-        ctx.fillStyle = '#e5e7eb';
-        [[0.18, 0.15, 0.075], [0.50, 0.11, 0.065], [0.34, 0.27, 0.055]].forEach(([cxp, cyp, cr]) => {
-          ctx.beginPath();
-          ctx.arc(W * cxp, H * cyp, W * cr, 0, Math.PI * 2);
-          ctx.arc(W * (cxp + 0.05), H * (cyp - 0.02), W * (cr * 0.85), 0, Math.PI * 2);
-          ctx.arc(W * (cxp + 0.10), H * cyp, W * (cr * 0.72), 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Berge (auf 10m gut erkennbares Hellgrau + kräftige Linie)
-        ctx.beginPath(); ctx.moveTo(0, H * 0.56); ctx.lineTo(W * 0.16, H * 0.42); ctx.lineTo(W * 0.35, H * 0.52);
-        ctx.lineTo(W * 0.58, H * 0.39); ctx.lineTo(W * 0.78, H * 0.50); ctx.lineTo(W * 0.94, H * 0.43);
-        ctx.lineTo(W, H * 0.48); ctx.lineTo(W, H * 0.65); ctx.lineTo(0, H * 0.65); ctx.closePath();
-        ctx.fillStyle = '#d1d5db'; ctx.fill();
-        ctx.strokeStyle = '#4b5563'; ctx.lineWidth = Math.max(2, W * 0.0045); ctx.stroke();
-
-        // Mittlerer Hügel + Windmühle + Tannen
-        ctx.beginPath(); ctx.moveTo(0, H * 0.58); ctx.quadraticCurveTo(W * 0.28, H * 0.47, W * 0.56, H * 0.58);
-        ctx.quadraticCurveTo(W * 0.82, H * 0.49, W, H * 0.59); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-        ctx.fillStyle = '#f3f4f6'; ctx.fill();
-        ctx.strokeStyle = '#374151'; ctx.lineWidth = Math.max(2, W * 0.005); ctx.stroke();
-
-        drawWindmill(ctx, W * 0.31, H * 0.56, W * 0.20);
-        ctx.save(); ctx.globalAlpha = 0.62;
-        drawPineTree(ctx, W * 0.07, H * 0.59, H * 0.15); drawPineTree(ctx, W * 0.14, H * 0.60, H * 0.12);
-        drawPineTree(ctx, W * 0.91, H * 0.60, H * 0.16); drawPineTree(ctx, W * 0.83, H * 0.59, H * 0.11);
-        ctx.restore();
-
-        // Vordergrund-Wiese (gut erkennbar, aber hell genug für die Hühner)
-        ctx.beginPath(); ctx.moveTo(0, H * 0.67); ctx.quadraticCurveTo(W * 0.48, H * 0.60, W, H * 0.68);
-        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-        ctx.fillStyle = '#e5e7eb'; ctx.fill();
-        ctx.strokeStyle = '#374151'; ctx.lineWidth = Math.max(2, W * 0.005); ctx.stroke();
-
-        // Gut sichtbarer Zaun
-        ctx.save(); ctx.strokeStyle = '#4b5563'; ctx.fillStyle = '#9ca3af'; ctx.lineWidth = Math.max(2, W * 0.007);
-        ctx.beginPath(); ctx.moveTo(0, H * 0.86); ctx.lineTo(W * 0.45, H * 0.83); ctx.moveTo(0, H * 0.92); ctx.lineTo(W * 0.45, H * 0.89); ctx.stroke();
-        [0.06, 0.18, 0.30, 0.42].forEach(xp => { ctx.fillRect(W * xp, H * 0.81, W * 0.022, H * 0.16); });
-        ctx.restore();
-      } else {
-        // --- BUNTE LIVE-ANSICHT ---
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.65);
-        skyGrad.addColorStop(0, '#0284c7'); skyGrad.addColorStop(0.55, '#38bdf8'); skyGrad.addColorStop(1, '#e0f2fe');
-        ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
-
-        const sunX = W * 0.84, sunY = H * 0.14;
-        const sunGlow = ctx.createRadialGradient(sunX, sunY, W * 0.04, sunX, sunY, W * 0.16);
-        sunGlow.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); sunGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
-        ctx.fillStyle = sunGlow; ctx.beginPath(); ctx.arc(sunX, sunY, W * 0.16, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(sunX, sunY, W * 0.065, 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill();
-
-        ctx.fillStyle = 'rgba(255,255,255,0.88)';
-        [[0.18, 0.15, 0.075], [0.50, 0.11, 0.065], [0.34, 0.27, 0.055]].forEach(([cxp, cyp, cr]) => {
-          ctx.beginPath(); ctx.arc(W * cxp, H * cyp, W * cr, 0, Math.PI * 2);
-          ctx.arc(W * (cxp + 0.05), H * (cyp - 0.02), W * (cr * 0.85), 0, Math.PI * 2);
-          ctx.arc(W * (cxp + 0.10), H * cyp, W * (cr * 0.72), 0, Math.PI * 2); ctx.fill();
-        });
-
-        ctx.beginPath(); ctx.moveTo(0, H * 0.56); ctx.lineTo(W * 0.16, H * 0.42); ctx.lineTo(W * 0.35, H * 0.52);
-        ctx.lineTo(W * 0.58, H * 0.39); ctx.lineTo(W * 0.78, H * 0.50); ctx.lineTo(W * 0.94, H * 0.43);
-        ctx.lineTo(W, H * 0.48); ctx.lineTo(W, H * 0.65); ctx.lineTo(0, H * 0.65); ctx.closePath();
-        ctx.fillStyle = '#64748b'; ctx.fill();
-
-        ctx.beginPath(); ctx.moveTo(0, H * 0.58); ctx.quadraticCurveTo(W * 0.28, H * 0.47, W * 0.56, H * 0.58);
-        ctx.quadraticCurveTo(W * 0.82, H * 0.49, W, H * 0.59); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-        ctx.fillStyle = '#4ade80'; ctx.fill();
-
-        drawWindmill(ctx, W * 0.31, H * 0.56, W * 0.20);
-        drawPineTree(ctx, W * 0.07, H * 0.59, H * 0.15); drawPineTree(ctx, W * 0.14, H * 0.60, H * 0.12);
-        drawPineTree(ctx, W * 0.91, H * 0.60, H * 0.16); drawPineTree(ctx, W * 0.83, H * 0.59, H * 0.11);
-
-        const grassGrad = ctx.createLinearGradient(0, H * 0.62, 0, H);
-        grassGrad.addColorStop(0, '#22c55e'); grassGrad.addColorStop(1, '#15803d');
-        ctx.beginPath(); ctx.moveTo(0, H * 0.67); ctx.quadraticCurveTo(W * 0.48, H * 0.60, W, H * 0.68);
-        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fillStyle = grassGrad; ctx.fill();
-
-        ctx.save(); ctx.strokeStyle = '#78350f'; ctx.fillStyle = '#92400e'; ctx.lineWidth = Math.max(1.5, W * 0.008);
-        ctx.beginPath(); ctx.moveTo(0, H * 0.86); ctx.lineTo(W * 0.45, H * 0.83); ctx.moveTo(0, H * 0.92); ctx.lineTo(W * 0.45, H * 0.89); ctx.stroke();
-        [0.06, 0.18, 0.30, 0.42].forEach(xp => { ctx.fillRect(W * xp, H * 0.81, W * 0.022, H * 0.16); });
-        ctx.restore();
-      }
-
-      if (isWarmup) {
-        ctx.fillStyle = '#6b7280'; ctx.beginPath(); ctx.moveTo(W * 0.76, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H * 0.24); ctx.closePath(); ctx.fill();
-      }
-
-      const res = evaluateMoorhuhnShots(evalShots);
-      const animMap = activeAnims[rangeNo] || {};
-      for (const t of MOORHUHN_TARGETS) {
-        const anim = animMap[t.id], isHit = res.hitSet.has(t.id);
-        const px = CX + (t.x * scale), py = CY + (-t.y * scale), pr = t.r * scale;
-
-        if (!isPrint && anim && (now - anim.startTs < FALL_DURATION_MS)) {
-          const p = (now - anim.startTs) / FALL_DURATION_MS;
-          const fallY = py + (p * p) * (H - py + pr * 2);
-          ctx.save(); ctx.globalAlpha = Math.max(0, 1 - p * 1.4);
-          for (let f = 0; f < 8; f++) {
-            const ang = (f / 8) * Math.PI * 2 + p * 2.2;
-            ctx.beginPath(); ctx.ellipse(px + Math.cos(ang) * (pr * (0.4 + p * 2.0)), py + Math.sin(ang) * (pr * (0.4 + p * 2.0)), pr * 0.22, pr * 0.09, ang, 0, Math.PI * 2);
-            ctx.fillStyle = t.type === 'scarecrow' ? '#fb923c' : '#fef3c7'; ctx.fill();
-          }
-          ctx.restore();
-          if (t.type === 'scarecrow') drawScarecrow(ctx, px, fallY, pr, true, p);
-          else drawComicChicken(ctx, px, fallY, pr, t.dir, true, p, t.pts);
-
-          ctx.save(); ctx.globalAlpha = Math.max(0, 1 - p * 1.1);
-          ctx.font = `900 ${Math.max(15, W * 0.08).toFixed(0)}px -apple-system, sans-serif`;
-          ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#111827';
-          const popTxt = t.pts > 0 ? `+${t.pts}` : `${t.pts}`, popY = py - p * (H * 0.14);
-          ctx.strokeText(popTxt, px, popY); ctx.fillStyle = t.pts > 0 ? '#fde047' : '#ef4444'; ctx.fillText(popTxt, px, popY);
-          ctx.restore();
-        } else if (!isHit) {
-          if (t.type === 'scarecrow') drawScarecrow(ctx, px, py, pr, false, 0);
-          else drawComicChicken(ctx, px, py, pr, t.dir, false, 0, t.pts);
-        }
-      }
-
-      if (!isPrint) {
-        (evalShots || []).forEach((s, idx) => {
-          const isLast = idx === evalShots.length - 1;
-          const px = CX + ((Number(s.x) || 0) * scale), py = CY + (-(Number(s.y) || 0) * scale);
-          const bulletRad = Math.max(MH_BULLET_RADIUS * scale, 4);
-          ctx.save(); ctx.beginPath(); ctx.arc(px, py, bulletRad, 0, 2 * Math.PI);
-          ctx.fillStyle = isLast ? '#ef4444' : 'rgba(17, 24, 39, 0.72)'; ctx.fill();
-          ctx.strokeStyle = isLast ? '#fde047' : '#ffffff'; ctx.lineWidth = isLast ? 2.2 : 1.1; ctx.stroke(); ctx.restore();
-        });
-      }
-    }
-
-    function printMoorhuhnTarget() {
-      const offCvs = document.createElement('canvas'); offCvs.width = 2000; offCvs.height = 2000;
-      drawMoorhuhnScene(offCvs, [], 0, false, { forPrint: true });
-      const imgDataUrl = offCvs.toDataURL('image/png');
-      const w = window.open('', '_blank', 'width=900,height=950');
-      if (!w) { alert('Bitte Pop-ups für diese Seite zulassen.'); return; }
-      w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Moorhuhn Druckvorlage (160×160 mm)</title><style>@page{size:A4 portrait;margin:10mm}body{font-family:Arial,sans-serif;text-align:center;margin:0;padding:10px}.no-print{margin-bottom:12px;background:#f3f4f6;padding:10px;border-radius:8px}button{background:#1b4332;color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer}.sheet{position:relative;width:180mm;height:180mm;margin:0 auto;border:1px dashed #6b7280;display:flex;align-items:center;justify-content:center}.target-img{width:160mm;height:160mm;display:block;border:0.5mm solid #111827}.crosshair-h,.crosshair-v{position:absolute;background:rgba(0,0,0,0.55);pointer-events:none}.crosshair-h{width:8mm;height:0.35mm;left:50%;top:50%;transform:translate(-50%,-50%)}.crosshair-v{width:0.35mm;height:8mm;left:50%;top:50%;transform:translate(-50%,-50%)}.caption{position:absolute;top:3mm;left:0;right:0;font-size:9pt;color:#374151}@media print{.no-print{display:none}body{padding:0}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}</style></head><body><div class="no-print"><strong>DISAG Moorhuhn-Druckvorlage (160 × 160 mm)</strong><br><small>Beim Drucken „Tatsächliche Größe / 100 %“ und „Hintergrundgrafiken“ aktivieren!</small><br><br><button onclick="window.print()">Jetzt drucken</button></div><div class="sheet"><div class="caption">BSG Moorhuhn-Scheibe (160×160 mm • Fadenkreuz = 0/0)</div><img class="target-img" src="${imgDataUrl}" alt="Moorhuhn"><div class="crosshair-h"></div><div class="crosshair-v"></div></div></body></html>`);
-      w.document.close();
-    }
-
-    // --- UPDATE-ERKENNUNG (inkl. Auto-Moorhuhn) ---
+    // --- UPDATE-ERKENNUNG ---
     function detectUpdates(data) {
       const now = Date.now();
       const ranges = Array.isArray(data?.ranges) ? data.ranges : [];
 
       ranges.forEach(r => {
         const rangeNo = Number(r.range);
-
-        if (r.sessionKey && lastSeenSessionKey[rangeNo] !== r.sessionKey) {
-          lastSeenSessionKey[rangeNo] = r.sessionKey;
-          if (isMoorhuhnAuto(r) && !getRangeSetting(rangeNo).moorhuhn) {
-            rangeSettings[rangeNo] = { ...(rangeSettings[rangeNo] || {}), moorhuhn: true };
-            saveRangeSettings();
-          }
-        } else if (isMoorhuhnAuto(r) && getRangeSetting(rangeNo).moorhuhn === null) {
-          rangeSettings[rangeNo] = { ...(rangeSettings[rangeNo] || {}), moorhuhn: true };
-          saveRangeSettings();
-        }
-
-        const mhActive = isMoorhuhnActive(rangeNo, r);
-        const evalShots = getEvalShots(r, mhActive);
+        const evalShots = getEvalShots(r);
         const last = evalShots[evalShots.length - 1];
         const uuid = last?.uuid || null;
 
@@ -1384,15 +961,7 @@
           flashUntil[rangeNo] = now + 1500;
           if (!selectedSeries[rangeNo]) shouldAutoScroll[rangeNo] = true;
 
-          if (mhActive) {
-            const res = evaluateMoorhuhnShots(evalShots);
-            const lastRes = res.shotResults[res.shotResults.length - 1];
-            if (lastRes && lastRes.targetId && (lastRes.status === 'hit' || lastRes.status === 'penalty')) {
-              if (!activeAnims[rangeNo]) activeAnims[rangeNo] = {};
-              activeAnims[rangeNo][lastRes.targetId] = { startTs: now };
-              startMoorhuhnAnimLoop();
-            }
-          } else if (emojisEnabled && evalShots.length >= 10) {
+          if (emojisEnabled && evalShots.length >= 10) {
             const prev = evalShots.slice(0, -1);
             const prevAvg = prev.reduce((a, s) => a + (Number(s.dec) || 0), 0) / prev.length;
             const lastDec = Number(last?.dec) || 0;
@@ -1551,13 +1120,12 @@
 
       const ranges = Array.isArray(data?.ranges) ? data.ranges : [];
       const r = ranges.find(x => Number(x.range) === selectedRange);
-      const mhActive = isMoorhuhnActive(selectedRange, r);
 
       const activeR = r || {
         range: selectedRange,
         shooter: `Stand ${selectedRange}`,
         discType: 'LG',
-        menuPoint: mhActive ? 'Moorhuhn – bereit' : 'Bereit – warte auf Schüsse',
+        menuPoint: 'Bereit – warte auf Schüsse',
         menuItem: '',
         isWarmup: false,
         shots: []
@@ -1570,17 +1138,10 @@
       document.body.classList.add('single-view');
       document.getElementById('live-dot').classList.toggle('live', !!r);
       document.getElementById('live-status').textContent = r
-        ? `Live • Stand ${selectedRange}${mhActive ? ' (Moorhuhn)' : ''} • ${data.updated_at || 'aktuell'}`
-        : `Stand ${selectedRange}${mhActive ? ' (Moorhuhn)' : ''} • Bereit`;
+        ? `Live • Stand ${selectedRange} • ${data.updated_at || 'aktuell'}`
+        : `Stand ${selectedRange} • Bereit`;
 
-      const modeToolsHtml = mhActive ? `
-        <button class="siz-tool-btn reset" onclick="resetMoorhuhnRange(${selectedRange})" title="Alle Hühner wiederherstellen">
-          <span class="ico">&#128260;</span><span>Neustart</span>
-        </button>
-        <button class="siz-tool-btn" onclick="printMoorhuhnTarget()" title="Moorhuhn-Druckvorlage">
-          <span class="ico">&#128424;</span><span>Vorlage</span>
-        </button>
-      ` : `
+      const modeToolsHtml = `
         <button class="siz-tool-btn ${useShotDec ? 'active' : ''}" onclick="setRangeSetting(${selectedRange}, {tenthShot:${!useShotDec}})">
           <span class="ico">,X</span><span>Schüsse</span>
         </button>
@@ -1602,104 +1163,73 @@
             <span class="ico">&#8592;</span><span>Zurück</span>
           </button>
           <div class="siz-tool-sep"></div>
-          <button class="siz-tool-btn ${mhActive ? 'active' : ''}" onclick="toggleMoorhuhnMode(${selectedRange})" title="Auf Moorhuhn-Scheibe umschalten">
-            <span class="ico">&#128020;</span><span>Moorhuhn</span>
-          </button>
-          <div class="siz-tool-sep"></div>
           ${modeToolsHtml}
         </div>
       `;
 
-      const evalShots = r ? getEvalShots(r, mhActive) : [];
+      const evalShots = r ? getEvalShots(r) : [];
       const isJustShot = !!(r && now < (flashUntil[selectedRange] || 0));
       const label = [activeR.discType, activeR.menuPoint, activeR.menuItem].filter(Boolean).join(' • ');
 
       let seriesBarHtml = '', listHtml = '', footHtml = '', displayShots = evalShots;
 
-      if (mhActive) {
-        const res = evaluateMoorhuhnShots(evalShots);
-        listHtml = res.shotResults.map((sr, idx) => {
-          const isLatest = idx === res.shotResults.length - 1;
-          const cls = sr.pts > 0 ? 'pts-pos' : (sr.pts < 0 ? 'pts-neg' : 'pts-zero');
-          const ptsTxt = sr.pts > 0 ? `+${sr.pts}` : `${sr.pts}`;
-          return `
-            <div class="siz-shot-row mh-row ${isLatest ? 'latest' : ''}">
-              <span class="siz-shot-num">${idx + 1}</span>
-              <span class="siz-shot-label">${escapeHtml(sr.label)}</span>
-              <span class="siz-shot-pts ${cls}">${ptsTxt}</span>
-            </div>
-          `;
-        }).join('');
-
-        footHtml = `
-          <div class="siz-total-line">
-            <span class="siz-total-label">Gesamtpunkte</span>
-            <span class="siz-total-val mh-val">${res.totalScore} Pkt</span>
-          </div>
-          <div class="siz-meta-grid">
-            <div>Schüsse: <strong>${evalShots.length}</strong></div>
-            <div style="text-align:right;">Erlegt: <strong>${res.hitsCount} / 9</strong></div>
-          </div>
-        `;
-      } else {
-        const totalSeries = Math.max(1, Math.ceil(evalShots.length / 10));
-        let activeSeriesNum = selectedSeries[selectedRange];
-        if (!activeSeriesNum || activeSeriesNum > totalSeries || activeSeriesNum < 1) {
-          activeSeriesNum = totalSeries; selectedSeries[selectedRange] = null;
-        }
-        const startIdx = (activeSeriesNum - 1) * 10;
-        displayShots = evalShots.slice(startIdx, startIdx + 10);
-        const isShowingLatestSeries = activeSeriesNum === totalSeries;
-
-        const seriesList = buildSeriesSummaries(evalShots, useSumDec, activeSeriesNum);
-        seriesBarHtml = seriesList.length > 0
-          ? `<div class="siz-series-bar">${seriesList.map(sr => `
-              <button type="button" class="siz-series-chip ${sr.isActive ? 'active' : ''}" onclick="selectSeries(${selectedRange}, ${sr.num}, ${totalSeries})">
-                <span>S${sr.num}</span><strong>${sr.text}</strong>
-              </button>
-            `).join('')}</div>`
-          : '';
-
-        listHtml = displayShots.map((s, idx) => {
-          const isLatest = isShowingLatestSeries && (idx === displayShots.length - 1);
-          return `
-            <div class="siz-shot-row ${isLatest ? 'latest' : ''}">
-              <span class="siz-shot-num">${startIdx + idx + 1}</span>
-              <span class="siz-shot-teiler">${(Number(s.dist) || 0).toFixed(1).replace('.', ',')} T</span>
-              <span class="siz-shot-val">${formatShotVal(s, useShotDec)}</span>
-              <span class="siz-shot-arrow">${getShotArrow(s.x, s.y, s.dist)}</span>
-            </div>
-          `;
-        }).join('');
-
-        const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
-        const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
-        const count = evalShots.length;
-        const avg = count > 0 ? (useSumDec ? sumDec : sumFull) / count : 0;
-        const def = TARGET_DEFS[activeR.discType === 'LP' ? 'LP' : 'LG'];
-        const metrics = computeGroupMetrics(displayShots, def.bullet);
-        let hrVal = '-';
-        if (activeR.targetShots && count > 0 && !activeR.isWarmup) {
-          hrVal = useSumDec ? ((sumDec / count) * activeR.targetShots).toFixed(1).replace('.', ',') : String(Math.round((sumFull / count) * activeR.targetShots));
-        }
-        const totalMain = useSumDec ? sumDec.toFixed(1).replace('.', ',') : String(sumFull);
-        const totalSub = useSumDec ? `(${sumFull})` : `(${sumDec.toFixed(1).replace('.', ',')})`;
-
-        footHtml = `
-          <div class="siz-total-line">
-            <span class="siz-total-label">Gesamt (${activeR.targetShots && !activeR.isWarmup ? `${count}/${activeR.targetShots}` : count})</span>
-            <span><span class="siz-total-val">${totalMain}</span><span style="font-size:0.85rem; opacity:0.75;"> ${totalSub}</span></span>
-          </div>
-          <div class="siz-meta-grid">
-            <div>Schnitt: <strong>&Oslash; ${avg.toFixed(1).replace('.', ',')}</strong></div>
-            <div style="text-align:right;">HR: <strong>${hrVal}</strong></div>
-            ${setting.showCircle && metrics ? `<div>Umkreis: <strong>${metrics.diameterMm.toFixed(1).replace('.', ',')} mm</strong></div>` : ''}
-            ${setting.showCenter && metrics ? `<div style="text-align:right;">SP: <strong>${(metrics.centerX / 100).toFixed(1).replace('.', ',')} / ${(metrics.centerY / 100).toFixed(1).replace('.', ',')}</strong></div>` : ''}
-          </div>
-        `;
+      const totalSeries = Math.max(1, Math.ceil(evalShots.length / 10));
+      let activeSeriesNum = selectedSeries[selectedRange];
+      if (!activeSeriesNum || activeSeriesNum > totalSeries || activeSeriesNum < 1) {
+        activeSeriesNum = totalSeries; selectedSeries[selectedRange] = null;
       }
+      const startIdx = (activeSeriesNum - 1) * 10;
+      displayShots = evalShots.slice(startIdx, startIdx + 10);
+      const isShowingLatestSeries = activeSeriesNum === totalSeries;
 
-      const em = (!mhActive && emojisEnabled && activeEmoji[selectedRange] && now < activeEmoji[selectedRange].until)
+      const seriesList = buildSeriesSummaries(evalShots, useSumDec, activeSeriesNum);
+      seriesBarHtml = seriesList.length > 0
+        ? `<div class="siz-series-bar">${seriesList.map(sr => `
+            <button type="button" class="siz-series-chip ${sr.isActive ? 'active' : ''}" onclick="selectSeries(${selectedRange}, ${sr.num}, ${totalSeries})">
+              <span>S${sr.num}</span><strong>${sr.text}</strong>
+            </button>
+          `).join('')}</div>`
+        : '';
+
+      listHtml = displayShots.map((s, idx) => {
+        const isLatest = isShowingLatestSeries && (idx === displayShots.length - 1);
+        return `
+          <div class="siz-shot-row ${isLatest ? 'latest' : ''}">
+            <span class="siz-shot-num">${startIdx + idx + 1}</span>
+            <span class="siz-shot-teiler">${(Number(s.dist) || 0).toFixed(1).replace('.', ',')} T</span>
+            <span class="siz-shot-val">${formatShotVal(s, useShotDec)}</span>
+            <span class="siz-shot-arrow">${getShotArrow(s.x, s.y, s.dist)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
+      const sumDec = evalShots.reduce((a, s) => a + (Number(s.dec) || 0), 0);
+      const count = evalShots.length;
+      const avg = count > 0 ? (useSumDec ? sumDec : sumFull) / count : 0;
+      const def = TARGET_DEFS[activeR.discType === 'LP' ? 'LP' : 'LG'];
+      const metrics = computeGroupMetrics(displayShots, def.bullet);
+      let hrVal = '-';
+      if (activeR.targetShots && count > 0 && !activeR.isWarmup) {
+        hrVal = useSumDec ? ((sumDec / count) * activeR.targetShots).toFixed(1).replace('.', ',') : String(Math.round((sumFull / count) * activeR.targetShots));
+      }
+      const totalMain = useSumDec ? sumDec.toFixed(1).replace('.', ',') : String(sumFull);
+      const totalSub = useSumDec ? `(${sumFull})` : `(${sumDec.toFixed(1).replace('.', ',')})`;
+
+      footHtml = `
+        <div class="siz-total-line">
+          <span class="siz-total-label">Gesamt (${activeR.targetShots && !activeR.isWarmup ? `${count}/${activeR.targetShots}` : count})</span>
+          <span><span class="siz-total-val">${totalMain}</span><span style="font-size:0.85rem; opacity:0.75;"> ${totalSub}</span></span>
+        </div>
+        <div class="siz-meta-grid">
+          <div>Schnitt: <strong>&Oslash; ${avg.toFixed(1).replace('.', ',')}</strong></div>
+          <div style="text-align:right;">HR: <strong>${hrVal}</strong></div>
+          ${setting.showCircle && metrics ? `<div>Umkreis: <strong>${metrics.diameterMm.toFixed(1).replace('.', ',')} mm</strong></div>` : ''}
+          ${setting.showCenter && metrics ? `<div style="text-align:right;">SP: <strong>${(metrics.centerX / 100).toFixed(1).replace('.', ',')} / ${(metrics.centerY / 100).toFixed(1).replace('.', ',')}</strong></div>` : ''}
+        </div>
+      `;
+
+      const em = (emojisEnabled && activeEmoji[selectedRange] && now < activeEmoji[selectedRange].until)
         ? `<div class="emoji-overlay" data-range="${selectedRange}">${activeEmoji[selectedRange].char}</div>` : '';
 
       document.getElementById('live-content').innerHTML = `
@@ -1714,7 +1244,7 @@
           <div class="siz-sidebar">
             <div class="siz-side-head">
               <div class="siz-side-stand">
-                <span>Stand ${selectedRange}${mhActive ? ' • 🐔' : ''}</span>
+                <span>Stand ${selectedRange}</span>
                 <span class="mode-badge ${activeR.isWarmup ? 'mode-warmup' : 'mode-hot'}">${r ? (activeR.isWarmup ? 'Probe' : 'Wertung') : 'Bereit'}</span>
               </div>
               <div class="siz-side-shooter">${escapeHtml(activeR.shooter)}</div>
@@ -1738,11 +1268,7 @@
         shouldAutoScroll[selectedRange] = false;
       }
 
-      if (mhActive) {
-        drawMoorhuhnScene(document.getElementById('single-cvs'), evalShots, selectedRange, !!activeR.isWarmup);
-      } else {
-        drawTarget(document.getElementById('single-cvs'), displayShots, activeR.discType, false, !!activeR.isWarmup, isJustShot, setting);
-      }
+      drawTarget(document.getElementById('single-cvs'), displayShots, activeR.discType, false, !!activeR.isWarmup, isJustShot, setting);
       scheduleEffectCleanup();
     }
 
@@ -1776,43 +1302,21 @@
       let html = matchBannerHtml + `<div class="disag-board">`;
       for (let num = 1; num <= TOTAL_RANGES; num++) {
         const r = rangeMap[num];
-        const mhActive = isMoorhuhnActive(num, r);
-        const evalShots = r ? getEvalShots(r, mhActive) : [];
+        const evalShots = r ? getEvalShots(r) : [];
         const isOccupied = !!(r && evalShots.length > 0);
         const title = r ? escapeHtml(r.shooter) : `Stand ${num}`;
         const isJustShot = !!(r && now < (flashUntil[num] || 0));
-        const em = (!mhActive && emojisEnabled && r && activeEmoji[num] && now < activeEmoji[num].until)
+        const em = (emojisEnabled && r && activeEmoji[num] && now < activeEmoji[num].until)
           ? `<div class="emoji-overlay" data-range="${num}">${activeEmoji[num].char}</div>` : '';
 
         let footHtml = `
           <div class="disag-foot-idle">
             Stand ${num}
-            <span>${mhActive ? 'Bereit (Moorhuhn 🐔)' : (isLive ? 'Frei' : 'Offline')}</span>
+            <span>${isLive ? 'Frei' : 'Offline'}</span>
           </div>
         `;
 
-        if (isOccupied && mhActive) {
-          const res = evaluateMoorhuhnShots(evalShots);
-          const lastRes = res.shotResults[res.shotResults.length - 1];
-          const lastPtsTxt = lastRes ? (lastRes.pts > 0 ? `+${lastRes.pts}` : `${lastRes.pts}`) : '-';
-          const lastCls = lastRes && lastRes.pts > 0 ? 'pts-pos' : (lastRes && lastRes.pts < 0 ? 'pts-neg' : 'pts-zero');
-          footHtml = `
-            <div class="disag-foot-active">
-              <div class="disag-row-big">
-                <span class="${lastCls}">${lastPtsTxt}</span>
-                <span class="pts-pos">${res.totalScore} Pkt</span>
-              </div>
-              <div class="disag-row-mid">
-                <span>🐔 Moorhuhn</span>
-                <span>Erlegt: ${res.hitsCount} / 9</span>
-              </div>
-              <div class="disag-row-sub">
-                <span>Schüsse: ${evalShots.length}</span>
-                <span>${r.isWarmup ? 'Probe' : 'Wertung'}</span>
-              </div>
-            </div>
-          `;
-        } else if (isOccupied) {
+        if (isOccupied) {
           const shots = r.shots, last = shots[shots.length - 1];
           const useShotDec = isTenthShot(r), useSumDec = isTenthSum(r);
           const sumFull = evalShots.reduce((a, s) => a + (Number(s.full) || 0), 0);
@@ -1841,7 +1345,7 @@
 
         html += `
           <div class="disag-cell ${isOccupied ? 'is-occupied' : ''} ${isJustShot ? 'just-shot' : ''}" data-range="${num}" onclick="openSingleRange(${num})">
-            <div class="disag-head"><strong>${num}</strong>| ${mhActive ? '🐔 ' : ''}${title}</div>
+            <div class="disag-head"><strong>${num}</strong>| ${title}</div>
             <div class="disag-target-box">
               <canvas id="disag-cvs-${num}" class="disag-cvs" width="320" height="320"></canvas>
               ${em}
@@ -1855,13 +1359,8 @@
 
       for (let num = 1; num <= TOTAL_RANGES; num++) {
         const r = rangeMap[num];
-        const mhActive = isMoorhuhnActive(num, r);
         const cvs = document.getElementById(`disag-cvs-${num}`);
-        if (mhActive) {
-          drawMoorhuhnScene(cvs, r ? getEvalShots(r, true) : [], num, r ? !!r.isWarmup : false);
-        } else {
-          drawTarget(cvs, getCurrentSeriesShots(r), r ? r.discType : 'LG', true, r ? !!r.isWarmup : false, !!(r && now < (flashUntil[num] || 0)), getRangeSetting(num));
-        }
+        drawTarget(cvs, getCurrentSeriesShots(r), r ? r.discType : 'LG', true, r ? !!r.isWarmup : false, !!(r && now < (flashUntil[num] || 0)), getRangeSetting(num));
       }
       scheduleEffectCleanup();
     }
@@ -1887,12 +1386,8 @@
         const host = window.location.hostname || '127.0.0.1';
         return `http://${host}:3080`;
       }
-      try {
-        const resp = await fetch('live_url.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!resp.ok) return null;
-        const info = await resp.json();
-        return info && info.url ? info.url.replace(/\/+$/, '') : null;
-      } catch { return null; }
+      // Fester Endpoint ueber benannten Cloudflare-Tunnel (kein dynamischer Lookup)
+      return 'https://live.bsg-marktnordheim.de';
     }
 
     async function loadLive() {
