@@ -879,19 +879,34 @@
       `;
     }
 
-    function renderTrainingszeit(t) {
-      const next = t.naechster_termin;
-      const nextDate = next ? parseTerminDate(next.datum) : null;
+    function getNaechsterVereinsabendTermin(naechsterTermin) {
+      // Einzelobjekt (altes Format) und Liste werden unterstützt; ungültige/leere Einträge werden ignoriert.
+      const list = Array.isArray(naechsterTermin) ? naechsterTermin : (naechsterTermin ? [naechsterTermin] : []);
+      const byDate = new Map();
+      list.forEach(entry => {
+        if (!entry || typeof entry !== "object") return;
+        const date = parseTerminDate(entry.datum);
+        const info = entry.info ? String(entry.info).trim() : "";
+        if (!date || !info) return;
+        byDate.set(date.getTime(), { date, datum: entry.datum, info });
+      });
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const hasNextInfo = !!(nextDate && nextDate.getTime() >= today && next.info && String(next.info).trim());
+      const sorted = [...byDate.values()].sort((a, b) => a.date - b.date);
+      return sorted.find(e => e.date.getTime() >= today) || null;
+    }
 
-      if (!hasNextInfo) {
+    function renderTrainingszeit(t) {
+      const next = getNaechsterVereinsabendTermin(t.naechster_termin);
+
+      if (!next) {
         return `<li><strong>${escapeHtml(t.gruppe)}:</strong> ${escapeHtml(t.zeit)}</li>`;
       }
 
-      const isHeute = nextDate.getTime() === today;
-      const weekday = nextDate.toLocaleDateString("de-DE", { weekday: "long" });
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const isHeute = next.date.getTime() === today;
+      const weekday = next.date.toLocaleDateString("de-DE", { weekday: "long" });
       const info = `**Nächster Termin:** ${weekday}, ${next.datum}\n\n${next.info}`;
       return `
         <li class="termin-row clickable${isHeute ? " heute-row" : ""}" onclick="toggleTermin(this)">
